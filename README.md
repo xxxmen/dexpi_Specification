@@ -1,2 +1,3 @@
-# DEXPIdev
-Development of the DEXPI initiative: Specifications, Tools, Documents 
+# DEXPI Specification
+
+Official DEXPI Specification and additional documents.
