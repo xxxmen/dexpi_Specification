@@ -18,25 +18,24 @@ DIAGRAM = Core.Diagram
 #   Container (formerly DexpiModel)
 #----------------------------------
 
-Core.Container = CONCRETE_CLASS(
+Core.EngineeringModel = CONCRETE_CLASS(
     #TODO: check description :reference:`composition hierarchy <dexpi-concept:composition-hierarchy>`
     description='''
-        An entire DEXPI model. A :sp:element:`!~Core.Container` is the root of the
-        composition hierarchy of a DEXPI model.
+        An entire DEXPI engineering model.
     ''')
 
 
-Core.Container.ExportDateTime = DATA_PROPERTY(
+Core.EngineeringModel.ExportDateTime = DATA_PROPERTY(
     description=r'''
         The date time at which the <OWNER> was exported by the originating system (see
-        :sp:element:`~Core.Container.OriginatingSystemName`).
+        :sp:element:`~Core.EngineeringModel.OriginatingSystemName`).
     ''',
     type=BUILTIN.Undefined | BUILTIN.DateTime,
     lower=1,
     upper=1,
     exampleValue = datetime.datetime(2020, 12, 7, 15, 32, 42))
 
-Core.Container.OriginatingSystemName = DATA_PROPERTY(
+Core.EngineeringModel.OriginatingSystemName = DATA_PROPERTY(
     description=r'''
         The name of the system from which the <OWNER> originates, e.g., the
         name of a P&ID tool.
@@ -46,7 +45,7 @@ Core.Container.OriginatingSystemName = DATA_PROPERTY(
     upper=1,
     exampleValue='PID Kit Professional')
 
-Core.Container.OriginatingSystemVendorName = DATA_PROPERTY(
+Core.EngineeringModel.OriginatingSystemVendorName = DATA_PROPERTY(
     description=r'''
         The name of the vendor of the system from which the <OWNER> originates,
         e.g., the name of a software company.
@@ -56,7 +55,7 @@ Core.Container.OriginatingSystemVendorName = DATA_PROPERTY(
     upper=1,
     exampleValue='Smart and Clever Systems, Inc.')
 
-Core.Container.OriginatingSystemVersion = DATA_PROPERTY(
+Core.EngineeringModel.OriginatingSystemVersion = DATA_PROPERTY(
     description=r'''
         The version of the the system from which the <OWNER>
         originates, e.g., the version number of a tool.
@@ -66,7 +65,7 @@ Core.Container.OriginatingSystemVersion = DATA_PROPERTY(
     upper=1,
     exampleValue='1.1')
 
-Core.Container.ConceptualModel = COMPOSITION_PROPERTY(
+Core.EngineeringModel.ConceptualModel = COMPOSITION_PROPERTY(
     description=r'''
         The conceptual model of the <!OWNER>.
     ''',
@@ -74,7 +73,7 @@ Core.Container.ConceptualModel = COMPOSITION_PROPERTY(
     lower=0,
     upper=1)
 
-Core.Container.Diagram = COMPOSITION_PROPERTY(
+Core.EngineeringModel.Diagram = COMPOSITION_PROPERTY(
     description=r'''
         The diagram of the <!OWNER>.
     ''',
@@ -82,7 +81,7 @@ Core.Container.Diagram = COMPOSITION_PROPERTY(
     lower=0,
     upper=1)
 
-Core.Container.ShapeCatalogues = COMPOSITION_PROPERTY(
+Core.EngineeringModel.ShapeCatalogues = COMPOSITION_PROPERTY(
     description=r'''
         The shape catalogues of the <!OWNER>.
     ''',
@@ -97,7 +96,7 @@ Core.Container.ShapeCatalogues = COMPOSITION_PROPERTY(
 Core.ConceptualModel = ABSTRACT_CLASS(
     superTypes=[Core.ConceptualObject],
     description='''
-        The conceptual content of a :sp:element:`~Core.Container`, i.e., engineering information
+        The conceptual content of a :sp:element:`~Core.EngineeringModel`, i.e., engineering information
         independent from its graphical representation.
     ''')
 
