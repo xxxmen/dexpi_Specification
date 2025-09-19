@@ -15,7 +15,7 @@ release = version
 
 extensions = [
     'sphinx.ext.todo',
-    'specificator.sphinx_ext',
+    'dexpi.specificator.sphinx_ext',
 ]
 
 # TODO: make specificator option

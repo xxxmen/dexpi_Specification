@@ -1,4 +1,4 @@
-from specificator.enums_handling.enums_reader import read_enums_from_ods
+from dexpi.specificator.enums_handling.enums_reader import read_enums_from_ods
 
 Plant = MODEL(name='Plant')
 

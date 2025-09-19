@@ -201,9 +201,11 @@ Core.Note.NoteText = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
     lower=0,
     upper=1,
-    exampleValue=r'''
-        ('en', 'Water outlet is elevated to reduce sand entrainment.'), )
-    ''')
+    exampleValue=DATA_TYPES.MultiLanguageString(
+        SingleLanguageStrings=[
+            DATA_TYPES.SingleLanguageString(
+                Language='en',
+                Value='Water outlet is elevated to reduce sand entrainment.')]))
 
 #-----------------------
 #   PersistentIdentifier

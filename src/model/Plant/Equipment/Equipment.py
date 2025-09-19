@@ -49,9 +49,11 @@ EQUIPMENT.Chamber.ChamberDescription = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
     lower=0,
     upper=1,
-    exampleValue=r'''
-        (('en', 'jacket chamber'), )
-    ''')
+    exampleValue=DATA_TYPES.MultiLanguageString(
+        SingleLanguageStrings=[
+            DATA_TYPES.SingleLanguageString(
+                Language='en',
+                Value='jacket chamber')]))
 
 EQUIPMENT.Chamber.ChamberFunction = DATA_PROPERTY(
     rdl=DEXPI_RDL.CHAMBER_FUNCTION_SPECIALIZATION,
@@ -368,10 +370,14 @@ EQUIPMENT.Equipment.EquipmentDescription = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
     lower=0,
     upper=1,
-    exampleValue=r'''
-        (('de', 'Prozessgaskühler'),
-        ('en', 'process gas cooler'))
-    ''')
+    exampleValue=DATA_TYPES.MultiLanguageString(
+        SingleLanguageStrings=[
+            DATA_TYPES.SingleLanguageString(
+                Language='de',
+                Value='Prozessgaskühler'),
+            DATA_TYPES.SingleLanguageString(
+                Language='en',
+                Value='process gas cooler')]))
 
 EQUIPMENT.Equipment.Motors = COMPOSITION_PROPERTY(
     description=r'''

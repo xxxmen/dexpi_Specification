@@ -1,4 +1,4 @@
-from specificator.uom_handling.uom_reader import read_uom_from_ods
+from dexpi.specificator.uom_handling.uom_reader import read_uom_from_ods
 
 Core = MODEL(name='Core')
 
@@ -58,11 +58,10 @@ Core.PhysicalQuantities.PhysicalQuantity.Unit = DATA_PROPERTY(
     type=Core.PhysicalQuantities.PhysicalQuantity.UnitType,
     lower=1,
     upper=1,
-    exampleValue=Core.PhysicalQuantities.MoleFlowUnit.KilomolePerSecond)
+    exampleValue=Core.PhysicalQuantities.MoleFlowRateUnit.KilomolePerSecond)
 
 
-Core.PhysicalQuantities.MoleFlowUnit = ENUMERATION()
-Core.PhysicalQuantities.MoleFlowUnit.KilomolePerSecond = ENUMERATION_LITERAL()
+# TODO: remove
 Core.PhysicalQuantities.MassSpecificEnergyUnit.KilojoulesPerKilogram = ENUMERATION_LITERAL()
 Core.PhysicalQuantities.VolumeUnit.MetreSquared = ENUMERATION_LITERAL()
 

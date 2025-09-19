@@ -10,18 +10,6 @@ Process = MODEL(
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 PROCESS_ENUMS = Process.Enumerations
 
 #TODO: description
@@ -105,13 +93,13 @@ PROCESS.Composition.MassFlow = COMPOSITION_PROPERTY(
 PROCESS.Composition.MoleFlow = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
-            {'UnitType': PHYSICAL_QUANTITIES.MoleFlowUnit}]}],
+            {'UnitType': PHYSICAL_QUANTITIES.MoleFlowRateUnit}]}],
     lower=0,
     upper=None,
     exampleValue=Core.QualifiedValue(
         Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
             Value=8.5,
-            Unit=PHYSICAL_QUANTITIES.MoleFlowUnit.KilomolePerSecond)))
+            Unit=PHYSICAL_QUANTITIES.MoleFlowRateUnit.KilomolePerSecond)))
 
 #---------------------
 #   InformationVariant
