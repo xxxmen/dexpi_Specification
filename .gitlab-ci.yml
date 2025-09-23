@@ -1,0 +1,40 @@
+# .gitlab-ci.yml
+image: python:3.12-slim
+
+stages:
+  - run_specificator
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_NO_CACHE_DIR: "1"
+ 
+cache:
+  key: "pip-${CI_COMMIT_REF_SLUG}"
+  paths:
+    - .cache/pip
+
+before_script:
+  - python -V
+  - python -m pip install -U pip
+  - python -m pip install -U dexpi.specificator==0.9
+  
+# --- run the specificator ---
+run_specificator:
+  stage: run_specificator
+  image: python:3.12-slim
+  script:
+    # Node.js + npm installieren
+    - apt-get update && apt-get install -y nodejs npm && rm -rf /var/lib/apt/lists/*
+    - node -v && npm -v
+
+     # Python-Tests
+    - cd src
+    - python run_specificator.py
+  cache:
+    key: "pip-${CI_COMMIT_REF_SLUG}"
+    paths:
+      - .cache/pip
+      - .npm
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
