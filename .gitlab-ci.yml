@@ -31,7 +31,6 @@ run_specificator:
     # Run Python Specificator
     - cd src
     - python run_specificator.py
-    - tree -a
   cache:
     key: "pip-${CI_COMMIT_REF_SLUG}"
     paths:
@@ -46,3 +45,11 @@ run_specificator:
     - if: '$CI_COMMIT_BRANCH != "main"'
       variables:
         PIP_INDEX_URL: "https://test.pypi.org/simple"
+  artifacts:
+    when: always
+    paths:
+      - documentation/**
+      - model/**
+      - build/**
+      - output/**
+
