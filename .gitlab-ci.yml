@@ -48,8 +48,7 @@ run_specificator:
   artifacts:
     when: always
     paths:
-      - documentation/**
-      - model/**
-      - build/**
-      - output/**
+      - src/.specificator/**
+      - .specificator/**
+
 
