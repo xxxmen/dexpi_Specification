@@ -6,7 +6,7 @@ Plant = MODEL(
     uri='http://www.dexpi.org/specification/2.0/Plant')
 
 Core = MODEL(name='Core')
-EQUIPMENT = Plant.Equipment
+EQUIPMENT = Plant.ProcessEquipment
 INSTRUMENTATION = Plant.Instrumentation
 PIPING = Plant.Piping
 PLANT_STRUCTURE = Plant.PlantStructure

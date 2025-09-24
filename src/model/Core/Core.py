@@ -116,6 +116,14 @@ Core.ConceptualModel.Notes = COMPOSITION_PROPERTY(
     lower=0,
     upper=None)
 
+Core.ConceptualModel.Roles = COMPOSITION_PROPERTY(
+    description=r'''
+        The :sp:element:`Roles <Core.Role>` of the <OWNER>.
+    ''',
+    type=Core.Role,
+    lower=0,
+    upper=None)
+
 #-------------------
 #   ConceptualObject
 #-------------------
@@ -138,6 +146,16 @@ Core.ConceptualObject.ReferencedNotes = REFERENCE_PROPERTY(
         The :sp:element:`Notes <Core.Note>` about the <OWNER>.
     ''',
     type=Core.Note,
+    lower=0,
+    upper=None,
+    oppositeLower=0,
+    oppositeUpper=None)
+
+Core.ConceptualObject.PerformedRoles = REFERENCE_PROPERTY(
+    description='''
+        The roles performed by the <OWNER>.
+    ''',
+    type=Core.Role,
     lower=0,
     upper=None,
     oppositeLower=0,
@@ -335,4 +353,27 @@ Core.QualifiedValue.SourceURI = DATA_PROPERTY(
     lower=0,
     upper=1,
     exampleValue='abc://sourceURI')
+
+Core.Role = CONCRETE_CLASS(
+    description=r'''
+        The role fulfilled by a :sp:element:`Core.ConceptualObject`.
+    ''')
+
+Core.Role.Name = DATA_PROPERTY(
+    description=r'''
+        The name of the <OWNER>.
+    ''',
+    type=BUILTIN.String,
+    lower=1,
+    upper=1,
+    exampleValue='Bottom Product')
+
+Core.Role.Uri = DATA_PROPERTY(
+    description=r'''
+        The URI of the <OWNER>.
+    ''',
+    type=BUILTIN.Undefined | BUILTIN.AnyURI,
+    lower=0,
+    upper=1,
+    exampleValue='http://www.exampleProcessOntology/BottomProduct')
 

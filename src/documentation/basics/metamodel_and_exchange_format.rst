@@ -302,7 +302,7 @@ An import of a model by another model.
 
 Attributes:
 
-- prefix: an simple string to be used to refer to the imported model (in order to avoid the potentially complex uri)
+- prefix: a simple string to be used to refer to the imported model (in order to avoid the potentially complex uri)
 
 - source: the uri of the imported model
 

@@ -4,7 +4,7 @@ PHYSICAL_QUANTITIES = Core.PhysicalQuantities
 
 Plant = MODEL(name='Plant')
 PLANT_ENUMS = Plant.Enumerations
-EQUIPMENT = Plant.Equipment
+EQUIPMENT = Plant.ProcessEquipment
 
 PLANT_TEMPLATES = TEMPLATE_MODEL(name='PlantTemplates')
 

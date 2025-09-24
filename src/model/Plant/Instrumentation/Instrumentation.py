@@ -3,7 +3,7 @@ DATA_TYPES = Core.DataTypes
 
 Plant = MODEL(name='Plant')
 PLANT_ENUMS = Plant.Enumerations
-EQUIPMENT = Plant.Equipment
+EQUIPMENT = Plant.ProcessEquipment
 PIPING = Plant.Piping
 PLANT_STRUCTURE = Plant.PlantStructure
 

@@ -27,7 +27,7 @@ Process.ProcessModel = CONCRETE_CLASS(
     description='''
     ''')
 
-Process.ProcessModel.Steps = COMPOSITION_PROPERTY(
+Process.ProcessModel.ProcessSteps = COMPOSITION_PROPERTY(
     description=r'''
         The  :sp:element:`ProcessSteps <Process.Process.ProcessStep>`
         of the <OWNER>.''',
@@ -43,11 +43,6 @@ Process.ProcessModel.Streams = COMPOSITION_PROPERTY(
     type=Process.Process.Stream,
     lower=0,
     upper=None)
-
-
-
-
-
 
 
 
@@ -802,6 +797,19 @@ PROCESS.InformationFlow.InformationValue = COMPOSITION_PROPERTY(
 
 PROCESS.ProcessStep = ABSTRACT_CLASS()
 
+PROCESS.ProcessStep.Role = DATA_PROPERTY(
+    type=DATA_TYPES.MultiLanguageString,
+    lower=0,
+    upper=1)
+
+PROCESS.ProcessStep.SubProcessSteps = COMPOSITION_PROPERTY(
+    description=r'''
+        The  :sp:element:`ProcessSteps <Process.Process.ProcessStep>`
+        of the <OWNER>.''',
+    type=PROCESS.ProcessStep,
+    lower=0,
+    upper=None)
+
 PROCESS.ProcessStep.AmbientPressure = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
@@ -1128,6 +1136,10 @@ PROCESS.GeneratingFlow.PressureDifference = COMPOSITION_PROPERTY(
             Value=2.2,
             Unit=PHYSICAL_QUANTITIES.PressureAbsoluteUnit.Bar)))
 
+PROCESS.Coalescing = CONCRETE_CLASS(
+    superTypes=[PROCESS.IncreasingParticleSize]
+    )
+
 PROCESS.Compressing = CONCRETE_CLASS(
     superTypes=[PROCESS.GeneratingFlow]
     )
@@ -1307,11 +1319,11 @@ PROCESS.Agglomerating.RotationalFrequency = COMPOSITION_PROPERTY(
             Value=120.,
             Unit=PHYSICAL_QUANTITIES.RotationalFrequencyUnit.ReciprocalMinute)))
 
-PROCESS.Crystallize = CONCRETE_CLASS(
+PROCESS.Crystallizing = CONCRETE_CLASS(
     superTypes=[PROCESS.IncreasingParticleSize]
     )
 
-PROCESS.Crystallize.Duty = COMPOSITION_PROPERTY(
+PROCESS.Crystallizing.Duty = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PowerUnit}]}],
@@ -2415,6 +2427,17 @@ PROCESS.Storing = ABSTRACT_CLASS(
     superTypes=[PROCESS.ProcessStep]
     )
 
+PROCESS.Storing.Volume = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.VolumeUnit}]}],
+    lower=0,
+    upper=None,
+    exampleValue=Core.QualifiedValue(
+        Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
+            Value=8.,
+            Unit=PHYSICAL_QUANTITIES.VolumeUnit.MetreSquared)))
+
 PROCESS.StoringFluids = CONCRETE_CLASS(
     superTypes=[PROCESS.Storing]
     )
@@ -2430,17 +2453,6 @@ PROCESS.StoringFluids.Level = COMPOSITION_PROPERTY(
             Value=250.,
             Unit=PHYSICAL_QUANTITIES.LengthUnit.Centimetre)))
 
-PROCESS.StoringFluids.Volume = COMPOSITION_PROPERTY(
-    type=Core.QualifiedValue[{
-        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
-            {'UnitType': PHYSICAL_QUANTITIES.VolumeUnit}]}],
-    lower=0,
-    upper=None,
-    exampleValue=Core.QualifiedValue(
-        Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
-            Value=800.,
-            Unit=PHYSICAL_QUANTITIES.VolumeUnit.Litre)))
-
 PROCESS.StoringInPressureVessel = CONCRETE_CLASS(
     superTypes=[PROCESS.StoringFluids]
     )
@@ -2452,17 +2464,6 @@ PROCESS.StoringInTank = CONCRETE_CLASS(
 PROCESS.StoringSolids = CONCRETE_CLASS(
     superTypes=[PROCESS.Storing]
     )
-
-PROCESS.StoringSolids.Volume = COMPOSITION_PROPERTY(
-    type=Core.QualifiedValue[{
-        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
-            {'UnitType': PHYSICAL_QUANTITIES.VolumeUnit}]}],
-    lower=0,
-    upper=None,
-    exampleValue=Core.QualifiedValue(
-        Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
-            Value=8.,
-            Unit=PHYSICAL_QUANTITIES.VolumeUnit.MetreSquared)))
 
 PROCESS.StoringInSilo = CONCRETE_CLASS(
     superTypes=[PROCESS.StoringSolids]
@@ -2520,11 +2521,16 @@ PROCESS.StoringInBattery = CONCRETE_CLASS(
     superTypes=[PROCESS.StoringElectricalEnergy]
     )
 
-PROCESS.SupplyFluids = CONCRETE_CLASS(
+
+PROCESS.StoringThermalEnergy = CONCRETE_CLASS(
     superTypes=[PROCESS.ProcessStep]
     )
 
-PROCESS.SupplyFluids.Capacity = COMPOSITION_PROPERTY(
+PROCESS.SupplyingFluids = CONCRETE_CLASS(
+    superTypes=[PROCESS.ProcessStep]
+    )
+
+PROCESS.SupplyingFluids.Capacity = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassUnit}]}],
@@ -2535,7 +2541,7 @@ PROCESS.SupplyFluids.Capacity = COMPOSITION_PROPERTY(
             Value=25.,
             Unit=PHYSICAL_QUANTITIES.MassUnit.Kilogram)))
 
-PROCESS.SupplyFluids.Flow = COMPOSITION_PROPERTY(
+PROCESS.SupplyingFluids.Flow = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],

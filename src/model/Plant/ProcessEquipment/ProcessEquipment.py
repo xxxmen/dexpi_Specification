@@ -9,7 +9,7 @@ PIPING = Plant.Piping
 PLANT_STRUCTURE = Plant.PlantStructure
 
 #TODO: description
-EQUIPMENT = Plant.Equipment = PACKAGE()
+PROCESS_EQUIPMENT = Plant.ProcessEquipment = PACKAGE()
 PLANT_TEMPLATES = TEMPLATE_MODEL(name='PlantTemplates')
 
 
@@ -23,7 +23,7 @@ PLANT_TEMPLATES = TEMPLATE_MODEL(name='PlantTemplates')
 #   Chamber
 #----------
 
-EQUIPMENT.Chamber = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.Chamber = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=JORD_RDL.CHAMBER,
     templates=[
@@ -41,7 +41,7 @@ EQUIPMENT.Chamber = CONCRETE_CLASS(
         PLANT_TEMPLATES.UpperLimitDesignTemperature,
         PLANT_TEMPLATES.Width])
 
-EQUIPMENT.Chamber.ChamberDescription = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Chamber.ChamberDescription = DATA_PROPERTY(
     rdl=DEXPI_RDL.CHAMBER_DESCRIPTION_ASSIGNMENT_CLASS,
     description=r'''
         The description of the <OWNER>.
@@ -55,7 +55,7 @@ EQUIPMENT.Chamber.ChamberDescription = DATA_PROPERTY(
                 Language='en',
                 Value='jacket chamber')]))
 
-EQUIPMENT.Chamber.ChamberFunction = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Chamber.ChamberFunction = DATA_PROPERTY(
     rdl=DEXPI_RDL.CHAMBER_FUNCTION_SPECIALIZATION,
     description=r'''
         A specialization indicating the function of the <OWNER>.
@@ -65,7 +65,7 @@ EQUIPMENT.Chamber.ChamberFunction = DATA_PROPERTY(
     upper=1,
     exampleValue=PLANT_ENUMS.ChamberFunctionClassification.Heating)
 
-EQUIPMENT.Chamber.ChamberFunctionRepresentation = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Chamber.ChamberFunctionRepresentation = DATA_PROPERTY(
     rdl=DEXPI_RDL.CHAMBER_FUNCTION_ASSIGNMENT_CLASS,
     description=r'''
         A short textual description of the function of the <OWNER>.
@@ -79,16 +79,16 @@ EQUIPMENT.Chamber.ChamberFunctionRepresentation = DATA_PROPERTY(
 #   ChamberOwner
 #---------------
 
-EQUIPMENT.ChamberOwner = ABSTRACT_CLASS(
+PROCESS_EQUIPMENT.ChamberOwner = ABSTRACT_CLASS(
     description=r'''
         An object that can have chambers.
     ''')
 
-EQUIPMENT.ChamberOwner.Chambers = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.ChamberOwner.Chambers = COMPOSITION_PROPERTY(
     description=r'''
         The :sp:element:`Chambers <!Plant.Equipment.Chamber>` of the <!OWNER>.
     ''',
-    type=EQUIPMENT.Chamber,
+    type=PROCESS_EQUIPMENT.Chamber,
     lower=0,
     upper=None)
 
@@ -96,7 +96,7 @@ EQUIPMENT.ChamberOwner.Chambers = COMPOSITION_PROPERTY(
 #   Nozzle
 #---------
 
-EQUIPMENT.Nozzle = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.Nozzle = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject,
                 INSTRUMENTATION.ActuatingElectricalLocation,
                 INSTRUMENTATION.SensingLocation,
@@ -111,7 +111,7 @@ EQUIPMENT.Nozzle = CONCRETE_CLASS(
         #TODO: example 'N2'
         PLANT_TEMPLATES.SubTagName])
 
-EQUIPMENT.Nozzle.NominalPressureNumericalValueRepresentation = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Nozzle.NominalPressureNumericalValueRepresentation = DATA_PROPERTY(
     rdl=DEXPI_RDL.NOMINAL_PRESSURE_NUMERICAL_VALUE_REPRESENTATION_ASSIGNMENT_CLASS,
     description=r'''
         A readable representation of the numerical value of the nominal
@@ -122,7 +122,7 @@ EQUIPMENT.Nozzle.NominalPressureNumericalValueRepresentation = DATA_PROPERTY(
     upper=1,
     exampleValue='40')
 
-EQUIPMENT.Nozzle.NominalPressureRepresentation = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Nozzle.NominalPressureRepresentation = DATA_PROPERTY(
     rdl=DEXPI_RDL.NOMINAL_PRESSURE_REPRESENTATION_ASSIGNMENT_CLASS,
     description=r'''
         A readable representation of the nominal pressure of the <OWNER>. It normally contains
@@ -133,7 +133,7 @@ EQUIPMENT.Nozzle.NominalPressureRepresentation = DATA_PROPERTY(
     upper=1,
     exampleValue='PN 40')
 
-EQUIPMENT.Nozzle.NominalPressureStandard = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Nozzle.NominalPressureStandard = DATA_PROPERTY(
     rdl=DEXPI_RDL.NOMINAL_PRESSURE_STANDARD_SPECIALIZATION,
     description=r'''
         The nominal pressure of the <OWNER>, given as a reference to a
@@ -144,7 +144,7 @@ EQUIPMENT.Nozzle.NominalPressureStandard = DATA_PROPERTY(
     upper=1,
     exampleValue=PLANT_ENUMS.NominalPressureStandardClassification.En1333Pn40Artefact)
 
-EQUIPMENT.Nozzle.NominalPressureTypeRepresentation = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Nozzle.NominalPressureTypeRepresentation = DATA_PROPERTY(
     rdl=DEXPI_RDL.NOMINAL_PRESSURE_TYPE_REPRESENTATION_ASSIGNMENT_CLASS,
     description=r'''
         A readable representation of the type or unit of measure of the nominal pressure of the <OWNER>.
@@ -154,20 +154,20 @@ EQUIPMENT.Nozzle.NominalPressureTypeRepresentation = DATA_PROPERTY(
     upper=1,
     exampleValue='PN')
 
-EQUIPMENT.Nozzle.Chamber = REFERENCE_PROPERTY(
+PROCESS_EQUIPMENT.Nozzle.Chamber = REFERENCE_PROPERTY(
     description=r'''
         The :sp:element:`~Plant.Equipment.Chamber` at which the <!OWNER> is located, if
         applicable. The :sp:element:`!~Plant.Equipment.Chamber` must be a component of the same object
         as the :sp:element:`!~Plant.Equipment.Nozzle`.
     ''',
-    type=EQUIPMENT.Chamber,
+    type=PROCESS_EQUIPMENT.Chamber,
     lower=0,
     upper=1,
     oppositeLower=0,
     oppositeUpper=None)
 
-EQUIPMENT.AccessNozzle = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Nozzle],
+PROCESS_EQUIPMENT.AccessNozzle = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Nozzle],
     rdl=DEXPI_RDL.ACCESS_NOZZLE,
     description=r'''
         A :sp:element:`~Plant.Equipment.Nozzle` intended to enable or facilitate access to the interior of its owner.
@@ -175,8 +175,8 @@ EQUIPMENT.AccessNozzle = CONCRETE_CLASS(
         :sp:element:`~Plant.Piping.SightGlass` for piping components.
     ''')
 
-EQUIPMENT.InstrumentNozzle = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Nozzle],
+PROCESS_EQUIPMENT.InstrumentNozzle = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Nozzle],
     rdl=JORD_RDL.INSTRUMENT_NOZZLE,
     description=r'''
         A :sp:element:`~Plant.Equipment.Nozzle` intended for connecting an instrument
@@ -184,8 +184,8 @@ EQUIPMENT.InstrumentNozzle = CONCRETE_CLASS(
         `<http://data.posccaesar.org/rdl/RDS431675630>`_).
     ''')
 
-EQUIPMENT.ProcessNozzle = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Nozzle],
+PROCESS_EQUIPMENT.ProcessNozzle = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Nozzle],
     rdl=JORD_RDL.PROCESS_NOZZLE,
     description=r'''
         A :sp:element:`~Plant.Equipment.Nozzle` intended to enable transfer of process material
@@ -197,16 +197,16 @@ EQUIPMENT.ProcessNozzle = CONCRETE_CLASS(
 #   NozzleOwner
 #--------------
 
-EQUIPMENT.NozzleOwner = ABSTRACT_CLASS(
+PROCESS_EQUIPMENT.NozzleOwner = ABSTRACT_CLASS(
     description=r'''
         An object that can have nozzles.
     ''')
 
-EQUIPMENT.NozzleOwner.Nozzles = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.NozzleOwner.Nozzles = COMPOSITION_PROPERTY(
     description=r'''
         The nozzles of the <!OWNER>.
     ''',
-    type=EQUIPMENT.Nozzle,
+    type=PROCESS_EQUIPMENT.Nozzle,
     lower=0,
     upper=None)
 
@@ -214,14 +214,14 @@ EQUIPMENT.NozzleOwner.Nozzles = COMPOSITION_PROPERTY(
 #   TaggedPlantItem
 #------------------
 
-EQUIPMENT.TaggedPlantItem = ABSTRACT_CLASS(
+PROCESS_EQUIPMENT.TaggedPlantItem = ABSTRACT_CLASS(
     superTypes=[Core.ConceptualObject,
                 PLANT_STRUCTURE.TechnicalItem],
     description=r'''
         A fully tagged item in a plant.
     ''')
 
-EQUIPMENT.TaggedPlantItem.TagName = DATA_PROPERTY(
+PROCESS_EQUIPMENT.TaggedPlantItem.TagName = DATA_PROPERTY(
     rdl=DEXPI_RDL.TAG_NAME_ASSIGNMENT_CLASS,
     description=r'''
         The tag number of the <OWNER>. See also <OWNER.TagNamePrefix>,
@@ -232,7 +232,7 @@ EQUIPMENT.TaggedPlantItem.TagName = DATA_PROPERTY(
     upper=1,
     exampleValue='P4714-A')
 
-EQUIPMENT.TaggedPlantItem.TagNamePrefix = DATA_PROPERTY(
+PROCESS_EQUIPMENT.TaggedPlantItem.TagNamePrefix = DATA_PROPERTY(
     rdl=DEXPI_RDL.TAG_NAME_PREFIX_ASSIGNMENT_CLASS,
     description=r'''
         The prefix part of the tag number of the <OWNER>. For example, the
@@ -245,7 +245,7 @@ EQUIPMENT.TaggedPlantItem.TagNamePrefix = DATA_PROPERTY(
     upper=1,
     exampleValue='P')
 
-EQUIPMENT.TaggedPlantItem.TagNameSequenceNumber = DATA_PROPERTY(
+PROCESS_EQUIPMENT.TaggedPlantItem.TagNameSequenceNumber = DATA_PROPERTY(
     rdl=DEXPI_RDL.TAG_NAME_SEQUENCE_NUMBER_ASSIGNMENT_CLASS,
     description=r'''
         The sequence number part of the tag number of the <OWNER>. For example,
@@ -256,7 +256,7 @@ EQUIPMENT.TaggedPlantItem.TagNameSequenceNumber = DATA_PROPERTY(
     upper=1,
     exampleValue='4714')
 
-EQUIPMENT.TaggedPlantItem.TagNameSuffix = DATA_PROPERTY(
+PROCESS_EQUIPMENT.TaggedPlantItem.TagNameSuffix = DATA_PROPERTY(
     rdl=DEXPI_RDL.TAG_NAME_SUFFIX_ASSIGNMENT_CLASS,
     description=r'''
         The suffix part of the tag number of an <OWNER> item. For example, the
@@ -267,14 +267,14 @@ EQUIPMENT.TaggedPlantItem.TagNameSuffix = DATA_PROPERTY(
     upper=1,
     exampleValue='A')
 
-EQUIPMENT.TransmissionDriver = ABSTRACT_CLASS(
+PROCESS_EQUIPMENT.TransmissionDriver = ABSTRACT_CLASS(
     description=r'''
         A Driver applied to drive :sp:element:`TransmissionSystems <Plant.Equipment.TransmissionSystem>`.
     ''')
 
-EQUIPMENT.TransmissionSystem = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.TransmissionSystem = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject,
-                EQUIPMENT.TransmissionDriver],
+                PROCESS_EQUIPMENT.TransmissionDriver],
     rdl=JORD_RDL.TRANSMISSION_SYSTEM,
     description=r'''
         A rotating equipment system that can transmit mechanical power from its
@@ -283,25 +283,25 @@ EQUIPMENT.TransmissionSystem = CONCRETE_CLASS(
     ''',
     templates=[PLANT_TEMPLATES.SubTagName])
 
-EQUIPMENT.TransmissionSystem.Driver = REFERENCE_PROPERTY(
+PROCESS_EQUIPMENT.TransmissionSystem.Driver = REFERENCE_PROPERTY(
     description=r'''
         The :sp:element:`~Plant.Equipment.TransmissionDriver` that drives the <!OWNER>.
     ''',
-    type=EQUIPMENT.TransmissionDriver,
+    type=PROCESS_EQUIPMENT.TransmissionDriver,
     lower=0,
     upper=1,
     oppositeLower=0,
     oppositeUpper=1)
 
-EQUIPMENT.TransmissionSystem.GearBoxes = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.TransmissionSystem.GearBoxes = COMPOSITION_PROPERTY(
     description=r'''
         The gear boxes that are components of the <!OWNER>.
     ''',
-    type=EQUIPMENT.GearBox,
+    type=PROCESS_EQUIPMENT.GearBox,
     lower=0,
     upper=None)
 
-EQUIPMENT.GearBox = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.GearBox = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=JORD_RDL.GEARBOX,
     description=r'''
@@ -315,7 +315,7 @@ EQUIPMENT.GearBox = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignOutletPower,
         PLANT_TEMPLATES.SubTagName])
 
-EQUIPMENT.GearBox.DesignOutletRotationalFrequency = DATA_PROPERTY(
+PROCESS_EQUIPMENT.GearBox.DesignOutletRotationalFrequency = DATA_PROPERTY(
     rdl=DEXPI_RDL.DESIGN_OUTLET_ROTATIONAL_FREQUENCY,
     description='''
         The outlet rotational frequency for which the <OWNER> is designed.
@@ -332,37 +332,37 @@ EQUIPMENT.GearBox.DesignOutletRotationalFrequency = DATA_PROPERTY(
 #   Equipment
 #------------
 
-EQUIPMENT.Equipment = ABSTRACT_CLASS(
-    superTypes=[EQUIPMENT.ChamberOwner,
-                EQUIPMENT.NozzleOwner,
-                EQUIPMENT.TaggedPlantItem,
-                EQUIPMENT.TransmissionDriver],
+PROCESS_EQUIPMENT.ProcessEquipment = ABSTRACT_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ChamberOwner,
+                PROCESS_EQUIPMENT.NozzleOwner,
+                PROCESS_EQUIPMENT.TaggedPlantItem,
+                PROCESS_EQUIPMENT.TransmissionDriver],
     # TODO: Description? What about tagged plant item?
     description=r'''
         An apparatus or machine.
     ''')
 
-EQUIPMENT.Equipment.DrivingTransmissionSystem = REFERENCE_PROPERTY(
+PROCESS_EQUIPMENT.ProcessEquipment.DrivingTransmissionSystem = REFERENCE_PROPERTY(
     description=r'''
         The :sp:element:`~Plant.Equipment.TransmissionSystem` that drives the <!OWNER>.
         If given, it must be among the :sp:element:`~Plant.Equipment.Equipment.TransmissionSystems`
         of the same <!OWNER>.
     ''',
-    type=EQUIPMENT.TransmissionSystem,
+    type=PROCESS_EQUIPMENT.TransmissionSystem,
     lower=0,
     upper=1,
     oppositeLower=0,
     oppositeUpper=1)
 
-EQUIPMENT.Equipment.DryingChambers = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.ProcessEquipment.DryingChambers = COMPOSITION_PROPERTY(
     description=r'''
         The DryingChambers of the <!OWNER>.
     ''',
-    type=EQUIPMENT.DryingChamber,
+    type=PROCESS_EQUIPMENT.DryingChamber,
     lower=0,
     upper=None)
 
-EQUIPMENT.Equipment.EquipmentDescription = DATA_PROPERTY(
+PROCESS_EQUIPMENT.ProcessEquipment.EquipmentDescription = DATA_PROPERTY(
     rdl=JORD_RDL.EQUIPMENT_DESCRIPTION_ASSIGNMENT_CLASS,
     description=r'''
         A short description of the <OWNER> in natural language.
@@ -379,43 +379,43 @@ EQUIPMENT.Equipment.EquipmentDescription = DATA_PROPERTY(
                 Language='en',
                 Value='process gas cooler')]))
 
-EQUIPMENT.Equipment.Motors = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.ProcessEquipment.Motors = COMPOSITION_PROPERTY(
     description=r'''
         The motors that are components of the <!OWNER>.
     ''',
-    type=EQUIPMENT.MotorAsComponent,
+    type=PROCESS_EQUIPMENT.MotorAsComponent,
     lower=0,
     upper=None)
 
-EQUIPMENT.Equipment.Mounts = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.ProcessEquipment.Mounts = COMPOSITION_PROPERTY(
     description=r'''
         The :sp:element:`Mounts <Plant.Equipment.Mount>` that are attached to the <!OWNER>.
     ''',
-    type=EQUIPMENT.Mount,
+    type=PROCESS_EQUIPMENT.Mount,
     lower=0,
     upper=None)
 
-EQUIPMENT.Equipment.SprayNozzles = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.ProcessEquipment.SprayNozzles = COMPOSITION_PROPERTY(
     description=r'''
         The :sp:element:`SprayNozzles <!Plant.Equipment.SprayNozzle>` of the <!OWNER>.
     ''',
-    type=EQUIPMENT.SprayNozzle,
+    type=PROCESS_EQUIPMENT.SprayNozzle,
     lower=0,
     upper=None)
 
-EQUIPMENT.Equipment.TransmissionSystems = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.ProcessEquipment.TransmissionSystems = COMPOSITION_PROPERTY(
     description=r'''
         The :sp:name:`TransmissionSystems` that are components of the <!OWNER>.
     ''',
-    type=EQUIPMENT.TransmissionSystem,
+    type=PROCESS_EQUIPMENT.TransmissionSystem,
     lower=0,
     upper=None)
 
-EQUIPMENT.Equipment.Vents = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.ProcessEquipment.Vents = COMPOSITION_PROPERTY(
     description=r'''
         The :sp:name:`EquipmentVents` that are components of the <!OWNER>.
     ''',
-    type=EQUIPMENT.EquipmentVent,
+    type=PROCESS_EQUIPMENT.EquipmentVent,
     lower=0,
     upper=None)
 
@@ -430,7 +430,7 @@ EQUIPMENT.Equipment.Vents = COMPOSITION_PROPERTY(
 #   AgitatorRotor
 #----------------
 
-EQUIPMENT.AgitatorRotor = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.AgitatorRotor = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.AGITATOR_ROTOR,
     description=r'''
@@ -442,7 +442,7 @@ EQUIPMENT.AgitatorRotor = CONCRETE_CLASS(
         PLANT_TEMPLATES.Diameter,
         PLANT_TEMPLATES.MaterialOfConstructionCode])
 
-EQUIPMENT.AgitatorRotor.LengthToMountingFlange = DATA_PROPERTY(
+PROCESS_EQUIPMENT.AgitatorRotor.LengthToMountingFlange = DATA_PROPERTY(
     rdl=DEXPI_RDL.LENGTH_TO_MOUNTING_FLANGE,
     description='''
         The length to the mounting flange of the <OWNER>.
@@ -455,7 +455,7 @@ EQUIPMENT.AgitatorRotor.LengthToMountingFlange = DATA_PROPERTY(
         Value=80,
         Unit=PHYSICAL_QUANTITIES.LengthUnit.Centimetre))
 
-EQUIPMENT.AgitatorRotor.RotorType = DATA_PROPERTY(
+PROCESS_EQUIPMENT.AgitatorRotor.RotorType = DATA_PROPERTY(
     rdl=DEXPI_RDL.ROTOR_TYPE_ASSIGNMENT_CLASS,
     description=r'''
         The rotor type of the <OWNER>.
@@ -469,14 +469,14 @@ EQUIPMENT.AgitatorRotor.RotorType = DATA_PROPERTY(
 #   ColumnInternalsArrangement
 #-----------------------------
 
-EQUIPMENT.ColumnInternalsArrangement = ABSTRACT_CLASS(
+PROCESS_EQUIPMENT.ColumnInternalsArrangement = ABSTRACT_CLASS(
     superTypes=[Core.ConceptualObject],
     description=r'''
         The internals of a column, e.g., trays or packings.
     ''')
 
-EQUIPMENT.ColumnPackingsArrangement = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.ColumnInternalsArrangement],
+PROCESS_EQUIPMENT.ColumnPackingsArrangement = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ColumnInternalsArrangement],
     rdl=DEXPI_RDL.COLUMN_PACKINGS_ARRANGEMENT,
     description=r'''
         The packings of a column.
@@ -485,7 +485,7 @@ EQUIPMENT.ColumnPackingsArrangement = CONCRETE_CLASS(
         PLANT_TEMPLATES.Height,
         PLANT_TEMPLATES.MaterialOfConstructionCode])
 
-EQUIPMENT.ColumnPackingsArrangement.NumberOfPackings = DATA_PROPERTY(
+PROCESS_EQUIPMENT.ColumnPackingsArrangement.NumberOfPackings = DATA_PROPERTY(
     rdl=DEXPI_RDL.NUMBER_OF_PACKINGS,
     description=r'''
         The number of packings in the <OWNER>.
@@ -495,7 +495,7 @@ EQUIPMENT.ColumnPackingsArrangement.NumberOfPackings = DATA_PROPERTY(
     upper=1,
     exampleValue=300)
 
-EQUIPMENT.ColumnPackingsArrangement.PackingType = DATA_PROPERTY(
+PROCESS_EQUIPMENT.ColumnPackingsArrangement.PackingType = DATA_PROPERTY(
     rdl=DEXPI_RDL.PACKING_TYPE_ASSIGNMENT_CLASS,
     description=r'''
         The type of the packings in the <OWNER>.
@@ -509,7 +509,7 @@ EQUIPMENT.ColumnPackingsArrangement.PackingType = DATA_PROPERTY(
 #   ColumnSection
 #----------------
 
-EQUIPMENT.ColumnSection = ABSTRACT_CLASS(
+PROCESS_EQUIPMENT.ColumnSection = ABSTRACT_CLASS(
     superTypes=[Core.ConceptualObject],
     description=r'''
         A column section.
@@ -518,23 +518,23 @@ EQUIPMENT.ColumnSection = ABSTRACT_CLASS(
         PLANT_TEMPLATES.Height,
         PLANT_TEMPLATES.InsideDiameter])
 
-EQUIPMENT.ColumnSection.Internals = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.ColumnSection.Internals = COMPOSITION_PROPERTY(
     description=r'''
         The :sp:element:`~Plant.Equipment.ColumnInternalsArrangement` of the <!OWNER>.
     ''',
-    type=EQUIPMENT.ColumnInternalsArrangement,
+    type=PROCESS_EQUIPMENT.ColumnInternalsArrangement,
     lower=0,
     upper=1)
 
-EQUIPMENT.ColumnTraysArrangement = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.ColumnInternalsArrangement],
+PROCESS_EQUIPMENT.ColumnTraysArrangement = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ColumnInternalsArrangement],
     rdl=DEXPI_RDL.COLUMN_TRAYS_ARRANGEMENT,
     description=r'''
         The trays of a column.
     ''',
     templates=[PLANT_TEMPLATES.MaterialOfConstructionCode])
 
-EQUIPMENT.ColumnTraysArrangement.NumberOfTrays = DATA_PROPERTY(
+PROCESS_EQUIPMENT.ColumnTraysArrangement.NumberOfTrays = DATA_PROPERTY(
     rdl=DEXPI_RDL.NUMBER_OF_TRAYS,
     description=r'''
         The number of trays in the <OWNER>.
@@ -544,7 +544,7 @@ EQUIPMENT.ColumnTraysArrangement.NumberOfTrays = DATA_PROPERTY(
     upper=1,
     exampleValue=16)
 
-EQUIPMENT.ColumnTraysArrangement.TrayType = DATA_PROPERTY(
+PROCESS_EQUIPMENT.ColumnTraysArrangement.TrayType = DATA_PROPERTY(
     rdl=DEXPI_RDL.TRAY_TYPE_ASSIGNMENT_CLASS,
     description=r'''
         The type of the trays in the <OWNER>.
@@ -554,16 +554,16 @@ EQUIPMENT.ColumnTraysArrangement.TrayType = DATA_PROPERTY(
     upper=1,
     exampleValue='sieve trays')
 
-EQUIPMENT.TaggedColumnSection = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.ColumnSection,
-                EQUIPMENT.TaggedPlantItem],
+PROCESS_EQUIPMENT.TaggedColumnSection = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ColumnSection,
+                PROCESS_EQUIPMENT.TaggedPlantItem],
     rdl=DEXPI_RDL.COLUMN_SECTION,
     description=r'''
         A fully tagged column section.
     ''')
 
-EQUIPMENT.SubTaggedColumnSection = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.ColumnSection],
+PROCESS_EQUIPMENT.SubTaggedColumnSection = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ColumnSection],
     rdl=DEXPI_RDL.COLUMN_SECTION,
     description=r'''
         A sub tagged column section.
@@ -572,7 +572,7 @@ EQUIPMENT.SubTaggedColumnSection = CONCRETE_CLASS(
         #TODO: example 'Section1'
         PLANT_TEMPLATES.SubTagName])
 
-EQUIPMENT.Displacer = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.Displacer = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.DISPLACER,
     description=r'''
@@ -583,7 +583,7 @@ EQUIPMENT.Displacer = CONCRETE_CLASS(
         PLANT_TEMPLATES.MaterialOfConstructionCode,
         PLANT_TEMPLATES.StageIdentifier])
 
-EQUIPMENT.Displacer.VolumePerStroke = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Displacer.VolumePerStroke = DATA_PROPERTY(
     rdl=JORD_RDL.VOLUME_PER_STROKE,
     description='''
         The volume per stroke of the <OWNER>.
@@ -600,7 +600,7 @@ EQUIPMENT.Displacer.VolumePerStroke = DATA_PROPERTY(
 #   FilterUnit
 #-------------
 
-EQUIPMENT.FilterUnit = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.FilterUnit = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.FILTER_UNIT,
     description=r'''
@@ -612,7 +612,7 @@ EQUIPMENT.FilterUnit = CONCRETE_CLASS(
         PLANT_TEMPLATES.MaterialOfConstructionCode,
         PLANT_TEMPLATES.UpperLimitPermeableParticleDiameter])
 
-EQUIPMENT.FilterUnit.FilterArea = DATA_PROPERTY(
+PROCESS_EQUIPMENT.FilterUnit.FilterArea = DATA_PROPERTY(
     rdl=DEXPI_RDL.FILTER_AREA,
     description='''
         The filter area of the <OWNER>.
@@ -626,7 +626,7 @@ EQUIPMENT.FilterUnit.FilterArea = DATA_PROPERTY(
         Unit=PHYSICAL_QUANTITIES.AreaUnit.MetreSquared))
 
 # TODO: check name
-EQUIPMENT.FilterUnit.LowerLimitAllowableSolidsConcentration = DATA_PROPERTY(
+PROCESS_EQUIPMENT.FilterUnit.LowerLimitAllowableSolidsConcentration = DATA_PROPERTY(
     rdl=DEXPI_RDL.LOWER_LIMIT_ALLOWABLE_SOLIDS_CONCENTRATION,
     description='''
         The lower limit for the concentration for solids.
@@ -639,7 +639,7 @@ EQUIPMENT.FilterUnit.LowerLimitAllowableSolidsConcentration = DATA_PROPERTY(
         Value=10,
         Unit=PHYSICAL_QUANTITIES.PercentageUnit.Percent))
 
-EQUIPMENT.FilterUnit.LowerLimitPermeableParticleDiameter = DATA_PROPERTY(
+PROCESS_EQUIPMENT.FilterUnit.LowerLimitPermeableParticleDiameter = DATA_PROPERTY(
     rdl=DEXPI_RDL.LOWER_LIMIT_PERMEABLE_PARTICLE_DIAMETER,
     description='''
         The lower limit for the particle size.
@@ -652,7 +652,7 @@ EQUIPMENT.FilterUnit.LowerLimitPermeableParticleDiameter = DATA_PROPERTY(
         Value=50,
         Unit=PHYSICAL_QUANTITIES.LengthUnit.Micrometre))
 
-EQUIPMENT.FilterUnit.NumberOfFilterElements = DATA_PROPERTY(
+PROCESS_EQUIPMENT.FilterUnit.NumberOfFilterElements = DATA_PROPERTY(
     rdl=DEXPI_RDL.NUMBER_OF_FILTER_ELEMENTS,
     description=r'''
         The number of filter elements in the <OWNER>.
@@ -663,7 +663,7 @@ EQUIPMENT.FilterUnit.NumberOfFilterElements = DATA_PROPERTY(
     exampleValue=36)
 
 # TODO: check name
-EQUIPMENT.FilterUnit.UpperLimitAllowableSolidsConcentration = DATA_PROPERTY(
+PROCESS_EQUIPMENT.FilterUnit.UpperLimitAllowableSolidsConcentration = DATA_PROPERTY(
     rdl=DEXPI_RDL.UPPER_LIMIT_ALLOWABLE_SOLIDS_CONCENTRATION,
     description='''
         The upper limit for the concentration for solids.
@@ -680,7 +680,7 @@ EQUIPMENT.FilterUnit.UpperLimitAllowableSolidsConcentration = DATA_PROPERTY(
 #   HeatExchangerRotor
 #---------------------
 
-EQUIPMENT.HeatExchangerRotor = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.HeatExchangerRotor = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.HEAT_EXCHANGER_ROTOR,
     description=r'''
@@ -690,7 +690,7 @@ EQUIPMENT.HeatExchangerRotor = CONCRETE_CLASS(
         PLANT_TEMPLATES.Chamber,
         PLANT_TEMPLATES.MaterialOfConstructionCode])
 
-EQUIPMENT.Impeller = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.Impeller = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=JORD_RDL.IMPELLER,
     description=r'''
@@ -709,7 +709,7 @@ EQUIPMENT.Impeller = CONCRETE_CLASS(
 #   MixingElementAssembly
 #------------------------
 
-EQUIPMENT.MixingElementAssembly = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.MixingElementAssembly = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.MIXING_ELEMENT_ASSEMBLY,
     description=r'''
@@ -719,7 +719,7 @@ EQUIPMENT.MixingElementAssembly = CONCRETE_CLASS(
         PLANT_TEMPLATES.Chamber,
         PLANT_TEMPLATES.MaterialOfConstructionCode])
 
-EQUIPMENT.MixingElementAssembly.NumberOfMixingElements = DATA_PROPERTY(
+PROCESS_EQUIPMENT.MixingElementAssembly.NumberOfMixingElements = DATA_PROPERTY(
     rdl=DEXPI_RDL.NUMBER_OF_MIXING_ELEMENTS,
     description=r'''
         The number of mixing elements in the <OWNER>.
@@ -729,7 +729,7 @@ EQUIPMENT.MixingElementAssembly.NumberOfMixingElements = DATA_PROPERTY(
     upper=1,
     exampleValue=5)
 
-EQUIPMENT.Mount = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.Mount = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject,
                 INSTRUMENTATION.SensingLocation],
     rdl=DEXPI_RDL.MOUNT,
@@ -742,7 +742,7 @@ EQUIPMENT.Mount = CONCRETE_CLASS(
     templates=[
         PLANT_TEMPLATES.SubTagName])
 
-EQUIPMENT.Mount.MountedObject = REFERENCE_PROPERTY(
+PROCESS_EQUIPMENT.Mount.MountedObject = REFERENCE_PROPERTY(
     description=r'''
         The object that is mounted.
     ''',
@@ -756,12 +756,12 @@ EQUIPMENT.Mount.MountedObject = REFERENCE_PROPERTY(
 #   TubeBundle
 #-------------
 
-EQUIPMENT.TubeBundle = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.TubeBundle = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=JORD_RDL.TUBE_BUNDLE,
     templates=[PLANT_TEMPLATES.Chamber])
 
-EQUIPMENT.TubeBundle.NumberOfTubes = DATA_PROPERTY(
+PROCESS_EQUIPMENT.TubeBundle.NumberOfTubes = DATA_PROPERTY(
     rdl=JORD_RDL.NUMBER_OF_TUBES,
     description=r'''
         The number of tubes of the <OWNER>.
@@ -771,7 +771,7 @@ EQUIPMENT.TubeBundle.NumberOfTubes = DATA_PROPERTY(
     upper=1,
     exampleValue=36)
 
-EQUIPMENT.TubeBundle.TubeLength = DATA_PROPERTY(
+PROCESS_EQUIPMENT.TubeBundle.TubeLength = DATA_PROPERTY(
     rdl=JORD_RDL.TUBE_LENGTH,
     description='''
         The length of the tubes of the <OWNER>.
@@ -784,7 +784,7 @@ EQUIPMENT.TubeBundle.TubeLength = DATA_PROPERTY(
         Value=2200,
         Unit=PHYSICAL_QUANTITIES.LengthUnit.Millimetre))
 
-EQUIPMENT.TubeBundle.TubeMaterialOfConstructionCode = DATA_PROPERTY(
+PROCESS_EQUIPMENT.TubeBundle.TubeMaterialOfConstructionCode = DATA_PROPERTY(
     rdl=DEXPI_RDL.TUBE_MATERIAL_OF_CONSTRUCTION_CODE_ASSIGNMENT_CLASS,
     description=r'''
         A code that gives the material of construction of the tubes of the
@@ -795,7 +795,7 @@ EQUIPMENT.TubeBundle.TubeMaterialOfConstructionCode = DATA_PROPERTY(
     upper=1,
     exampleValue='1.4306')
 
-EQUIPMENT.TubeBundle.TubeNominalDiameterNumericalValueRepresentation = DATA_PROPERTY(
+PROCESS_EQUIPMENT.TubeBundle.TubeNominalDiameterNumericalValueRepresentation = DATA_PROPERTY(
     rdl=DEXPI_RDL.TUBE_NOMINAL_DIAMETER_NUMERICAL_VALUE_REPRESENTATION_ASSIGNMENT_CLASS,
     description=r'''
         A readable representation of the numerical value of the nominal diameter
@@ -806,7 +806,7 @@ EQUIPMENT.TubeBundle.TubeNominalDiameterNumericalValueRepresentation = DATA_PROP
     upper=1,
     exampleValue='25')
 
-EQUIPMENT.TubeBundle.TubeNominalDiameterRepresentation = DATA_PROPERTY(
+PROCESS_EQUIPMENT.TubeBundle.TubeNominalDiameterRepresentation = DATA_PROPERTY(
     rdl=DEXPI_RDL.TUBE_NOMINAL_DIAMETER_REPRESENTATION_ASSIGNMENT_CLASS,
     description=r'''
         A readable representation of the nominal diameter of the tubes.
@@ -816,7 +816,7 @@ EQUIPMENT.TubeBundle.TubeNominalDiameterRepresentation = DATA_PROPERTY(
     upper=1,
     exampleValue='DN 25')
 
-EQUIPMENT.TubeBundle.TubeNominalDiameterStandard = DATA_PROPERTY(
+PROCESS_EQUIPMENT.TubeBundle.TubeNominalDiameterStandard = DATA_PROPERTY(
     rdl=DEXPI_RDL.TUBE_NOMINAL_DIAMETER_STANDARD_SPECIALIZATION,
     description=r'''
         The nominal diameter of the tubes, given as a reference to a nominal
@@ -827,7 +827,7 @@ EQUIPMENT.TubeBundle.TubeNominalDiameterStandard = DATA_PROPERTY(
     upper=1,
     exampleValue=PLANT_ENUMS.NominalDiameterStandardClassification.Din2448ObjectDn25)
 
-EQUIPMENT.TubeBundle.TubeNominalDiameterTypeRepresentation = DATA_PROPERTY(
+PROCESS_EQUIPMENT.TubeBundle.TubeNominalDiameterTypeRepresentation = DATA_PROPERTY(
     rdl=DEXPI_RDL.TUBE_NOMINAL_DIAMETER_TYPE_REPRESENTATION_ASSIGNMENT_CLASS,
     description=r'''
         A readable representation of the type of the nominal diameter of the
@@ -845,8 +845,8 @@ EQUIPMENT.TubeBundle.TubeNominalDiameterTypeRepresentation = DATA_PROPERTY(
 #   EQUIPMENT TYPES AND SUBTYPES
 ################################
 
-EQUIPMENT.Agitator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Agitator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.AGITATOR,
     description=r'''
         An Agitator is a dynamic mixer that stirs or shakes fluids by reaction
@@ -856,11 +856,11 @@ EQUIPMENT.Agitator = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignRotationalSpeed,
         PLANT_TEMPLATES.DesignShaftPower])
 
-EQUIPMENT.Agitator.Rotor = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.Agitator.Rotor = COMPOSITION_PROPERTY(
     description=r'''
         The rotor of the <!OWNER>.
     ''',
-    type=EQUIPMENT.AgitatorRotor,
+    type=PROCESS_EQUIPMENT.AgitatorRotor,
     lower=0,
     upper=1)
 
@@ -868,8 +868,8 @@ EQUIPMENT.Agitator.Rotor = COMPOSITION_PROPERTY(
 #   01 Vessel
 #------------
 
-EQUIPMENT.Vessel = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Vessel = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.VESSEL,
     description=r'''
         A container intended for storage and/or processing of fluids or
@@ -879,21 +879,21 @@ EQUIPMENT.Vessel = CONCRETE_CLASS(
         #TODO: check name NominalCapacity(Volume)
         PLANT_TEMPLATES.NominalCapacityVolume])
 
-EQUIPMENT.Vessel.ColumnSections = REFERENCE_PROPERTY(
+PROCESS_EQUIPMENT.Vessel.ColumnSections = REFERENCE_PROPERTY(
     description=r'''
         The column sections of the <!OWNER>, if applicable.
     ''',
-    type=EQUIPMENT.TaggedColumnSection,
+    type=PROCESS_EQUIPMENT.TaggedColumnSection,
     lower=0,
     upper=None,
     oppositeLower=0,
     oppositeUpper=1)
 
-EQUIPMENT.Vessel.Agitator = REFERENCE_PROPERTY(
+PROCESS_EQUIPMENT.Vessel.Agitator = REFERENCE_PROPERTY(
     description=r'''
         The :sp:element:`~Plant.Equipment.Agitator` of the <!OWNER>, if applicable.
     ''',
-    type=EQUIPMENT.Agitator,
+    type=PROCESS_EQUIPMENT.Agitator,
     lower=0,
     upper=1,
     oppositeLower=0,
@@ -903,8 +903,8 @@ EQUIPMENT.Vessel.Agitator = REFERENCE_PROPERTY(
 #   01 Vessel -> PressureVessel
 #------------------------------
 
-EQUIPMENT.PressureVessel = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Vessel],
+PROCESS_EQUIPMENT.PressureVessel = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Vessel],
     rdl=JORD_RDL.PRESSURE_VESSEL,
     templates=[PLANT_TEMPLATES.CylinderLength])
 
@@ -912,8 +912,8 @@ EQUIPMENT.PressureVessel = CONCRETE_CLASS(
 #   01 Vessel -> Silo
 #--------------------
 
-EQUIPMENT.Silo = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Vessel],
+PROCESS_EQUIPMENT.Silo = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Vessel],
     rdl=JORD_RDL.SILO,
     description=r'''
         A :sp:element:`~Plant.Equipment.Vessel` with a conical shape that is intended to store
@@ -925,8 +925,8 @@ EQUIPMENT.Silo = CONCRETE_CLASS(
 #   01 Vessel -> Tank
 #--------------------
 
-EQUIPMENT.Tank = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Vessel],
+PROCESS_EQUIPMENT.Tank = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Vessel],
     rdl=JORD_RDL.TANK,
     templates=[PLANT_TEMPLATES.CylinderLength])
 
@@ -934,16 +934,16 @@ EQUIPMENT.Tank = CONCRETE_CLASS(
 #    02 ProcessColumn
 #--------------------
 
-EQUIPMENT.ProcessColumn = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.ProcessColumn = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.PROCESS_COLUMN,
     templates=[PLANT_TEMPLATES.NominalCapacityVolume])
 
-EQUIPMENT.ProcessColumn.ColumnSections = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.ProcessColumn.ColumnSections = COMPOSITION_PROPERTY(
     description=r'''
         The column sections of the <!OWNER>.
     ''',
-    type=EQUIPMENT.SubTaggedColumnSection,
+    type=PROCESS_EQUIPMENT.SubTaggedColumnSection,
     lower=0,
     upper=None)
 
@@ -951,8 +951,8 @@ EQUIPMENT.ProcessColumn.ColumnSections = COMPOSITION_PROPERTY(
 #    03 HeatExchanger
 #--------------------
 
-EQUIPMENT.HeatExchanger = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.HeatExchanger = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.HEAT_EXCHANGER,
     description=r'''
         An apparatus or machine that has the capability of heat exchanging (from
@@ -963,11 +963,11 @@ EQUIPMENT.HeatExchanger = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignHeatTransferArea,
         PLANT_TEMPLATES.DesignHeatTransferCoefficient])
 
-EQUIPMENT.HeatExchanger.Agitator = REFERENCE_PROPERTY(
+PROCESS_EQUIPMENT.HeatExchanger.Agitator = REFERENCE_PROPERTY(
     description=r'''
         The :sp:element:`~Plant.Equipment.Agitator` of the <!OWNER>, if applicable.
     ''',
-    type=EQUIPMENT.Agitator,
+    type=PROCESS_EQUIPMENT.Agitator,
     lower=0,
     upper=1,
     oppositeLower=0,
@@ -977,20 +977,20 @@ EQUIPMENT.HeatExchanger.Agitator = REFERENCE_PROPERTY(
 #    03 HeatExchanger -> AirCoolingSystem
 #----------------------------------------
 
-EQUIPMENT.AirCoolingSystem = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.AirCoolingSystem = CONCRETE_CLASS(
     description=AUTO,
-    superTypes=[EQUIPMENT.HeatExchanger],
+    superTypes=[PROCESS_EQUIPMENT.HeatExchanger],
     rdl=JORD_RDL.AIR_COOLING_SYSTEM,
     templates=[
         PLANT_TEMPLATES.DesignPower,
         PLANT_TEMPLATES.DesignRotationalSpeed,
         PLANT_TEMPLATES.DesignShaftPower])
 
-EQUIPMENT.AirCoolingSystem.Rotor = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.AirCoolingSystem.Rotor = COMPOSITION_PROPERTY(
     description=r'''
         The rotor of the <!OWNER>.
     ''',
-    type=EQUIPMENT.HeatExchangerRotor,
+    type=PROCESS_EQUIPMENT.HeatExchangerRotor,
     lower=0,
     upper=1)
 
@@ -998,15 +998,15 @@ EQUIPMENT.AirCoolingSystem.Rotor = COMPOSITION_PROPERTY(
 #    03 HeatExchanger -> PlateHeatExchanger
 #------------------------------------------
 
-EQUIPMENT.PlateHeatExchanger = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.HeatExchanger],
+PROCESS_EQUIPMENT.PlateHeatExchanger = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.HeatExchanger],
     rdl=DEXPI_RDL.PLATE_HEAT_EXCHANGER,
     description=r'''
         A heat exchanger that uses metal plates to transfer heat between two fluids.
     ''',
     templates=[PLANT_TEMPLATES.NumberOfPlates])
 
-EQUIPMENT.PlateHeatExchanger.PlateHeight = DATA_PROPERTY(
+PROCESS_EQUIPMENT.PlateHeatExchanger.PlateHeight = DATA_PROPERTY(
     rdl=DEXPI_RDL.PLATE_HEIGHT,
     description='''
         The height of the plates in the <OWNER>.
@@ -1019,7 +1019,7 @@ EQUIPMENT.PlateHeatExchanger.PlateHeight = DATA_PROPERTY(
         Value=850,
         Unit=PHYSICAL_QUANTITIES.LengthUnit.Millimetre))
 
-EQUIPMENT.PlateHeatExchanger.PlateWidth = DATA_PROPERTY(
+PROCESS_EQUIPMENT.PlateHeatExchanger.PlateWidth = DATA_PROPERTY(
     rdl=DEXPI_RDL.PLATE_WIDTH,
     description='''
         The width of the plates in the <OWNER>.
@@ -1036,8 +1036,8 @@ EQUIPMENT.PlateHeatExchanger.PlateWidth = DATA_PROPERTY(
 #    03 HeatExchanger -> SpiralHeatExchanger
 #-------------------------------------------
 
-EQUIPMENT.SpiralHeatExchanger = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.HeatExchanger],
+PROCESS_EQUIPMENT.SpiralHeatExchanger = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.HeatExchanger],
     rdl=DEXPI_RDL.SPIRAL_HEAT_EXCHANGER,
     description=r'''
         A :sp:element:`~Plant.Equipment.HeatExchanger` in which a pair of plates is formed into a
@@ -1048,8 +1048,8 @@ EQUIPMENT.SpiralHeatExchanger = CONCRETE_CLASS(
 #    03 HeatExchanger -> ThinFilmEvaporator
 #------------------------------------------
 
-EQUIPMENT.ThinFilmEvaporator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.HeatExchanger],
+PROCESS_EQUIPMENT.ThinFilmEvaporator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.HeatExchanger],
     rdl=DEXPI_RDL.THIN_FILM_EVAPORATOR,
     description=r'''
         A :sp:element:`~Plant.Equipment.HeatExchanger` and evaporator for the purification of
@@ -1062,11 +1062,11 @@ EQUIPMENT.ThinFilmEvaporator = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignRotationalSpeed,
         PLANT_TEMPLATES.DesignShaftPower])
 
-EQUIPMENT.ThinFilmEvaporator.Rotor = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.ThinFilmEvaporator.Rotor = COMPOSITION_PROPERTY(
     description=r'''
         The rotor of the <!OWNER>.
     ''',
-    type=EQUIPMENT.HeatExchangerRotor,
+    type=PROCESS_EQUIPMENT.HeatExchangerRotor,
     lower=0,
     upper=1)
 
@@ -1074,8 +1074,8 @@ EQUIPMENT.ThinFilmEvaporator.Rotor = COMPOSITION_PROPERTY(
 #    03 HeatExchanger -> TubularHeatExchanger
 #--------------------------------------------
 
-EQUIPMENT.TubularHeatExchanger = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.HeatExchanger],
+PROCESS_EQUIPMENT.TubularHeatExchanger = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.HeatExchanger],
     rdl=JORD_RDL.TUBULAR_HEAT_EXCHANGER,
     templates=[PLANT_TEMPLATES.TemaStandardType,
                PLANT_TEMPLATES.TubeBundle])
@@ -1084,8 +1084,8 @@ EQUIPMENT.TubularHeatExchanger = CONCRETE_CLASS(
 #    04 Heater
 #-------------
 
-EQUIPMENT.Heater = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Heater = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.HEATER,
     description=r'''
         An apparatus or machine that has the capability of heating.
@@ -1095,7 +1095,7 @@ EQUIPMENT.Heater = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignMassFlowRate,
         PLANT_TEMPLATES.DesignVolumeFlowRate])
 
-EQUIPMENT.Heater.DesignOutletPressure = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Heater.DesignOutletPressure = DATA_PROPERTY(
     rdl=JORD_RDL.OUTLET_DESIGN_PRESSURE,
     description='''
         The outlet pressure for which the <OWNER> is designed.
@@ -1108,7 +1108,7 @@ EQUIPMENT.Heater.DesignOutletPressure = DATA_PROPERTY(
         Value=-0.5,
         Unit=PHYSICAL_QUANTITIES.PressureGaugeUnit.Bar))
 
-EQUIPMENT.Heater.DesignOutletTemperature = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Heater.DesignOutletTemperature = DATA_PROPERTY(
     rdl=JORD_RDL.OUTLET_DESIGN_TEMPERATURE,
     description='''
         The outlet temperature for which the <OWNER> is designed.
@@ -1125,20 +1125,20 @@ EQUIPMENT.Heater.DesignOutletTemperature = DATA_PROPERTY(
 #    04 Heater -> Boiler
 #-----------------------
 
-EQUIPMENT.Boiler = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Heater],
+PROCESS_EQUIPMENT.Boiler = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Heater],
     rdl=JORD_RDL.BOILER,
     description=r'''
         A :sp:element:`~Plant.Equipment.Heater` that brings a liquid to its boiling point.
     ''')
 
-EQUIPMENT.Furnace = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Heater],
+PROCESS_EQUIPMENT.Furnace = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Heater],
     rdl=JORD_RDL.FURNACE,
     description=AUTO)
 
-EQUIPMENT.SteamGenerator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Heater],
+PROCESS_EQUIPMENT.SteamGenerator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Heater],
     rdl=JORD_RDL.STEAM_GENERATOR,
     description=AUTO)
 
@@ -1146,8 +1146,8 @@ EQUIPMENT.SteamGenerator = CONCRETE_CLASS(
 #    04 Burner
 #-------------
 
-EQUIPMENT.Burner = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Burner = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.BURNER,
     description=AUTO,
     templates=[
@@ -1157,8 +1157,8 @@ EQUIPMENT.Burner = CONCRETE_CLASS(
 #    04 Heater -> ElectricHeater
 #-------------------------------
 
-EQUIPMENT.ElectricHeater = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Heater],
+PROCESS_EQUIPMENT.ElectricHeater = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Heater],
     rdl=JORD_RDL.ELECTRIC_HEATER,
     description=AUTO,
     templates=[
@@ -1171,8 +1171,8 @@ EQUIPMENT.ElectricHeater = CONCRETE_CLASS(
 #    04 WasteGasEmitter
 #----------------------
 
-EQUIPMENT.WasteGasEmitter = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.WasteGasEmitter = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=DEXPI_RDL.WASTE_GAS_EMITTER,
     description=r'''
         A physical object that is intended to release/emit waste gas from the
@@ -1181,16 +1181,16 @@ EQUIPMENT.WasteGasEmitter = CONCRETE_CLASS(
     templates=[
         PLANT_TEMPLATES.DesignVolumeFlowRate])
 
-EQUIPMENT.Chimney = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.WasteGasEmitter],
+PROCESS_EQUIPMENT.Chimney = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.WasteGasEmitter],
     rdl=DEXPI_RDL.CHIMNEY,
     description=r'''
         A :sp:element:`~Plant.Equipment.WasteGasEmitter` that is intended to transport waste gas
         to a high location in the atmosphere.
     ''')
 
-EQUIPMENT.Flare = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.WasteGasEmitter],
+PROCESS_EQUIPMENT.Flare = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.WasteGasEmitter],
     rdl=DEXPI_RDL.FLARE,
     description=r'''
         An artefact and waste gas emitter that is intended to burn waste gas in
@@ -1201,8 +1201,8 @@ EQUIPMENT.Flare = CONCRETE_CLASS(
 #    06 Filter
 #-------------
 
-EQUIPMENT.Filter = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Filter = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.FILTER,
     description=r'''
         An apparatus or machine that is capable of filtering (from
@@ -1213,8 +1213,8 @@ EQUIPMENT.Filter = CONCRETE_CLASS(
 #    06 Filter -> LiquidFilter
 #-----------------------------
 
-EQUIPMENT.LiquidFilter = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Filter],
+PROCESS_EQUIPMENT.LiquidFilter = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Filter],
     rdl=DEXPI_RDL.LIQUID_FILTER,
     description=r'''
         A filter that is specifically designed to filter a liquid.
@@ -1230,8 +1230,8 @@ EQUIPMENT.LiquidFilter = CONCRETE_CLASS(
 #    06 Filter -> GasFilter
 #--------------------------
 
-EQUIPMENT.GasFilter = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Filter],
+PROCESS_EQUIPMENT.GasFilter = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Filter],
     rdl=JORD_RDL.GAS_FILTER,
     description=r'''
         A filter that is specifically designed to filter a gas.
@@ -1247,19 +1247,19 @@ EQUIPMENT.GasFilter = CONCRETE_CLASS(
 #    12 Mixer
 #------------
 
-EQUIPMENT.Mixer = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Mixer = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=DEXPI_RDL.MIXER,
     description=r'''
         An apparatus or machine that has the capability of mixing (from
         `<http://data.15926.org/rdl/RDS222370>`_).
     ''')
 
-EQUIPMENT.Mixer.MixingElementAssemblies = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.Mixer.MixingElementAssemblies = COMPOSITION_PROPERTY(
     description=r'''
         The mixing element assemblies of the <!OWNER>, if applicable.
     ''',
-    type=EQUIPMENT.MixingElementAssembly,
+    type=PROCESS_EQUIPMENT.MixingElementAssembly,
     lower=0,
     upper=None)
 
@@ -1267,8 +1267,8 @@ EQUIPMENT.Mixer.MixingElementAssemblies = COMPOSITION_PROPERTY(
 #    12 Mixer -> StaticMixer
 #---------------------------
 
-EQUIPMENT.StaticMixer = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Mixer],
+PROCESS_EQUIPMENT.StaticMixer = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Mixer],
     rdl=JORD_RDL.STATIC_MIXER,
     description=r'''
         A physical object that is intended to mix fluid by means of diverging
@@ -1281,8 +1281,8 @@ EQUIPMENT.StaticMixer = CONCRETE_CLASS(
 #    12 Mixer -> RotaryMixer
 #---------------------------
 
-EQUIPMENT.RotaryMixer = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Mixer],
+PROCESS_EQUIPMENT.RotaryMixer = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Mixer],
     rdl=DEXPI_RDL.ROTARY_MIXER,
     description=r'''
         A :sp:element:`~Plant.Equipment.Mixer` machine that mixes by means of rotating components.
@@ -1296,8 +1296,8 @@ EQUIPMENT.RotaryMixer = CONCRETE_CLASS(
 #    12 Mixer -> Kneader
 #-----------------------
 
-EQUIPMENT.Kneader = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Mixer],
+PROCESS_EQUIPMENT.Kneader = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Mixer],
     rdl=DEXPI_RDL.KNEADER,
     description=r'''
         A machine that is capable of mixing and working into a uniform mass by,
@@ -1312,8 +1312,8 @@ EQUIPMENT.Kneader = CONCRETE_CLASS(
 #    15 Pump
 #-----------
 
-EQUIPMENT.Pump = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Pump = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.PUMP,
     description=r'''
         A machine that is capable of pumping but may require parts and
@@ -1323,7 +1323,7 @@ EQUIPMENT.Pump = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignVolumeFlowRate,
         PLANT_TEMPLATES.DifferentialPressure])
 
-EQUIPMENT.Pump.DesignPressureHead = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Pump.DesignPressureHead = DATA_PROPERTY(
     rdl=DEXPI_RDL.DESIGN_PRESSURE_HEAD,
     description='''
         The pressure head for which the <OWNER> is designed.
@@ -1340,8 +1340,8 @@ EQUIPMENT.Pump.DesignPressureHead = DATA_PROPERTY(
 #    15 Pump -> CentrifugalPump
 #------------------------------
 
-EQUIPMENT.CentrifugalPump = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Pump],
+PROCESS_EQUIPMENT.CentrifugalPump = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Pump],
     rdl=JORD_RDL.CENTRIFUGAL_PUMP,
     description=AUTO,
     templates=[
@@ -1353,8 +1353,8 @@ EQUIPMENT.CentrifugalPump = CONCRETE_CLASS(
 #    15 Pump -> RotaryPump
 #-------------------------
 
-EQUIPMENT.RotaryPump = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Pump],
+PROCESS_EQUIPMENT.RotaryPump = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Pump],
     rdl=JORD_RDL.ROTARY_PUMP,
     description=AUTO,
     templates=[
@@ -1366,8 +1366,8 @@ EQUIPMENT.RotaryPump = CONCRETE_CLASS(
 #    15 Pump -> ReciprocatingPump
 #--------------------------------
 
-EQUIPMENT.ReciprocatingPump = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Pump],
+PROCESS_EQUIPMENT.ReciprocatingPump = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Pump],
     rdl=JORD_RDL.RECIPROCATING_PUMP,
     description=AUTO,
     templates=[
@@ -1379,8 +1379,8 @@ EQUIPMENT.ReciprocatingPump = CONCRETE_CLASS(
 #    15 Pump -> EjectorPump
 #--------------------------
 
-EQUIPMENT.EjectorPump = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Pump],
+PROCESS_EQUIPMENT.EjectorPump = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Pump],
     rdl=JORD_RDL.EJECTOR_PUMP,
     description=AUTO,
     templates=[
@@ -1390,8 +1390,8 @@ EQUIPMENT.EjectorPump = CONCRETE_CLASS(
 #    16 Compressor
 #-----------------
 
-EQUIPMENT.Compressor = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Compressor = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.COMPRESSOR,
     description=r'''
         A machine that has the capability of compressing a gas.
@@ -1404,8 +1404,8 @@ EQUIPMENT.Compressor = CONCRETE_CLASS(
 #    16 Compressor -> AirEjector
 #-------------------------------
 
-EQUIPMENT.AirEjector = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Compressor],
+PROCESS_EQUIPMENT.AirEjector = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Compressor],
     rdl=JORD_RDL.AIR_EJECTOR,
     description=AUTO,
     templates=[
@@ -1416,8 +1416,8 @@ EQUIPMENT.AirEjector = CONCRETE_CLASS(
 #    16 Compressor -> AxialCompressor
 #------------------------------------
 
-EQUIPMENT.AxialCompressor = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Compressor],
+PROCESS_EQUIPMENT.AxialCompressor = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Compressor],
     rdl=JORD_RDL.AXIAL_COMPRESSOR,
     description=r'''
         A :sp:element:`~Plant.Equipment.Compressor` in which the gas is accelerated by the action
@@ -1433,8 +1433,8 @@ EQUIPMENT.AxialCompressor = CONCRETE_CLASS(
 #    16 Compressor -> CentrifugalCompressor
 #------------------------------------------
 
-EQUIPMENT.CentrifugalCompressor = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Compressor],
+PROCESS_EQUIPMENT.CentrifugalCompressor = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Compressor],
     rdl=JORD_RDL.CENTRIFUGAL_COMPRESSOR,
     description=AUTO,
     templates=[
@@ -1446,8 +1446,8 @@ EQUIPMENT.CentrifugalCompressor = CONCRETE_CLASS(
 #    16 Compressor -> ReciprocatingCompressor
 #--------------------------------------------
 
-EQUIPMENT.ReciprocatingCompressor = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Compressor],
+PROCESS_EQUIPMENT.ReciprocatingCompressor = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Compressor],
     rdl=JORD_RDL.RECIPROCATING_COMPRESSOR,
     description=AUTO,
     templates=[
@@ -1459,8 +1459,8 @@ EQUIPMENT.ReciprocatingCompressor = CONCRETE_CLASS(
 #    16 Compressor -> RotaryCompressor
 #-------------------------------------
 
-EQUIPMENT.RotaryCompressor = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Compressor],
+PROCESS_EQUIPMENT.RotaryCompressor = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Compressor],
     rdl=JORD_RDL.ROTARY_COMPRESSOR,
     description=AUTO,
     templates=[
@@ -1472,8 +1472,8 @@ EQUIPMENT.RotaryCompressor = CONCRETE_CLASS(
 #    18 TransportConveyingLifting
 #--------------------------------
 
-EQUIPMENT.StationaryTransportSystem = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.StationaryTransportSystem = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=DEXPI_RDL.STATIONARY_TRANSPORT_SYSTEM,
     description=r'''
         A transport system that is intended to transport, store or load/unload
@@ -1482,8 +1482,8 @@ EQUIPMENT.StationaryTransportSystem = CONCRETE_CLASS(
     templates=[
         PLANT_TEMPLATES.DesignPower])
 
-EQUIPMENT.Conveyor = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.StationaryTransportSystem],
+PROCESS_EQUIPMENT.Conveyor = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.StationaryTransportSystem],
     rdl=JORD_RDL.CONVEYOR,
     description=r'''
         A machine that is capable of conveying material.
@@ -1493,7 +1493,7 @@ EQUIPMENT.Conveyor = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignCapacityMassFlowRate,
         PLANT_TEMPLATES.DesignRotationalSpeed])
 
-EQUIPMENT.Conveyor.ConveyorType = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Conveyor.ConveyorType = DATA_PROPERTY(
     rdl=DEXPI_RDL.CONVEYOR_TYPE_ASSIGNMENT_CLASS,
     description=r'''
         The type of the conveyor.
@@ -1503,8 +1503,8 @@ EQUIPMENT.Conveyor.ConveyorType = DATA_PROPERTY(
     upper=1,
     exampleValue='Chain Conveyor')
 
-EQUIPMENT.Lift = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.StationaryTransportSystem],
+PROCESS_EQUIPMENT.Lift = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.StationaryTransportSystem],
     rdl=JORD_RDL.LIFT,
     description=r'''
         A :sp:element:`~Plant.Equipment.StationaryTransportSystem` for transporting persons or
@@ -1515,7 +1515,7 @@ EQUIPMENT.Lift = CONCRETE_CLASS(
         PLANT_TEMPLATES.UpperLimitLoadCapacity,
         PLANT_TEMPLATES.UpperLimitVolumeCapacity])
 
-EQUIPMENT.Lift.DischargeHead = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Lift.DischargeHead = DATA_PROPERTY(
     rdl=DEXPI_RDL.DISCHARGE_HEAD,
     description='''
         The length of the <OWNER>.
@@ -1528,8 +1528,8 @@ EQUIPMENT.Lift.DischargeHead = DATA_PROPERTY(
         Value=2,
         Unit=PHYSICAL_QUANTITIES.LengthUnit.Metre))
 
-EQUIPMENT.LoadingUnloadingSystem = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.StationaryTransportSystem],
+PROCESS_EQUIPMENT.LoadingUnloadingSystem = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.StationaryTransportSystem],
     #TODO: rdl
     #rdl=getattr(JORD, 'LOADING_-_UNLOADING_SYSTEM'),
     description=AUTO,
@@ -1537,7 +1537,7 @@ EQUIPMENT.LoadingUnloadingSystem = CONCRETE_CLASS(
         PLANT_TEMPLATES.UpperLimitDischargeHead,
         PLANT_TEMPLATES.UpperLimitLoadCapacity])
 
-EQUIPMENT.LoadingUnloadingSystem.UpperLimitConveyingDistance = DATA_PROPERTY(
+PROCESS_EQUIPMENT.LoadingUnloadingSystem.UpperLimitConveyingDistance = DATA_PROPERTY(
     rdl=DEXPI_RDL.UPPER_LIMIT_CONVEYING_DISTANCE,
     description='''
         The upper limit for the conveying distance of the <OWNER>.
@@ -1554,8 +1554,8 @@ EQUIPMENT.LoadingUnloadingSystem.UpperLimitConveyingDistance = DATA_PROPERTY(
 #    MobileTransportSystem
 #-------------------------
 
-EQUIPMENT.MobileTransportSystem = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.MobileTransportSystem = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=DEXPI_RDL.MOBILE_TRANSPORT_SYSTEM,
     description=r'''
         A mobile system that is intended to transport, store or load/unload
@@ -1569,8 +1569,8 @@ EQUIPMENT.MobileTransportSystem = CONCRETE_CLASS(
 #    MobileTransportSystem -> ForkliftTruck
 #------------------------------------------
 
-EQUIPMENT.ForkliftTruck = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.MobileTransportSystem],
+PROCESS_EQUIPMENT.ForkliftTruck = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.MobileTransportSystem],
     rdl=JORD_RDL.FORKLIFT_TRUCK,
     description=r'''
         A :sp:element:`~Plant.Equipment.MobileTransportSystem` and vehicle with power operated
@@ -1585,8 +1585,8 @@ EQUIPMENT.ForkliftTruck = CONCRETE_CLASS(
 #    MobileTransportSystem -> RailWaggon
 #---------------------------------------
 
-EQUIPMENT.RailWaggon = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.MobileTransportSystem],
+PROCESS_EQUIPMENT.RailWaggon = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.MobileTransportSystem],
     rdl=JORD_RDL.RAIL_WAGGON,
     description=r'''
         A non self driving vehicle and mobile transport system intended to ride on rails.
@@ -1596,8 +1596,8 @@ EQUIPMENT.RailWaggon = CONCRETE_CLASS(
 #    MobileTransportSystem -> Ship
 #---------------------------------
 
-EQUIPMENT.Ship = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.MobileTransportSystem],
+PROCESS_EQUIPMENT.Ship = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.MobileTransportSystem],
     rdl=JORD_RDL.SHIP,
     description=r'''
         A watercraft and :sp:element:`~Plant.Equipment.MobileTransportSystem` that is a sea-going
@@ -1608,8 +1608,8 @@ EQUIPMENT.Ship = CONCRETE_CLASS(
 #    MobileTransportSystem -> Container
 #--------------------------------------
 
-EQUIPMENT.TransportableContainer = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.MobileTransportSystem],
+PROCESS_EQUIPMENT.TransportableContainer = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.MobileTransportSystem],
     rdl=JORD_RDL.TRANSPORTABLE_CONTAINER,
     description=AUTO)
 
@@ -1617,8 +1617,8 @@ EQUIPMENT.TransportableContainer = CONCRETE_CLASS(
 #    MobileTransportSystem -> Truck
 #----------------------------------
 
-EQUIPMENT.Truck = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.MobileTransportSystem],
+PROCESS_EQUIPMENT.Truck = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.MobileTransportSystem],
     rdl=JORD_RDL.TRUCK,
     description=AUTO)
 
@@ -1626,8 +1626,8 @@ EQUIPMENT.Truck = CONCRETE_CLASS(
 #    PackagingSystem
 #-------------------
 
-EQUIPMENT.PackagingSystem = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.PackagingSystem = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=DEXPI_RDL.PACKAGING_SYSTEM,
     description=r'''
         A system that is intended for the preparation of goods for transport,
@@ -1638,7 +1638,7 @@ EQUIPMENT.PackagingSystem = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignCapacityMassFlowRate,
         PLANT_TEMPLATES.DesignPower])
 
-EQUIPMENT.PackagingSystem.DesignCapacityPackagingUnits = DATA_PROPERTY(
+PROCESS_EQUIPMENT.PackagingSystem.DesignCapacityPackagingUnits = DATA_PROPERTY(
     rdl=DEXPI_RDL.DESIGN_CAPACITY_PACKAGING_UNITS,
     description='''
         The capacity for the number of packaging units per time for which the
@@ -1652,7 +1652,7 @@ EQUIPMENT.PackagingSystem.DesignCapacityPackagingUnits = DATA_PROPERTY(
         Value=140,
         Unit=PHYSICAL_QUANTITIES.NumberPerTimeIntervalUnit.ReciprocalSecond))
 
-EQUIPMENT.PackagingSystem.PackagingSystemType = DATA_PROPERTY(
+PROCESS_EQUIPMENT.PackagingSystem.PackagingSystemType = DATA_PROPERTY(
     rdl=DEXPI_RDL.PACKAGING_SYSTEM_TYPE_ASSIGNMENT_CLASS,
     description=r'''
         The packaging system type of the <OWNER>.
@@ -1666,8 +1666,8 @@ EQUIPMENT.PackagingSystem.PackagingSystemType = DATA_PROPERTY(
 #    Feeder
 #----------
 
-EQUIPMENT.Feeder = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Feeder = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.FEEDER,
     description=r'''
         A closed fluid transporter that is a gathering line tied into a trunk
@@ -1679,7 +1679,7 @@ EQUIPMENT.Feeder = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignRotationalSpeed,
         PLANT_TEMPLATES.DesignShaftPower])
 
-EQUIPMENT.Feeder.UpperLimitDesignParticleSize = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Feeder.UpperLimitDesignParticleSize = DATA_PROPERTY(
     rdl=DEXPI_RDL.UPPER_LIMIT_DESIGN_PARTICLE_SIZE,
     description='''
         The upper limit for the particle size for which the <OWNER> is
@@ -1697,7 +1697,7 @@ EQUIPMENT.Feeder.UpperLimitDesignParticleSize = DATA_PROPERTY(
 #    SprayNozzle
 #---------------
 
-EQUIPMENT.SprayNozzle = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.SprayNozzle = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=JORD_RDL.SPRAY_NOZZLE,
     description=AUTO,
@@ -1711,8 +1711,8 @@ EQUIPMENT.SprayNozzle = CONCRETE_CLASS(
 #    BlowerFan
 #-------------
 
-EQUIPMENT.Blower = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Blower = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.BLOWER,
     description=AUTO,
     templates=[
@@ -1721,8 +1721,8 @@ EQUIPMENT.Blower = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignShaftPower,
         PLANT_TEMPLATES.DesignVolumeFlowRate])
 
-EQUIPMENT.Fan = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Fan = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.FAN,
     description=AUTO,
     templates=[
@@ -1735,8 +1735,8 @@ EQUIPMENT.Fan = CONCRETE_CLASS(
 #    BlowerFan -> AxialBlower
 #----------------------------
 
-EQUIPMENT.AxialBlower = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Blower],
+PROCESS_EQUIPMENT.AxialBlower = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Blower],
     rdl=JORD_RDL.AXIAL_BLOWER,
     description=AUTO,
     templates=[PLANT_TEMPLATES.Impellers])
@@ -1745,8 +1745,8 @@ EQUIPMENT.AxialBlower = CONCRETE_CLASS(
 #    BlowerFan -> CentrifugalBlower
 #----------------------------------
 
-EQUIPMENT.CentrifugalBlower = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Blower],
+PROCESS_EQUIPMENT.CentrifugalBlower = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Blower],
     rdl=JORD_RDL.CENTRIFUGAL_BLOWER,
     description=r'''
         A blower in which one ore more impellers accelerate the flow and where
@@ -1758,8 +1758,8 @@ EQUIPMENT.CentrifugalBlower = CONCRETE_CLASS(
 #    BlowerFan -> AxialFan
 #-------------------------
 
-EQUIPMENT.AxialFan = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Fan],
+PROCESS_EQUIPMENT.AxialFan = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Fan],
     rdl=JORD_RDL.AXIAL_FAN,
     description=AUTO,
     templates=[PLANT_TEMPLATES.Impellers])
@@ -1768,8 +1768,8 @@ EQUIPMENT.AxialFan = CONCRETE_CLASS(
 #    BlowerFan -> RadialFan
 #--------------------------
 
-EQUIPMENT.RadialFan = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Fan],
+PROCESS_EQUIPMENT.RadialFan = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Fan],
     rdl=JORD_RDL.RADIAL_FAN,
     description=AUTO,
     templates=[PLANT_TEMPLATES.Impellers])
@@ -1778,7 +1778,7 @@ EQUIPMENT.RadialFan = CONCRETE_CLASS(
 #    Screw
 #---------
 
-EQUIPMENT.Screw = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.Screw = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=JORD_RDL.SCREW,
     description=AUTO,
@@ -1791,8 +1791,8 @@ EQUIPMENT.Screw = CONCRETE_CLASS(
 #    Extruder
 #------------
 
-EQUIPMENT.Extruder = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Extruder = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.EXTRUDER,
     description=r'''
         A machine that has the capability of extruding (from
@@ -1807,16 +1807,16 @@ EQUIPMENT.Extruder = CONCRETE_CLASS(
 #    Extruder -> Rotating Extruder
 #---------------------------------
 
-EQUIPMENT.RotatingExtruder = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Extruder],
+PROCESS_EQUIPMENT.RotatingExtruder = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Extruder],
     rdl=JORD_RDL.AUGER_EXTRUDER,
     description=AUTO)
 
-EQUIPMENT.RotatingExtruder.Screws = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.RotatingExtruder.Screws = COMPOSITION_PROPERTY(
     description=r'''
         The screws of the <!OWNER>.
     ''',
-    type=EQUIPMENT.Screw,
+    type=PROCESS_EQUIPMENT.Screw,
     lower=0,
     upper=None)
 
@@ -1824,8 +1824,8 @@ EQUIPMENT.RotatingExtruder.Screws = COMPOSITION_PROPERTY(
 #    Extruder -> Reciprocating Extruder
 #--------------------------------------
 
-EQUIPMENT.ReciprocatingExtruder = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Extruder],
+PROCESS_EQUIPMENT.ReciprocatingExtruder = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Extruder],
     rdl=JORD_RDL.PISTON_EXTRUDER,
     description=AUTO,
     templates=[PLANT_TEMPLATES.Displacers])
@@ -1834,8 +1834,8 @@ EQUIPMENT.ReciprocatingExtruder = CONCRETE_CLASS(
 #    Agglomerator
 #----------------
 
-EQUIPMENT.Agglomerator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Agglomerator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=DEXPI_RDL.AGGLOMERATOR,
     description=r'''
         A machine that is capable of agglomerating. It is usually vertically
@@ -1847,7 +1847,7 @@ EQUIPMENT.Agglomerator = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignShaftPower,
         PLANT_TEMPLATES.DesignVolumeFlowRate])
 
-EQUIPMENT.Agglomerator.DesignLiquidFeedMassFlowRate = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Agglomerator.DesignLiquidFeedMassFlowRate = DATA_PROPERTY(
     rdl=DEXPI_RDL.DESIGN_LIQUID_FEED_MASS_FLOW_RATE,
     description='''
         The liquid feed mass flow rate for which the <OWNER> is designed.
@@ -1860,7 +1860,7 @@ EQUIPMENT.Agglomerator.DesignLiquidFeedMassFlowRate = DATA_PROPERTY(
         Value=240,
         Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour))
 
-EQUIPMENT.Agglomerator.DesignSolidFeedMassFlowRate = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Agglomerator.DesignSolidFeedMassFlowRate = DATA_PROPERTY(
     rdl=DEXPI_RDL.DESIGN_SOLID_FEED_MASS_FLOW_RATE,
     description='''
         The solid feed mass flow rate for which the <OWNER> is designed.
@@ -1877,7 +1877,7 @@ EQUIPMENT.Agglomerator.DesignSolidFeedMassFlowRate = DATA_PROPERTY(
 #    Briquetting Roller
 #----------------------
 
-EQUIPMENT.BriquettingRoller = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.BriquettingRoller = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.BRIQUETTING_ROLLER,
     description=r'''
@@ -1893,8 +1893,8 @@ EQUIPMENT.BriquettingRoller = CONCRETE_CLASS(
 #    Agglomerator -> Rotating Pressure Agglomerator
 #-------------------------------------------------
 
-EQUIPMENT.RotatingPressureAgglomerator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Agglomerator],
+PROCESS_EQUIPMENT.RotatingPressureAgglomerator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Agglomerator],
     rdl=DEXPI_RDL.ROTATING_PRESSURE_AGGLOMERATOR,
     description=r'''
         An :sp:element:`~Plant.Equipment.Agglomerator` which uses briquetting rollers to produce pressure
@@ -1904,11 +1904,11 @@ EQUIPMENT.RotatingPressureAgglomerator = CONCRETE_CLASS(
         PLANT_TEMPLATES.LowerLimitDesignPressingForce,
         PLANT_TEMPLATES.UpperLimitDesignPressingForce])
 
-EQUIPMENT.RotatingPressureAgglomerator.BriquettingRollers = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.RotatingPressureAgglomerator.BriquettingRollers = COMPOSITION_PROPERTY(
     description=r'''
         The briquetting rollers of the <!OWNER>.
     ''',
-    type=EQUIPMENT.BriquettingRoller,
+    type=PROCESS_EQUIPMENT.BriquettingRoller,
     lower=0,
     upper=None)
 
@@ -1916,8 +1916,8 @@ EQUIPMENT.RotatingPressureAgglomerator.BriquettingRollers = COMPOSITION_PROPERTY
 #    Agglomerator -> Reciprocating Pressure Agglomerator
 #-------------------------------------------------------
 
-EQUIPMENT.ReciprocatingPressureAgglomerator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Agglomerator],
+PROCESS_EQUIPMENT.ReciprocatingPressureAgglomerator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Agglomerator],
     rdl=DEXPI_RDL.RECIPROCATING_PRESSURE_AGGLOMERATOR,
     description=r'''
         An :sp:element:`~Plant.Equipment.Agglomerator` which uses pistons to produce pressure and to form material
@@ -1933,7 +1933,7 @@ EQUIPMENT.ReciprocatingPressureAgglomerator = CONCRETE_CLASS(
 #    Pelletizer Disc
 #-------------------
 
-EQUIPMENT.PelletizerDisc = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.PelletizerDisc = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.PELLETING_DISC,
     description=r'''
@@ -1947,18 +1947,18 @@ EQUIPMENT.PelletizerDisc = CONCRETE_CLASS(
 #    Agglomerator -> Rotating Growth Agglomerator
 #------------------------------------------------
 
-EQUIPMENT.RotatingGrowthAgglomerator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Agglomerator],
+PROCESS_EQUIPMENT.RotatingGrowthAgglomerator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Agglomerator],
     rdl=DEXPI_RDL.ROTATING_GROWTH_AGGLOMERATOR,
     description=r'''
         An :sp:element:`~Plant.Equipment.Agglomerator` which uses a pelletizer disc to produce pellets.
     ''')
 
-EQUIPMENT.RotatingGrowthAgglomerator.PelletizerDisc = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.RotatingGrowthAgglomerator.PelletizerDisc = COMPOSITION_PROPERTY(
     description=r'''
         The pelletizing disc of the <!OWNER>.
     ''',
-    type=EQUIPMENT.PelletizerDisc,
+    type=PROCESS_EQUIPMENT.PelletizerDisc,
     lower=0,
     upper=1)
 
@@ -1966,8 +1966,8 @@ EQUIPMENT.RotatingGrowthAgglomerator.PelletizerDisc = COMPOSITION_PROPERTY(
 #    Mill
 #--------
 
-EQUIPMENT.Mill = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Mill = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.MILL,
     description=AUTO,
     templates=[
@@ -1975,7 +1975,7 @@ EQUIPMENT.Mill = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignRotationalSpeed,
         PLANT_TEMPLATES.DesignShaftPower])
 
-EQUIPMENT.Mill.LowerLimitDesignOutputParticleSize = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Mill.LowerLimitDesignOutputParticleSize = DATA_PROPERTY(
     rdl=DEXPI_RDL.LOWER_LIMIT_DESIGN_OUTPUT_PARTICLE_SIZE,
     description='''
         The lower limit for the output particle size for which the <OWNER> is
@@ -1989,7 +1989,7 @@ EQUIPMENT.Mill.LowerLimitDesignOutputParticleSize = DATA_PROPERTY(
         Value=7,
         Unit=PHYSICAL_QUANTITIES.LengthUnit.Micrometre))
 
-EQUIPMENT.Mill.UpperLimitDesignInputParticleSize = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Mill.UpperLimitDesignInputParticleSize = DATA_PROPERTY(
     rdl=DEXPI_RDL.UPPER_LIMIT_DESIGN_INPUT_PARTICLE_SIZE,
     description='''
         The upper limit for the input particle size for which the <OWNER> is
@@ -2003,7 +2003,7 @@ EQUIPMENT.Mill.UpperLimitDesignInputParticleSize = DATA_PROPERTY(
         Value=47,
         Unit=PHYSICAL_QUANTITIES.LengthUnit.Micrometre))
 
-EQUIPMENT.Mill.UpperLimitDesignOutputParticleSize = DATA_PROPERTY(
+PROCESS_EQUIPMENT.Mill.UpperLimitDesignOutputParticleSize = DATA_PROPERTY(
     rdl=DEXPI_RDL.UPPER_LIMIT_DESIGN_OUTPUT_PARTICLE_SIZE,
     description='''
         The upper limit for the output particle size for which the <OWNER> is
@@ -2021,16 +2021,16 @@ EQUIPMENT.Mill.UpperLimitDesignOutputParticleSize = DATA_PROPERTY(
 #    Crusher
 #-----------
 
-EQUIPMENT.Crusher = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Mill],
+PROCESS_EQUIPMENT.Crusher = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Mill],
     rdl=JORD_RDL.CRUSHER,
     description=AUTO)
 
-EQUIPMENT.Crusher.CrusherElements = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.Crusher.CrusherElements = COMPOSITION_PROPERTY(
     description=r'''
         The crusher elements of the <!OWNER>.
     ''',
-    type=EQUIPMENT.CrusherElement,
+    type=PROCESS_EQUIPMENT.CrusherElement,
     lower=0,
     upper=None)
 
@@ -2038,7 +2038,7 @@ EQUIPMENT.Crusher.CrusherElements = COMPOSITION_PROPERTY(
 #    Crusher Unit
 #----------------
 
-EQUIPMENT.CrusherElement = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.CrusherElement = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.CRUSHER_UNIT,
     description=r'''
@@ -2048,7 +2048,7 @@ EQUIPMENT.CrusherElement = CONCRETE_CLASS(
         PLANT_TEMPLATES.MaterialOfConstructionCode,
         PLANT_TEMPLATES.StageIdentifier])
 
-EQUIPMENT.CrusherElement.CrusherElementType = DATA_PROPERTY(
+PROCESS_EQUIPMENT.CrusherElement.CrusherElementType = DATA_PROPERTY(
     rdl=DEXPI_RDL.CRUSHER_ELEMENT_TYPE_ASSIGNMENT_CLASS,
     description=r'''
         The type of the <OWNER>.
@@ -2062,18 +2062,18 @@ EQUIPMENT.CrusherElement.CrusherElementType = DATA_PROPERTY(
 #    Mill -> Grinding Mill
 #-------------------------
 
-EQUIPMENT.Grinder = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Mill],
+PROCESS_EQUIPMENT.Grinder = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Mill],
     rdl=DEXPI_RDL.GRINDER,
     description=r'''
         A :sp:element:`~Plant.Equipment.Mill` that has the capability of grinding.
     ''')
 
-EQUIPMENT.Grinder.GrindingElements = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.Grinder.GrindingElements = COMPOSITION_PROPERTY(
     description=r'''
         The grinding elements of the <!OWNER>.
     ''',
-    type=EQUIPMENT.GrindingElement,
+    type=PROCESS_EQUIPMENT.GrindingElement,
     lower=0,
     upper=None)
 
@@ -2081,7 +2081,7 @@ EQUIPMENT.Grinder.GrindingElements = COMPOSITION_PROPERTY(
 #    Grinding Mill Unit
 #----------------------
 
-EQUIPMENT.GrindingElement = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.GrindingElement = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.GRINDING_ELEMENT,
     description=r'''
@@ -2091,7 +2091,7 @@ EQUIPMENT.GrindingElement = CONCRETE_CLASS(
         PLANT_TEMPLATES.MaterialOfConstructionCode,
         PLANT_TEMPLATES.StageIdentifier])
 
-EQUIPMENT.GrindingElement.GrindingElementType = DATA_PROPERTY(
+PROCESS_EQUIPMENT.GrindingElement.GrindingElementType = DATA_PROPERTY(
     rdl=DEXPI_RDL.GRINDING_ELEMENT_TYPE_ASSIGNMENT_CLASS,
     #TODO: check description; seems to be copied from crusher unit type
     description=r'''
@@ -2106,8 +2106,8 @@ EQUIPMENT.GrindingElement.GrindingElementType = DATA_PROPERTY(
 #    Centrifuge
 #--------------
 
-EQUIPMENT.Centrifuge = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Centrifuge = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.CENTRIFUGE,
     description=AUTO,
     templates=[
@@ -2119,7 +2119,7 @@ EQUIPMENT.Centrifuge = CONCRETE_CLASS(
 #    FilteringCentrifugeDrum
 #---------------------------
 
-EQUIPMENT.FilteringCentrifugeDrum = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.FilteringCentrifugeDrum = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.FILTERING_CENTRIFUGE_DRUM,
     description=r'''
@@ -2134,23 +2134,23 @@ EQUIPMENT.FilteringCentrifugeDrum = CONCRETE_CLASS(
 #    FilteringCentrifuge
 #-----------------------
 
-EQUIPMENT.FilteringCentrifuge = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Centrifuge],
+PROCESS_EQUIPMENT.FilteringCentrifuge = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Centrifuge],
     rdl=DEXPI_RDL.FILTERING_CENTRIFUGE,
     description=r'''
         A centrifuge intended to separate solids from liquids by centrifugal
         process based on particle size.
     ''')
 
-EQUIPMENT.FilteringCentrifuge.FilteringCentrifugeDrum = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.FilteringCentrifuge.FilteringCentrifugeDrum = COMPOSITION_PROPERTY(
     description=r'''
         The filtering centrifuge drum of the <!OWNER>.
     ''',
-    type=EQUIPMENT.FilteringCentrifugeDrum,
+    type=PROCESS_EQUIPMENT.FilteringCentrifugeDrum,
     lower=0,
     upper=1)
 
-EQUIPMENT.FilteringCentrifuge.MinimumParticleSize = DATA_PROPERTY(
+PROCESS_EQUIPMENT.FilteringCentrifuge.MinimumParticleSize = DATA_PROPERTY(
     rdl=DEXPI_RDL.MINIMUM_PARTICLE_SIZE,
     description='''
         The minimum particle size of the <OWNER>.
@@ -2167,8 +2167,8 @@ EQUIPMENT.FilteringCentrifuge.MinimumParticleSize = DATA_PROPERTY(
 #    SedimentalCentrifuge
 #------------------------
 
-EQUIPMENT.SedimentalCentrifuge = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Centrifuge],
+PROCESS_EQUIPMENT.SedimentalCentrifuge = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Centrifuge],
     rdl=DEXPI_RDL.SEDIMENTAL_CENTRIFUGE,
     description=r'''
         A centrifuge that is intended to separate solids from liquids by
@@ -2177,11 +2177,11 @@ EQUIPMENT.SedimentalCentrifuge = CONCRETE_CLASS(
     templates=[
         PLANT_TEMPLATES.Efficiency])
 
-EQUIPMENT.SedimentalCentrifuge.SedimentalCentrifugeDrum = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.SedimentalCentrifuge.SedimentalCentrifugeDrum = COMPOSITION_PROPERTY(
     description=r'''
         The sedimental centrifuge drum of the <!OWNER>.
     ''',
-    type=EQUIPMENT.SedimentalCentrifugeDrum,
+    type=PROCESS_EQUIPMENT.SedimentalCentrifugeDrum,
     lower=0,
     upper=1)
 
@@ -2189,7 +2189,7 @@ EQUIPMENT.SedimentalCentrifuge.SedimentalCentrifugeDrum = COMPOSITION_PROPERTY(
 #    SedimentalCentrifugeDrum
 #----------------------------
 
-EQUIPMENT.SedimentalCentrifugeDrum = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.SedimentalCentrifugeDrum = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.SEDIMENTAL_CENTRIFUGE_DRUM,
     description=r'''
@@ -2205,7 +2205,7 @@ EQUIPMENT.SedimentalCentrifugeDrum = CONCRETE_CLASS(
 #    Drying Chamber
 #------------------
 
-EQUIPMENT.DryingChamber = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.DryingChamber = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.DRYING_CHAMBER,
     description=r'''
@@ -2217,13 +2217,13 @@ EQUIPMENT.DryingChamber = CONCRETE_CLASS(
         PLANT_TEMPLATES.MaterialOfConstructionCode,
         PLANT_TEMPLATES.SubTagName])
 
-EQUIPMENT.DryingChamber.Chamber = REFERENCE_PROPERTY(
+PROCESS_EQUIPMENT.DryingChamber.Chamber = REFERENCE_PROPERTY(
     description=r'''
         The :sp:element:`~Plant.Equipment.Chamber` in which the <!OWNER> is located, if
         applicable. The :sp:element:`!~Plant.Equipment.Chamber` must be a component of the same object
         as the <!OWNER>.
     ''',
-    type=EQUIPMENT.Chamber,
+    type=PROCESS_EQUIPMENT.Chamber,
     lower=0,
     upper=1,
     #TODO: check all chamber multiplicities
@@ -2234,8 +2234,8 @@ EQUIPMENT.DryingChamber.Chamber = REFERENCE_PROPERTY(
 #    Dryer
 #---------
 
-EQUIPMENT.Dryer = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Dryer = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.DRIER,
     description=r'''
         An object that has the capability of drying (from
@@ -2251,15 +2251,15 @@ EQUIPMENT.Dryer = CONCRETE_CLASS(
 #    Dryer -> Convection Dryer
 #-----------------------------
 
-EQUIPMENT.ConvectionDryer = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Dryer],
+PROCESS_EQUIPMENT.ConvectionDryer = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Dryer],
     rdl=DEXPI_RDL.CONVECTION_DRYER,
     description=r'''
         A :sp:element:`~Plant.Equipment.Dryer` that dries a material by bringing it in contact
         with a drying gas.
     ''')
 
-EQUIPMENT.ConvectionDryer.AirConsumption = DATA_PROPERTY(
+PROCESS_EQUIPMENT.ConvectionDryer.AirConsumption = DATA_PROPERTY(
     rdl=JORD_RDL.AIR_CONSUMPTION,
     description='''
         The consumed air flow of the <OWNER>.
@@ -2276,8 +2276,8 @@ EQUIPMENT.ConvectionDryer.AirConsumption = DATA_PROPERTY(
 #    Dryer -> Heated Surface Dryer
 #---------------------------------
 
-EQUIPMENT.HeatedSurfaceDryer = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Dryer],
+PROCESS_EQUIPMENT.HeatedSurfaceDryer = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Dryer],
     rdl=DEXPI_RDL.HEATED_SURFACE_DRYER,
     description=r'''
         A :sp:element:`~Plant.Equipment.Dryer` that dries a material by radiation and/or
@@ -2285,7 +2285,7 @@ EQUIPMENT.HeatedSurfaceDryer = CONCRETE_CLASS(
         `<http://data.15926.org/rdl/RDS2228449>`_).
     ''')
 
-EQUIPMENT.HeatedSurfaceDryer.HeatedSurfaceArea = DATA_PROPERTY(
+PROCESS_EQUIPMENT.HeatedSurfaceDryer.HeatedSurfaceArea = DATA_PROPERTY(
     rdl=DEXPI_RDL.HEATED_SURFACE_AREA,
     description='''
         The heated surface area of the <OWNER>.
@@ -2302,8 +2302,8 @@ EQUIPMENT.HeatedSurfaceDryer.HeatedSurfaceArea = DATA_PROPERTY(
 #    Separator
 #-------------
 
-EQUIPMENT.Separator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Separator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.SEPARATOR,
     description=AUTO,
     templates=[
@@ -2315,8 +2315,8 @@ EQUIPMENT.Separator = CONCRETE_CLASS(
 #    Separator -> Electrical Separator
 #-------------------------------------
 
-EQUIPMENT.ElectricalSeparator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Separator],
+PROCESS_EQUIPMENT.ElectricalSeparator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Separator],
     rdl=DEXPI_RDL.ELECTRICAL_SEPARATOR,
     description=r'''
         A separator that uses electromagnetic, magnetic or electrostatic
@@ -2329,8 +2329,8 @@ EQUIPMENT.ElectricalSeparator = CONCRETE_CLASS(
 #    Separator -> Gravitational Separator
 #----------------------------------------
 
-EQUIPMENT.GravitationalSeparator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Separator],
+PROCESS_EQUIPMENT.GravitationalSeparator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Separator],
     rdl=JORD_RDL.GRAVITY_SEPARATOR,
     description=r'''
         A fluid separator that is based on the difference in specific gravity
@@ -2345,8 +2345,8 @@ EQUIPMENT.GravitationalSeparator = CONCRETE_CLASS(
 #    Separator -> Mechanical Separator
 #-------------------------------------
 
-EQUIPMENT.MechanicalSeparator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Separator],
+PROCESS_EQUIPMENT.MechanicalSeparator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Separator],
     rdl=JORD_RDL.MECHANICAL_SEPARATOR,
     description=r'''
         A fluid separator in which mechanical separation of fluids take place
@@ -2360,8 +2360,8 @@ EQUIPMENT.MechanicalSeparator = CONCRETE_CLASS(
 #    Separator -> Scrubbing Separator
 #------------------------------------
 
-EQUIPMENT.ScrubbingSeparator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Separator],
+PROCESS_EQUIPMENT.ScrubbingSeparator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Separator],
     rdl=DEXPI_RDL.SCRUBBING_SEPARATOR,
     description=r'''
         A separator that is intended to clean gas by washing the gas flow
@@ -2372,8 +2372,8 @@ EQUIPMENT.ScrubbingSeparator = CONCRETE_CLASS(
 #    Cooling Tower
 #-----------------
 
-EQUIPMENT.CoolingTower = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.CoolingTower = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.COOLING_TOWER,
     description=AUTO,
     templates=[
@@ -2384,7 +2384,7 @@ EQUIPMENT.CoolingTower = CONCRETE_CLASS(
 #    Cooling Tower Rotor
 #-----------------------
 
-EQUIPMENT.CoolingTowerRotor = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.CoolingTowerRotor = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.COOLING_TOWER_ROTOR,
     description=r'''
@@ -2400,8 +2400,8 @@ EQUIPMENT.CoolingTowerRotor = CONCRETE_CLASS(
 #    Dry Cooling Tower
 #---------------------
 
-EQUIPMENT.DryCoolingTower = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.CoolingTower],
+PROCESS_EQUIPMENT.DryCoolingTower = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.CoolingTower],
     rdl=JORD_RDL.DRY_COOLING_TOWER,
     description=r'''
         A :sp:element:`~Plant.Equipment.CoolingTower` that is an indirect contact heat exchanger
@@ -2421,8 +2421,8 @@ EQUIPMENT.DryCoolingTower = CONCRETE_CLASS(
 #    Spray Cooler
 #----------------
 
-EQUIPMENT.SprayCooler = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.CoolingTower],
+PROCESS_EQUIPMENT.SprayCooler = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.CoolingTower],
     rdl=DEXPI_RDL.SPRAY_COOLER,
     description=r'''
         A :sp:element:`~Plant.Equipment.CoolingTower` that is based on spraying a coolant on a
@@ -2435,8 +2435,8 @@ EQUIPMENT.SprayCooler = CONCRETE_CLASS(
 #    Wet Cooling Tower
 #---------------------
 
-EQUIPMENT.WetCoolingTower = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.CoolingTower],
+PROCESS_EQUIPMENT.WetCoolingTower = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.CoolingTower],
     rdl=JORD_RDL.WET_COOLING_TOWER,
     description=r'''
         A :sp:element:`~Plant.Equipment.CoolingTower` that derives its primary cooling effect from
@@ -2453,7 +2453,7 @@ EQUIPMENT.WetCoolingTower = CONCRETE_CLASS(
 #    Screening Unit
 #------------------
 
-EQUIPMENT.SieveElement = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.SieveElement = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.SIEVE_ELEMENT,
     description=r'''
@@ -2466,7 +2466,7 @@ EQUIPMENT.SieveElement = CONCRETE_CLASS(
         PLANT_TEMPLATES.StageIdentifier,
         PLANT_TEMPLATES.UpperLimitPermeableParticleDiameter])
 
-EQUIPMENT.SieveElement.ScreeningArea = DATA_PROPERTY(
+PROCESS_EQUIPMENT.SieveElement.ScreeningArea = DATA_PROPERTY(
     rdl=DEXPI_RDL.SCREENING_AREA,
     description='''
         The filter area of the <OWNER>.
@@ -2483,8 +2483,8 @@ EQUIPMENT.SieveElement.ScreeningArea = DATA_PROPERTY(
 #    Screening Device
 #--------------------
 
-EQUIPMENT.Sieve = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Sieve = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=DEXPI_RDL.SIEVE,
     description=r'''
         A device that removes particles from a fluid when the fluid passes
@@ -2493,11 +2493,11 @@ EQUIPMENT.Sieve = CONCRETE_CLASS(
     templates=[
         PLANT_TEMPLATES.DesignMassFlowRate])
 
-EQUIPMENT.Sieve.SieveElements = COMPOSITION_PROPERTY(
+PROCESS_EQUIPMENT.Sieve.SieveElements = COMPOSITION_PROPERTY(
     description=r'''
         The sieve elements of the <!OWNER>.
     ''',
-    type=EQUIPMENT.SieveElement,
+    type=PROCESS_EQUIPMENT.SieveElement,
     lower=0,
     upper=None)
 
@@ -2505,8 +2505,8 @@ EQUIPMENT.Sieve.SieveElements = COMPOSITION_PROPERTY(
 #    Revolving Screen
 #--------------------
 
-EQUIPMENT.RevolvingSieve = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Sieve],
+PROCESS_EQUIPMENT.RevolvingSieve = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Sieve],
     rdl=DEXPI_RDL.REVOLVING_SIEVE,
     description=r'''
         A revolving sieve that intends to sift out finer from
@@ -2520,8 +2520,8 @@ EQUIPMENT.RevolvingSieve = CONCRETE_CLASS(
 #    Stationary Screen
 #---------------------
 
-EQUIPMENT.StationarySieve = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Sieve],
+PROCESS_EQUIPMENT.StationarySieve = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Sieve],
     rdl=DEXPI_RDL.STATIONARY_SCREEN,
     description=r'''
         A :sp:element:`~Plant.Equipment.Sieve` consisting of rakes or sieves, that, during
@@ -2533,8 +2533,8 @@ EQUIPMENT.StationarySieve = CONCRETE_CLASS(
 #    Vibrating Screen
 #--------------------
 
-EQUIPMENT.VibratingSieve = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Sieve],
+PROCESS_EQUIPMENT.VibratingSieve = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Sieve],
     rdl=DEXPI_RDL.VIBRATING_SCREEN,
     description=r'''
         A :sp:element:`~Plant.Equipment.Sieve` where the product to be sieved is transported over
@@ -2548,8 +2548,8 @@ EQUIPMENT.VibratingSieve = CONCRETE_CLASS(
 #    Weigher
 #-----------
 
-EQUIPMENT.Weigher = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Weigher = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=DEXPI_RDL.WEIGHER,
     description=r'''
         A functional object that is capable of weighing.
@@ -2562,14 +2562,14 @@ EQUIPMENT.Weigher = CONCRETE_CLASS(
 #    Batch Weigher
 #-----------------
 
-EQUIPMENT.BatchWeigher = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Weigher],
+PROCESS_EQUIPMENT.BatchWeigher = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Weigher],
     rdl=DEXPI_RDL.BATCH_WEIGHER,
     description=r'''
         A :sp:element:`~Plant.Equipment.Weigher` that is operating in batch mode.
     ''')
 
-EQUIPMENT.BatchWeigher.DesignCapacityWeighingQuantities = DATA_PROPERTY(
+PROCESS_EQUIPMENT.BatchWeigher.DesignCapacityWeighingQuantities = DATA_PROPERTY(
     rdl=DEXPI_RDL.DESIGN_CAPACITY_WEIGHING_QUANTITIES,
     description='''
         The capacity for the number of weighing quantities per time for which the
@@ -2583,7 +2583,7 @@ EQUIPMENT.BatchWeigher.DesignCapacityWeighingQuantities = DATA_PROPERTY(
         Value=42,
         Unit=PHYSICAL_QUANTITIES.NumberPerTimeIntervalUnit.ReciprocalSecond))
 
-EQUIPMENT.BatchWeigher.UpperLimitDesignLoad = DATA_PROPERTY(
+PROCESS_EQUIPMENT.BatchWeigher.UpperLimitDesignLoad = DATA_PROPERTY(
     rdl=DEXPI_RDL.UPPER_LIMIT_DESIGN_LOAD,
     description='''
         The upper limit for the load for which the <OWNER> is designed.
@@ -2600,14 +2600,14 @@ EQUIPMENT.BatchWeigher.UpperLimitDesignLoad = DATA_PROPERTY(
 #    Continuous Weigher
 #----------------------
 
-EQUIPMENT.ContinuousWeigher = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Weigher],
+PROCESS_EQUIPMENT.ContinuousWeigher = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Weigher],
     rdl=DEXPI_RDL.CONTINUOUS_WEIGHER,
     description=r'''
         A :sp:element:`~Plant.Equipment.Weigher` that weighs a mass flow rate in continuous mode.
     ''')
 
-EQUIPMENT.ContinuousWeigher.BeltWidth = DATA_PROPERTY(
+PROCESS_EQUIPMENT.ContinuousWeigher.BeltWidth = DATA_PROPERTY(
     rdl=DEXPI_RDL.BELT_WIDTH,
     description='''
         The belt width of the <OWNER>.
@@ -2624,8 +2624,8 @@ EQUIPMENT.ContinuousWeigher.BeltWidth = DATA_PROPERTY(
 #    Motor
 #---------
 
-EQUIPMENT.Motor = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Motor = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.MOTOR,
     description=r'''
         A driver that is powered by electricity or internal combustion (from
@@ -2635,22 +2635,22 @@ EQUIPMENT.Motor = CONCRETE_CLASS(
         PLANT_TEMPLATES.NominalPower,
         PLANT_TEMPLATES.NominalRotationalFrequency])
 
-EQUIPMENT.AlternatingCurrentMotor = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Motor],
+PROCESS_EQUIPMENT.AlternatingCurrentMotor = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Motor],
     rdl=JORD_RDL.ALTERNATING_CURRENT_MOTOR,
     description=AUTO,
     templates=[
         PLANT_TEMPLATES.AlternatingCurrentFrequency,
         PLANT_TEMPLATES.NominalVoltage])
 
-EQUIPMENT.CombustionEngine = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Motor],
+PROCESS_EQUIPMENT.CombustionEngine = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Motor],
     rdl=JORD_RDL.COMBUSTION_ENGINE,
     description=AUTO,
     templates=[PLANT_TEMPLATES.FuelType])
 
-EQUIPMENT.DirectCurrentMotor = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Motor],
+PROCESS_EQUIPMENT.DirectCurrentMotor = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Motor],
     rdl=JORD_RDL.DIRECT_CURRENT_MOTOR,
     description=AUTO,
     templates=[
@@ -2660,9 +2660,9 @@ EQUIPMENT.DirectCurrentMotor = CONCRETE_CLASS(
 #    MotorAsComponent
 #--------------------
 
-EQUIPMENT.MotorAsComponent = CONCRETE_CLASS(
+PROCESS_EQUIPMENT.MotorAsComponent = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject,
-                EQUIPMENT.TransmissionDriver],
+                PROCESS_EQUIPMENT.TransmissionDriver],
     rdl=DEXPI_RDL.MOTOR_AS_COMPONENT,
     description=r'''
         A driver that is powered by electricity or internal combustion and is
@@ -2673,8 +2673,8 @@ EQUIPMENT.MotorAsComponent = CONCRETE_CLASS(
         PLANT_TEMPLATES.NominalRotationalFrequency,
         PLANT_TEMPLATES.SubTagName])
 
-EQUIPMENT.AlternatingCurrentMotorAsComponent = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.MotorAsComponent],
+PROCESS_EQUIPMENT.AlternatingCurrentMotorAsComponent = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.MotorAsComponent],
     rdl=DEXPI_RDL.ALTERNATING_CURRENT_MOTOR_AS_COMPONENT,
     description=r'''
         An electric motor driven by alternating electric current that is used as
@@ -2684,8 +2684,8 @@ EQUIPMENT.AlternatingCurrentMotorAsComponent = CONCRETE_CLASS(
         PLANT_TEMPLATES.AlternatingCurrentFrequency,
         PLANT_TEMPLATES.NominalVoltage])
 
-EQUIPMENT.CombustionEngineAsComponent = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.MotorAsComponent],
+PROCESS_EQUIPMENT.CombustionEngineAsComponent = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.MotorAsComponent],
     rdl=DEXPI_RDL.COMBUSTION_ENGINE_AS_COMPONENT,
     description=r'''
         An engine intended to deliver power by means of burning fuels that is 
@@ -2693,8 +2693,8 @@ EQUIPMENT.CombustionEngineAsComponent = CONCRETE_CLASS(
     ''',
     templates=[PLANT_TEMPLATES.FuelType])
 
-EQUIPMENT.DirectCurrentMotorAsComponent = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.MotorAsComponent],
+PROCESS_EQUIPMENT.DirectCurrentMotorAsComponent = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.MotorAsComponent],
     rdl=DEXPI_RDL.DIRECT_CURRENT_MOTOR_AS_COMPONENT,
     description=r'''
         An electric motor for operation by direct current that is used as
@@ -2706,8 +2706,8 @@ EQUIPMENT.DirectCurrentMotorAsComponent = CONCRETE_CLASS(
 #    Generator
 #-------------
 
-EQUIPMENT.ElectricGenerator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.ElectricGenerator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.ELECTRIC_GENERATOR,
     description=AUTO,
     templates=[
@@ -2715,7 +2715,7 @@ EQUIPMENT.ElectricGenerator = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignInletRotationalFrequency,
         PLANT_TEMPLATES.DesignOutletPower])
 
-EQUIPMENT.ElectricGenerator.DesignOutletVoltage = DATA_PROPERTY(
+PROCESS_EQUIPMENT.ElectricGenerator.DesignOutletVoltage = DATA_PROPERTY(
     rdl=DEXPI_RDL.DESIGN_OUTLET_VOLTAGE,
     description='''
         The outlet voltage for which the <OWNER> is designed.
@@ -2728,15 +2728,15 @@ EQUIPMENT.ElectricGenerator.DesignOutletVoltage = DATA_PROPERTY(
         Value=600,
         Unit=PHYSICAL_QUANTITIES.VoltageUnit.Volt))
 
-EQUIPMENT.AlternatingCurrentGenerator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.ElectricGenerator],
+PROCESS_EQUIPMENT.AlternatingCurrentGenerator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ElectricGenerator],
     rdl=JORD_RDL.ALTERNATING_CURRENT_GENERATOR,
     description=AUTO,
     templates=[
         PLANT_TEMPLATES.AlternatingCurrentFrequency])
 
-EQUIPMENT.DirectCurrentGenerator = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.ElectricGenerator],
+PROCESS_EQUIPMENT.DirectCurrentGenerator = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ElectricGenerator],
     rdl=DEXPI_RDL.DIRECT_CURRENT_GENERATOR,
     description=r'''
         An :sp:element:`~Plant.Equipment.ElectricGenerator` and current generator for the
@@ -2747,8 +2747,8 @@ EQUIPMENT.DirectCurrentGenerator = CONCRETE_CLASS(
 #    Turbine
 #-----------
 
-EQUIPMENT.Turbine = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Equipment],
+PROCESS_EQUIPMENT.Turbine = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.ProcessEquipment],
     rdl=JORD_RDL.TURBINE,
     description=r'''
         An object that is a rotary mechanical device that extracts energy from a
@@ -2759,8 +2759,8 @@ EQUIPMENT.Turbine = CONCRETE_CLASS(
         PLANT_TEMPLATES.DesignRotationalFrequency,
         PLANT_TEMPLATES.DesignPower])
 
-EQUIPMENT.GasTurbine = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Turbine],
+PROCESS_EQUIPMENT.GasTurbine = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Turbine],
     rdl=DEXPI_RDL.GAS_TURBINE,
     description=r'''
         A machine that is a rotary mechanical device extracting energy from a
@@ -2768,12 +2768,12 @@ EQUIPMENT.GasTurbine = CONCRETE_CLASS(
     ''',
     templates=[PLANT_TEMPLATES.FuelType])
 
-EQUIPMENT.SteamTurbine = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Turbine],
+PROCESS_EQUIPMENT.SteamTurbine = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Turbine],
     rdl=JORD_RDL.STEAM_TURBINE,
     description=AUTO)
 
-EQUIPMENT.SteamTurbine.DesignInletMassFlow = DATA_PROPERTY(
+PROCESS_EQUIPMENT.SteamTurbine.DesignInletMassFlow = DATA_PROPERTY(
     rdl=DEXPI_RDL.DESIGN_INLET_MASS_FLOW,
     description='''
         The inlet mass flow for which the <OWNER> is designed.
@@ -2786,7 +2786,7 @@ EQUIPMENT.SteamTurbine.DesignInletMassFlow = DATA_PROPERTY(
         Value=800,
         Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour))
 
-EQUIPMENT.SteamTurbine.DesignInletVolumeFlow = DATA_PROPERTY(
+PROCESS_EQUIPMENT.SteamTurbine.DesignInletVolumeFlow = DATA_PROPERTY(
     rdl=DEXPI_RDL.DESIGN_INLET_VOLUME_FLOW,
     description='''
         The inlet volume flow for which the <OWNER> is designed.
@@ -2803,7 +2803,7 @@ EQUIPMENT.SteamTurbine.DesignInletVolumeFlow = DATA_PROPERTY(
 #    Vent
 #--------
 
-EQUIPMENT.Vent = ABSTRACT_CLASS(
+PROCESS_EQUIPMENT.Vent = ABSTRACT_CLASS(
     superTypes=[Core.ConceptualObject],
     #TODO: rdl
     rdl=None,
@@ -2812,8 +2812,8 @@ EQUIPMENT.Vent = ABSTRACT_CLASS(
         air, smoke, or gas to enter or leave a closed space to relief pressure and prevent vacuum.
     ''')
 
-EQUIPMENT.EquipmentVent = CONCRETE_CLASS(
-    superTypes=[EQUIPMENT.Vent],
+PROCESS_EQUIPMENT.EquipmentVent = CONCRETE_CLASS(
+    superTypes=[PROCESS_EQUIPMENT.Vent],
     rdl=JORD_RDL.CASING_VENT,
     description=r'''
         A :sp:element:`~Plant.Equipment.Vent` that is intended to release the pressure in a
