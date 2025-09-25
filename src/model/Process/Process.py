@@ -1,3 +1,5 @@
+from dexpi.specificator.dsl import *
+
 Core = MODEL(name='Core')
 DATA_TYPES = Core.DataTypes
 PHYSICAL_QUANTITIES = Core.PhysicalQuantities
@@ -5,17 +7,8 @@ PHYSICAL_QUANTITIES = Core.PhysicalQuantities
 Process = MODEL(
     name='Process',
     uri='http://www.dexpi.org/specification/2.0/Process')
-
-
-
-
-
-PROCESS_ENUMS = Process.Enumerations
-
-#TODO: description
+ENUMERATIONS = Process.Enumerations
 PROCESS = Process.Process = PACKAGE()
-
-
 
 #---------------
 #   ProcessModel
@@ -35,7 +28,6 @@ Process.ProcessModel.ProcessSteps = COMPOSITION_PROPERTY(
     lower=0,
     upper=None)
 
-
 Process.ProcessModel.Streams = COMPOSITION_PROPERTY(
     description=r'''
         The  :sp:element:`Streams <Process.Process.Stream>`
@@ -54,12 +46,12 @@ Process.ProcessModel.Streams = COMPOSITION_PROPERTY(
 PROCESS.Composition = CONCRETE_CLASS()
 
 PROCESS.Composition.Basis = DATA_PROPERTY(
-    type=PROCESS_ENUMS.CompositionBasis,
+    type=ENUMERATIONS.CompositionBasis,
     lower=1,
     upper=1)
 
 PROCESS.Composition.Display = DATA_PROPERTY(
-    type=PROCESS_ENUMS.CompositionDisplay,
+    type=ENUMERATIONS.CompositionDisplay,
     lower=1,
     upper=1)
 
@@ -118,7 +110,7 @@ PROCESS.InformationVariant.IntegerValue = DATA_PROPERTY(
     upper=1)
 
 PROCESS.InformationVariant.VariantType = DATA_PROPERTY(
-    type=PROCESS_ENUMS.InformationVariantType,
+    type=ENUMERATIONS.InformationVariantType,
     lower=1,
     upper=1)
 
@@ -261,7 +253,7 @@ PROCESS.MeasuringProcessVariable.InputValue = DATA_PROPERTY(
     upper=1)
 
 PROCESS.MeasuringProcessVariable.MeasuredVariable = DATA_PROPERTY(
-    type=PROCESS_ENUMS.MeasuredQuantity,
+    type=ENUMERATIONS.MeasuredQuantity,
     lower=1,
     upper=1)
 
@@ -564,7 +556,7 @@ PROCESS.Port.Description = DATA_PROPERTY(
     upper=1)
 
 PROCESS.Port.NominalDirection = DATA_PROPERTY(
-    type=PROCESS_ENUMS.PortDirection,
+    type=ENUMERATIONS.PortDirection,
     lower=1,
     upper=1)
 
@@ -604,10 +596,10 @@ PROCESS.ElectricalEnergyPort = CONCRETE_CLASS(
     )
 
 PROCESS.ElectricalEnergyPort.Role = DATA_PROPERTY(
-    type=PROCESS_ENUMS.ElectricalEnergyPortRole,
+    type=ENUMERATIONS.ElectricalEnergyPortRole,
     lower=0,
     upper=None,
-    exampleValue=[PROCESS_ENUMS.ElectricalEnergyPortRole.Power]
+    exampleValue=[ENUMERATIONS.ElectricalEnergyPortRole.Power]
     )
 
 PROCESS.MechanicalEnergyPort = CONCRETE_CLASS(
@@ -615,10 +607,10 @@ PROCESS.MechanicalEnergyPort = CONCRETE_CLASS(
     )
 
 PROCESS.MechanicalEnergyPort.Role = DATA_PROPERTY(
-    type=PROCESS_ENUMS.MechanicalEnergyPortRole,
+    type=ENUMERATIONS.MechanicalEnergyPortRole,
     lower=0,
     upper=None,
-    exampleValue=[PROCESS_ENUMS.MechanicalEnergyPortRole.Input]
+    exampleValue=[ENUMERATIONS.MechanicalEnergyPortRole.Input]
     )
 
 PROCESS.ThermalEnergyPort = CONCRETE_CLASS(
@@ -626,10 +618,10 @@ PROCESS.ThermalEnergyPort = CONCRETE_CLASS(
     )
 
 PROCESS.ThermalEnergyPort.Role = DATA_PROPERTY(
-    type=PROCESS_ENUMS.ThermalEnergyPortRole,
+    type=ENUMERATIONS.ThermalEnergyPortRole,
     lower=0,
     upper=None,
-    exampleValue=[PROCESS_ENUMS.ThermalEnergyPortRole.Output]
+    exampleValue=[ENUMERATIONS.ThermalEnergyPortRole.Output]
     )
 
 PROCESS.InformationPort = CONCRETE_CLASS(
@@ -637,10 +629,10 @@ PROCESS.InformationPort = CONCRETE_CLASS(
     )
 
 PROCESS.InformationPort.Role = DATA_PROPERTY(
-    type=PROCESS_ENUMS.InformationPortRole,
+    type=ENUMERATIONS.InformationPortRole,
     lower=0,
     upper=None,
-    exampleValue=[PROCESS_ENUMS.InformationPortRole.Setpoint]
+    exampleValue=[ENUMERATIONS.InformationPortRole.Setpoint]
     )
 
 PROCESS.MaterialPort = CONCRETE_CLASS(
@@ -648,10 +640,10 @@ PROCESS.MaterialPort = CONCRETE_CLASS(
     )
 
 PROCESS.MaterialPort.Role = DATA_PROPERTY(
-    type=PROCESS_ENUMS.MaterialPortRole,
+    type=ENUMERATIONS.MaterialPortRole,
     lower=0,
     upper=None,
-    exampleValue=[PROCESS_ENUMS.MaterialPortRole.Sidedraw]
+    exampleValue=[ENUMERATIONS.MaterialPortRole.Sidedraw]
     )
 
 PROCESS.MaterialPort.MaterialTemplateReference = REFERENCE_PROPERTY(
@@ -797,11 +789,6 @@ PROCESS.InformationFlow.InformationValue = COMPOSITION_PROPERTY(
 
 PROCESS.ProcessStep = ABSTRACT_CLASS()
 
-PROCESS.ProcessStep.Role = DATA_PROPERTY(
-    type=DATA_TYPES.MultiLanguageString,
-    lower=0,
-    upper=1)
-
 PROCESS.ProcessStep.SubProcessSteps = COMPOSITION_PROPERTY(
     description=r'''
         The  :sp:element:`ProcessSteps <Process.Process.ProcessStep>`
@@ -846,6 +833,12 @@ PROCESS.ProcessStep.Label = DATA_PROPERTY(
     type=BUILTIN.Undefined | BUILTIN.String,
     lower=0,
     upper=1)
+
+PROCESS.ProcessStep.HierarchyLevel = DATA_PROPERTY(
+    type=BUILTIN.Undefined | ENUMERATIONS.ProcessStepHierarchyLevel,
+    lower=0,
+    upper=1,
+    exampleValue=ENUMERATIONS.ProcessStepHierarchyLevel.UnitOperation)
 
 PROCESS.ProcessStep.Ports = COMPOSITION_PROPERTY(
     type=PROCESS.Port,
@@ -980,7 +973,7 @@ PROCESS.ExchangingThermalEnergy.HotFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.ExchangingThermalEnergy.Method = DATA_PROPERTY(
-    type=PROCESS_ENUMS.HeatExchangeMethod,
+    type=ENUMERATIONS.HeatExchangeMethod,
     lower=1,
     upper=1)
 
@@ -1150,7 +1143,7 @@ PROCESS.Compressing.CompressionRatio = DATA_PROPERTY(
     upper=1)
 
 PROCESS.Compressing.Method = DATA_PROPERTY(
-    type=PROCESS_ENUMS.CompressionMethod,
+    type=ENUMERATIONS.CompressionMethod,
     lower=1,
     upper=1)
 
@@ -1208,7 +1201,7 @@ PROCESS.Pumping.Head = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.LengthUnit.Metre)))
 
 PROCESS.Pumping.Method = DATA_PROPERTY(
-    type=PROCESS_ENUMS.PumpingMethod,
+    type=ENUMERATIONS.PumpingMethod,
     lower=1,
     upper=1)
 
@@ -1294,7 +1287,17 @@ PROCESS.IncreasingParticleSize.SolidsFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.Agglomerating = CONCRETE_CLASS(
-    superTypes=[PROCESS.IncreasingParticleSize]
+    superTypes=[PROCESS.IncreasingParticleSize],
+    rdls=['http://data.15926.org/rdl/RDS9696932'],
+    description='''
+        A solids-processing process for :sp:element:`~Process.Process.IncreasingParticleSize` in
+        which particles bind together and coalesce into larger particles, held together by
+        relatively weak forces.
+
+        See also :sp:element:`~Process.Process.Flocculating` and
+        :sp:element:`~Process.Process.Pelletizing`. Note that
+        :sp:element:`~!Process.Process.Pelletizing` is a subtype of
+        :sp:element:`~Process.Process.FormingSolidMaterial`.'''
     )
 
 PROCESS.Agglomerating.PressingForce = COMPOSITION_PROPERTY(
@@ -1448,7 +1451,7 @@ PROCESS.ReactingChemicals = CONCRETE_CLASS(
     )
 
 PROCESS.ReactingChemicals.Method = DATA_PROPERTY(
-    type=PROCESS_ENUMS.ReactionProcessType,
+    type=ENUMERATIONS.ReactionProcessType,
     lower=1,
     upper=1)
 
@@ -1580,7 +1583,7 @@ PROCESS.RemovingThermalEnergy.HeatTransferResistance = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.HeatTransferResistanceUnit.MetreSquaredKelvinPerWatt)))
 
 PROCESS.RemovingThermalEnergy.Method = DATA_PROPERTY(
-    type=PROCESS_ENUMS.HeatExchangeMethod,
+    type=ENUMERATIONS.HeatExchangeMethod,
     lower=1,
     upper=1)
 
@@ -1823,11 +1826,27 @@ PROCESS.SeparatingByPhysicalProcess = CONCRETE_CLASS(
     )
 
 PROCESS.Absorbing = CONCRETE_CLASS(
-    superTypes=[PROCESS.SeparatingByPhysicalProcess]
+    superTypes=[PROCESS.SeparatingByPhysicalProcess],
+    rdls=[
+        'http://data.15926.org/rdl/RDS9698327',
+        'http://data.15926.org/rdl/RDS9707552',
+        'http://data.15926.org/rdl/RDS10799884',
+        'http://data.15926.org/rdl/RDS9679517'],
+    description='''
+        A subtype of :sp:element:`~Process.Process.SeparatingByPhysicalProcess` where separation is
+        based on mass transfer of material from a gas to a liquid. This type is also used to
+        represent desorbing, where the mass transfer is from the liquid to the gas.'''
     )
 
 PROCESS.Adsorbing = CONCRETE_CLASS(
-    superTypes=[PROCESS.SeparatingByPhysicalProcess]
+    superTypes=[PROCESS.SeparatingByPhysicalProcess],
+    rdls=[
+        'http://data.15926.org/rdl/RDS9697067'],
+    description='''
+        A subtype of :sp:element:`~Process.Process.SeparatingByPhysicalProcess` where separation is
+        based on mass transfer of material from a fluid to the surface of a solid. This type is also
+        used to represent the reverse process, where the mass transfer is from the surface to the
+        fluid.'''
     )
 
 PROCESS.SeparatingByContact = CONCRETE_CLASS(
@@ -2676,7 +2695,7 @@ PROCESS.DrivingByEngine.FuelFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.DrivingByEngine.Method = DATA_PROPERTY(
-    type=PROCESS_ENUMS.EngineDriveMethod,
+    type=ENUMERATIONS.EngineDriveMethod,
     lower=1,
     upper=1)
 
@@ -2685,7 +2704,7 @@ PROCESS.DrivingByMotor = CONCRETE_CLASS(
     )
 
 PROCESS.DrivingByMotor.Method = DATA_PROPERTY(
-    type=PROCESS_ENUMS.MotorDriveMethod,
+    type=ENUMERATIONS.MotorDriveMethod,
     lower=1,
     upper=1)
 
@@ -2705,7 +2724,7 @@ PROCESS.DrivingByTurbine.Flow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.DrivingByTurbine.Method = DATA_PROPERTY(
-    type=PROCESS_ENUMS.TurbineDriveMethod,
+    type=ENUMERATIONS.TurbineDriveMethod,
     lower=1,
     upper=1)
 
@@ -2806,7 +2825,7 @@ PROCESS.SupplyingThermalEnergy.HeatTransferResistance = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.HeatTransferResistanceUnit.MetreSquaredKelvinPerWatt)))
 
 PROCESS.SupplyingThermalEnergy.Method = DATA_PROPERTY(
-    type=PROCESS_ENUMS.HeatExchangeMethod,
+    type=ENUMERATIONS.HeatExchangeMethod,
     lower=1,
     upper=1)
 
@@ -3148,10 +3167,17 @@ PROCESS.ProcessStepDetail.Temperature = COMPOSITION_PROPERTY(
 #-----------------------------
 
 PROCESS.Agitating = CONCRETE_CLASS(
-    superTypes=[PROCESS.ProcessStepDetail]
+    superTypes=[PROCESS.ProcessStepDetail],
+    rdls=['http://data.15926.org/rdl/RDS9697022'],
+    description='''
+        This :sp:element:`~Process.Process.ProcessStepDetail` provides shear forces to liquids in
+        another process, with the purpose of mixing, increasing heat transfer rates or increasing
+        mass transfer rates.'''    
     )
 
 PROCESS.Agitating.RotationalFrequency = COMPOSITION_PROPERTY(
+    description='''
+        The rotational frequency of the <OWNER>.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.RotationalFrequencyUnit}]}],
@@ -3163,6 +3189,8 @@ PROCESS.Agitating.RotationalFrequency = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.RotationalFrequencyUnit.ReciprocalMinute)))
 
 PROCESS.Agitating.ShaftPower = COMPOSITION_PROPERTY(
+    description='''
+        The shaft power demand of the <OWNER>.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PowerUnit}]}],
@@ -3203,7 +3231,7 @@ PROCESS.ContactingOnTray.Number = DATA_PROPERTY(
     upper=1)
 
 PROCESS.ContactingOnTray.Role = DATA_PROPERTY(
-    type=PROCESS_ENUMS.TrayRole,
+    type=ENUMERATIONS.TrayRole,
     lower=1,
     upper=1)
 
