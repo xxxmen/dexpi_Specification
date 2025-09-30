@@ -10,6 +10,7 @@ def run():
         cache_dir=THIS_DIR / 'cache',
         args=['make',
               'xml',
+              'xmi',
               'html'
               ])
 
