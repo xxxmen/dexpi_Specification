@@ -4,58 +4,48 @@ Core = MODEL(name='Core')
 DATA_TYPES = Core.DataTypes
 PHYSICAL_QUANTITIES = Core.PhysicalQuantities
 
-Process = MODEL(
-    name='Process',
-    uri='http://www.dexpi.org/specification/2.0/Process')
+Process = MODEL(name='Process')
 ENUMERATIONS = Process.Enumerations
 PROCESS = Process.Process = PACKAGE()
-
-#---------------
-#   ProcessModel
-#---------------
-
-Process.ProcessModel = CONCRETE_CLASS(
-    superTypes=[Core.ConceptualModel],
-    #TODO: description
-    description='''
-    ''')
-
-Process.ProcessModel.ProcessSteps = COMPOSITION_PROPERTY(
-    description=r'''
-        The  :sp:element:`ProcessSteps <Process.Process.ProcessStep>`
-        of the <OWNER>.''',
-    type=Process.Process.ProcessStep,
-    lower=0,
-    upper=None)
-
-Process.ProcessModel.Streams = COMPOSITION_PROPERTY(
-    description=r'''
-        The  :sp:element:`Streams <Process.Process.Stream>`
-        of the <OWNER>.''',
-    type=Process.Process.Stream,
-    lower=0,
-    upper=None)
-
-
-
 
 #--------------
 #   Composition
 #--------------
 
-PROCESS.Composition = CONCRETE_CLASS()
+# TODO: remove
+DEFAULT_MULTI_UNDEF_QUALIF_CHECK = 'Check multiplicity, undefined, qualification.'
+
+PROCESS.Composition = CONCRETE_CLASS(
+    description='''
+        This data item is an array of numbers that describe the chemical composition of a material.
+        The order of items in the array is determined by the list of chemical components
+        (:sp:element:`~Process.Process.ListOfMaterialComponents`) in the corresponding
+        :sp:element:`~Process.Process.MaterialTemplate` object (see 
+        :sp:element:`MaterialTemplate.ListOfComponents <Process.Process.MaterialTemplate.ListOfComponents>`).
+        
+        Note: ISO 15926 uses the concept of CONCENTRATION and does not model the concept of material
+        composition as an attribute.''',
+    todo='''
+        FIX ALL PROPERTIES''')
 
 PROCESS.Composition.Basis = DATA_PROPERTY(
+    description='''
+        The basis of the composition.''',
     type=ENUMERATIONS.CompositionBasis,
-    lower=1,
+    lower=0,
     upper=1)
 
 PROCESS.Composition.Display = DATA_PROPERTY(
+    description='''
+        The display form for the composition: Fraction, Percent, or AbsoluteValue (mass or molar
+        flow).''',
     type=ENUMERATIONS.CompositionDisplay,
-    lower=1,
+    lower=0,
     upper=1)
 
 PROCESS.Composition.Fraction = COMPOSITION_PROPERTY(
+    description='''
+        Vector of mass or mole fraction values for each component.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PercentageUnit}]}],
@@ -67,6 +57,8 @@ PROCESS.Composition.Fraction = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PercentageUnit.Percent)))
 
 PROCESS.Composition.MassFlow = COMPOSITION_PROPERTY(
+    description='''
+        Vector of mass flow rates for each component.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],
@@ -78,6 +70,8 @@ PROCESS.Composition.MassFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.Composition.MoleFlow = COMPOSITION_PROPERTY(
+    description='''
+        Vector of mole flow rates for each component.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MoleFlowRateUnit}]}],
@@ -145,51 +139,80 @@ PROCESS.InstrumentationActivity.Label = DATA_PROPERTY(
 #-----------------------------------
 
 PROCESS.CalculatingProcessVariable = ABSTRACT_CLASS(
-    superTypes=[PROCESS.InstrumentationActivity]
-    )
+    description='''
+        This :sp:element:`~Process.Process.InstrumentationActivity` calculates an output that is
+        some mathematical function of the inputs. This is a parent type for specialized calculations
+        with specific purposes.''',
+    superTypes=[PROCESS.InstrumentationActivity])
 
 PROCESS.CalculatingRatio = CONCRETE_CLASS(
-    superTypes=[PROCESS.CalculatingProcessVariable]
-    )
+    description='''
+        This :sp:element:`~Process.Process.CalculatingProcessVariable` process calculates an output
+        signal that is the ratio of the two input signals. It can be used to specify and design
+        ratio control functions.
+        
+        If the two input signals are Dividend and Divisor, then
+        OutputValue = Gain * Dividend/Divisor + Offset .''',
+    rdls=[RDL2.RATIO],
+    superTypes=[PROCESS.CalculatingProcessVariable])
 
-PROCESS.CalculatingRatio.Gain = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.CalculatingRatio.Gain = COMPOSITION_PROPERTY(
+    description='''
+        Multiplier in the ratio calculation.''',
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None,
+    exampleValue=[Core.QualifiedValue(
+        Value=2.5)])
 
-PROCESS.CalculatingRatio.Offset = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.CalculatingRatio.Offset = COMPOSITION_PROPERTY(
+    description='''
+        Offset added to the ratio calculation.''',
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None,
+    exampleValue=[Core.QualifiedValue(
+        Value=3.0)])
 
-PROCESS.CalculatingRatio.OutputValue = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.CalculatingRatio.OutputValue = COMPOSITION_PROPERTY(
+    description='''
+        The calculated ratio.''',
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None,
+    exampleValue=[Core.QualifiedValue(
+        Value=4.3)])
 
 PROCESS.CalculatingSplitRange = CONCRETE_CLASS(
-    superTypes=[PROCESS.CalculatingProcessVariable]
-    )
+    description='''
+        This :sp:element:`~Process.Process.CalculatingProcessVariable` process calculates two output
+        signals so that a single input signal can used to manipulate two control elements using a
+        split range. It can be used to specify and design split range control functions.''',
+    superTypes=[PROCESS.CalculatingProcessVariable])
 
 PROCESS.CalculatingSplitRange.InputValue = DATA_PROPERTY(
-    type=BUILTIN.Double,
+    type=BUILTIN.Undefined | BUILTIN.Double,
     lower=1,
-    upper=1)
+    upper=None,
+    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
 PROCESS.CalculatingSplitRange.Output1Value = DATA_PROPERTY(
-    type=BUILTIN.Double,
+    type=BUILTIN.Undefined | BUILTIN.Double,
     lower=1,
-    upper=1)
+    upper=1,
+    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
 PROCESS.CalculatingSplitRange.Output2Value = DATA_PROPERTY(
-    type=BUILTIN.Double,
+    type=BUILTIN.Undefined | BUILTIN.Double,
     lower=1,
-    upper=1)
+    upper=1,
+    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
 PROCESS.CalculatingSplitRange.SplitValue = DATA_PROPERTY(
-    type=BUILTIN.Double,
+    type=BUILTIN.Undefined | BUILTIN.Double,
     lower=1,
-    upper=1)
+    upper=1,
+    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
 PROCESS.TransformingProcessVariable = CONCRETE_CLASS(
     superTypes=[PROCESS.CalculatingProcessVariable]
@@ -216,8 +239,15 @@ PROCESS.TransformingProcessVariable.OutputValue = DATA_PROPERTY(
     upper=1)
 
 PROCESS.ControllingProcessVariable = CONCRETE_CLASS(
-    superTypes=[PROCESS.InstrumentationActivity]
-    )
+    description='''
+        This :sp:element:`~Process.Process.InstrumentationActivity` represents a process control
+        activity. A block of this type calculates the value of a manipulated variable so that a
+        measured variable is held at a specified set point. The set point can be supplied as an
+        external :sp:element:`~Process.Process.InformationFlow`.''',
+    rdls=[
+        RDL2.CONTROLLING,
+        RDL2.REGULATING],
+    superTypes=[PROCESS.InstrumentationActivity])
 
 PROCESS.ControllingProcessVariable.InputValue = DATA_PROPERTY(
     type=BUILTIN.Double,
@@ -235,8 +265,13 @@ PROCESS.ControllingProcessVariable.Setpoint = DATA_PROPERTY(
     upper=1)
 
 PROCESS.ConveyingSignal = CONCRETE_CLASS(
-    superTypes=[PROCESS.InstrumentationActivity]
-    )
+    description='''
+        This process transmits a signal between two processes. In practices, this process is only
+        used if there will be a need to invest in specialized equipment and facilities, or if the
+        properties of the signal are different at the input and output of the process. Most signal
+        connections are represented by :sp:element:`~Process.Process.InformationFlow` objects
+        between :sp:element:`~Process.Process.InformationPort` instances.''',
+    superTypes=[PROCESS.InstrumentationActivity])
 
 PROCESS.ConveyingSignal.InformationValue = COMPOSITION_PROPERTY(
     type=PROCESS.InformationVariant,
@@ -357,8 +392,13 @@ PROCESS.MaterialComponent.Label = DATA_PROPERTY(
     upper=1)
 
 PROCESS.CustomMaterialComponent = CONCRETE_CLASS(
-    superTypes=[PROCESS.MaterialComponent]
-    )
+    description='''
+        This data element defines a custom chemical compound used to specify the chemical
+        composition of a material. These compounds are usually pseudocomponents that are used to
+        simulate the thermodynamic properties of complex mixtures of organic compounds with high
+        molecular weight.''',
+    superTypes=[PROCESS.MaterialComponent],
+    todo='check ownership of superclass')
 
 PROCESS.CustomMaterialComponent.ProjectReference = DATA_PROPERTY(
     type=BUILTIN.String,
@@ -1130,29 +1170,50 @@ PROCESS.GeneratingFlow.PressureDifference = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PressureAbsoluteUnit.Bar)))
 
 PROCESS.Coalescing = CONCRETE_CLASS(
-    superTypes=[PROCESS.IncreasingParticleSize]
-    )
+    superTypes=[PROCESS.IncreasingParticleSize],
+    description='''
+        This is an :sp:element:`~Process.Process.IncreasingParticleSize` process in which small
+        droplets of a liquid phase are made to coalesce into larger droplets, which can then be
+        separated from the mixture.''')
 
 PROCESS.Compressing = CONCRETE_CLASS(
-    superTypes=[PROCESS.GeneratingFlow]
-    )
+    superTypes=[PROCESS.GeneratingFlow],
+    description='''
+        This :sp:element:`~Process.Process.GeneratingFlow` process represents compression of gases
+        to increase pressure and generate a flow of gas. The physical principle used to compress the
+        gas can be specified by selecting a value from the CompressionMethod enumeration.''',
+    todo='''
+        add mass flow? why not in supertype?
+        
+        add pressure difference? why not in supertype?''')
 
 PROCESS.Compressing.CompressionRatio = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+    description='''
+        Ratio between outlet and inlet absolute pressure.''',
+    type=BUILTIN.Undefined | BUILTIN.Double,
+    lower=0,
+    upper=1,
+    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
 PROCESS.Compressing.Method = DATA_PROPERTY(
+    description='''
+        Compression method.''',
     type=ENUMERATIONS.CompressionMethod,
     lower=1,
-    upper=1)
+    upper=1,
+    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
 PROCESS.Compressing.NumberOfStages = DATA_PROPERTY(
+    description='''
+        Number of compressor stages of the <OWNER>.''',
     type=BUILTIN.Integer,
     lower=1,
-    upper=1)
+    upper=1,
+    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
 PROCESS.Compressing.PolytropicEfficiency = COMPOSITION_PROPERTY(
+    description='''
+        The polytropic efficiency of the <OWNER>.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PercentageUnit}]}],
@@ -1164,6 +1225,8 @@ PROCESS.Compressing.PolytropicEfficiency = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PercentageUnit.Percent)))
 
 PROCESS.Compressing.PolytropicHead = COMPOSITION_PROPERTY(
+    description='''
+        The polytropic head generated by the <OWNER>.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.LengthUnit}]}],
@@ -1175,6 +1238,8 @@ PROCESS.Compressing.PolytropicHead = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.LengthUnit.Metre)))
 
 PROCESS.Compressing.ShaftPower = COMPOSITION_PROPERTY(
+    description='''
+        The mechanical power consumption of the <OWNER>.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PowerUnit}]}],
@@ -1287,8 +1352,6 @@ PROCESS.IncreasingParticleSize.SolidsFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.Agglomerating = CONCRETE_CLASS(
-    superTypes=[PROCESS.IncreasingParticleSize],
-    rdls=['http://data.15926.org/rdl/RDS9696932'],
     description='''
         A solids-processing process for :sp:element:`~Process.Process.IncreasingParticleSize` in
         which particles bind together and coalesce into larger particles, held together by
@@ -1297,10 +1360,13 @@ PROCESS.Agglomerating = CONCRETE_CLASS(
         See also :sp:element:`~Process.Process.Flocculating` and
         :sp:element:`~Process.Process.Pelletizing`. Note that
         :sp:element:`~!Process.Process.Pelletizing` is a subtype of
-        :sp:element:`~Process.Process.FormingSolidMaterial`.'''
-    )
+        :sp:element:`~Process.Process.FormingSolidMaterial`.''',
+    rdls=[RDL2.AGGLOMERATING],
+    superTypes=[PROCESS.IncreasingParticleSize])
 
 PROCESS.Agglomerating.PressingForce = COMPOSITION_PROPERTY(
+    description='''
+        The pressing force required in the process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.ForceUnit}]}],
@@ -1312,6 +1378,8 @@ PROCESS.Agglomerating.PressingForce = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.ForceUnit.Newton)))
 
 PROCESS.Agglomerating.RotationalFrequency = COMPOSITION_PROPERTY(
+    description='''
+        The rotational frequency of the process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.RotationalFrequencyUnit}]}],
@@ -1323,8 +1391,11 @@ PROCESS.Agglomerating.RotationalFrequency = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.RotationalFrequencyUnit.ReciprocalMinute)))
 
 PROCESS.Crystallizing = CONCRETE_CLASS(
-    superTypes=[PROCESS.IncreasingParticleSize]
-    )
+    description='''
+        This :sp:element:`~Process.Process.IncreasingParticleSize` process is based on the formation
+        of crystals from a feed fluid. This then allows the separation of the resulting solids from
+        the liquid.''',
+    superTypes=[PROCESS.IncreasingParticleSize])
 
 PROCESS.Crystallizing.Duty = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
@@ -1335,7 +1406,8 @@ PROCESS.Crystallizing.Duty = COMPOSITION_PROPERTY(
     exampleValue=Core.QualifiedValue(
         Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
             Value=4.6,
-            Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
+            Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)),
+    todo='''check if same as "Power" interherited from IncreasingParticleSize''')
 
 PROCESS.Flocculating = CONCRETE_CLASS(
     superTypes=[PROCESS.IncreasingParticleSize]
@@ -1515,16 +1587,22 @@ PROCESS.ReducingParticleSize.ProductParticleSize = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.ParticleSizeUnit.Millimetre)))
 
 PROCESS.Crushing = CONCRETE_CLASS(
-    superTypes=[PROCESS.ReducingParticleSize]
-    )
-
-PROCESS.CustomMilling = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.ReducingParticleSize` process takes solid material and
+        breaks it into smaller pieces by an externally applied mechanical force. See also 
+        :sp:element:`~Process.Process.Grinding` and :sp:element:`~Process.Process.Milling`.''',
+    rdls=[
+        RDL2.CRUSHING],
     superTypes=[PROCESS.ReducingParticleSize]
     )
 
 PROCESS.Cutting = CONCRETE_CLASS(
-    superTypes=[PROCESS.ReducingParticleSize]
-    )
+    description='''
+        This :sp:element:`~Process.Process.ReducingParticleSize` process separates solid material
+        into smaller parts using an edged implement or knife. ''',
+    rdls=[
+        RDL2.CUTTING],
+    superTypes=[PROCESS.ReducingParticleSize])
 
 PROCESS.Grinding = CONCRETE_CLASS(
     superTypes=[PROCESS.ReducingParticleSize]
@@ -1610,6 +1688,13 @@ PROCESS.RemovingThermalEnergy.TemperatureDifference = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TemperatureUnit.Kelvin)))
 
 PROCESS.Cooling = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.RemovingThermalEnergy` process has the purpose of
+        reducing the enthalpy content of a material through heat exchange with the environment or a
+        cooling medium. See also :sp:element:`~Process.Process.ExchangingThermalEnergy`, which can
+        be used to model the same process in cases where the cooling medium system is defined.''',
+    rdls=[
+        RDL2.COOLING],
     superTypes=[PROCESS.RemovingThermalEnergy]
     )
 
@@ -1826,28 +1911,25 @@ PROCESS.SeparatingByPhysicalProcess = CONCRETE_CLASS(
     )
 
 PROCESS.Absorbing = CONCRETE_CLASS(
-    superTypes=[PROCESS.SeparatingByPhysicalProcess],
-    rdls=[
-        'http://data.15926.org/rdl/RDS9698327',
-        'http://data.15926.org/rdl/RDS9707552',
-        'http://data.15926.org/rdl/RDS10799884',
-        'http://data.15926.org/rdl/RDS9679517'],
     description='''
         A subtype of :sp:element:`~Process.Process.SeparatingByPhysicalProcess` where separation is
         based on mass transfer of material from a gas to a liquid. This type is also used to
-        represent desorbing, where the mass transfer is from the liquid to the gas.'''
-    )
+        represent desorbing, where the mass transfer is from the liquid to the gas.''',
+    rdls=[
+        RDL2.ABSORBING,
+        RDL2.GAS_ABSORPTION,
+        RDL2.LEAN_OIL_ABSORPTION,
+        RDL2.DESORBING],
+        superTypes=[PROCESS.SeparatingByPhysicalProcess])
 
 PROCESS.Adsorbing = CONCRETE_CLASS(
-    superTypes=[PROCESS.SeparatingByPhysicalProcess],
-    rdls=[
-        'http://data.15926.org/rdl/RDS9697067'],
     description='''
         A subtype of :sp:element:`~Process.Process.SeparatingByPhysicalProcess` where separation is
         based on mass transfer of material from a fluid to the surface of a solid. This type is also
         used to represent the reverse process, where the mass transfer is from the surface to the
-        fluid.'''
-    )
+        fluid.''',
+    rdls=[RDL2.ADSORBING],
+    superTypes=[PROCESS.SeparatingByPhysicalProcess])
 
 PROCESS.SeparatingByContact = CONCRETE_CLASS(
     superTypes=[PROCESS.SeparatingByPhysicalProcess]
@@ -1954,8 +2036,13 @@ PROCESS.SeparatingByThermalProcess.Duty = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
 
 PROCESS.Distilling = CONCRETE_CLASS(
-    superTypes=[PROCESS.SeparatingByThermalProcess]
-    )
+    description='''
+        This :sp:element:`~Process.Process.SeparatingByThermalProcess` process uses boiling,
+        condensing and countercurrent contacting of liquid and vapour to separate chemical
+        components with a difference in relative volatility.''',
+    rdls=[
+        RDL2.DISTILLING],
+    superTypes=[PROCESS.SeparatingByThermalProcess])
 
 PROCESS.Distilling.BottomPressure = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
@@ -2297,12 +2384,20 @@ PROCESS.SteeringFlow.VolumeFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VolumeFlowRateUnit.LitrePerSecond)))
 
 PROCESS.BlowingDown = CONCRETE_CLASS(
-    superTypes=[PROCESS.SteeringFlow]
-    )
+    description='''
+        This :sp:element:`~Process.Process.SteeringFlow` process is used to depressurise or blow
+        down a process, removing the contents of a process rapidly and safely to prevent unsafe
+        conditions or shut down the process. This process is usually realized as a set of blow-down
+        or depressurisation valves.''',
+    rdls=[RDL2.DEPRESSURISING],
+    superTypes=[PROCESS.SteeringFlow])
 
 PROCESS.Draining = CONCRETE_CLASS(
-    superTypes=[PROCESS.SteeringFlow]
-    )
+    description='''
+        This supporting :sp:element:`~Process.Process.SteeringFlow` process is used to manage
+        leakages and handle the emptying of a plant for maintenance.''',
+    rdls=[RDL2.DRAINING],
+    superTypes=[PROCESS.SteeringFlow])
 
 PROCESS.FeedingMaterial = CONCRETE_CLASS(
     superTypes=[PROCESS.SteeringFlow]
@@ -2619,10 +2714,6 @@ PROCESS.GeneratingACPower.Frequency = DATA_PROPERTY(
     lower=1,
     upper=1)
 
-PROCESS.GeneratingCustom = CONCRETE_CLASS(
-    superTypes=[PROCESS.SupplyingElectricalEnergy]
-    )
-
 PROCESS.GeneratingDCPower = CONCRETE_CLASS(
     superTypes=[PROCESS.SupplyingElectricalEnergy]
     )
@@ -2680,8 +2771,11 @@ PROCESS.SupplyingMechanicalEnergy.ShaftPower = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
 
 PROCESS.DrivingByEngine = CONCRETE_CLASS(
-    superTypes=[PROCESS.SupplyingMechanicalEnergy]
-    )
+    description='''
+        This :sp:element:`~Process.Process.SupplyingMechanicalEnergy` process uses an internal
+        combustion engine as its source of energy.''',
+    rdls=[RDL2.ENGINE],
+    superTypes=[PROCESS.SupplyingMechanicalEnergy])
 
 PROCESS.DrivingByEngine.FuelFlow = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
@@ -2700,8 +2794,13 @@ PROCESS.DrivingByEngine.Method = DATA_PROPERTY(
     upper=1)
 
 PROCESS.DrivingByMotor = CONCRETE_CLASS(
-    superTypes=[PROCESS.SupplyingMechanicalEnergy]
-    )
+    description='''
+        This :sp:element:`~Process.Process.SupplyingMechanicalEnergy` process uses an electric motor
+        as its source of energy.''',
+    rdls=[
+        RDL2.MOTOR,
+        RDL2.ELECTRIC_MOTOR],
+    superTypes=[PROCESS.SupplyingMechanicalEnergy])
 
 PROCESS.DrivingByMotor.Method = DATA_PROPERTY(
     type=ENUMERATIONS.MotorDriveMethod,
@@ -2709,8 +2808,11 @@ PROCESS.DrivingByMotor.Method = DATA_PROPERTY(
     upper=1)
 
 PROCESS.DrivingByTurbine = CONCRETE_CLASS(
-    superTypes=[PROCESS.SupplyingMechanicalEnergy]
-    )
+    description='''
+        This :sp:element:`~Process.Process.SupplyingMechanicalEnergy` process uses an turbine as its
+        source of energy.''',
+    rdls=[RDL2.Engine],
+    superTypes=[PROCESS.SupplyingMechanicalEnergy])
 
 PROCESS.DrivingByTurbine.Flow = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
@@ -2852,8 +2954,11 @@ PROCESS.SupplyingThermalEnergy.TemperatureDifference = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TemperatureUnit.Kelvin)))
 
 PROCESS.Boiling = CONCRETE_CLASS(
-    superTypes=[PROCESS.SupplyingThermalEnergy]
-    )
+    description='''
+        This :sp:element:`~Process.Process.SupplyingThermalEnergy` process vaporises a fluid. This
+        process can be realized as a boiler, heat exchanger or fired heater. The process can also be
+        used to represent the re-boiling subprocess in a distillation process.''',
+    superTypes=[PROCESS.SupplyingThermalEnergy])
 
 PROCESS.Boiling.Efficiency = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
@@ -3167,13 +3272,12 @@ PROCESS.ProcessStepDetail.Temperature = COMPOSITION_PROPERTY(
 #-----------------------------
 
 PROCESS.Agitating = CONCRETE_CLASS(
-    superTypes=[PROCESS.ProcessStepDetail],
-    rdls=['http://data.15926.org/rdl/RDS9697022'],
     description='''
         This :sp:element:`~Process.Process.ProcessStepDetail` provides shear forces to liquids in
         another process, with the purpose of mixing, increasing heat transfer rates or increasing
-        mass transfer rates.'''    
-    )
+        mass transfer rates.''',
+    rdls=[RDL2.AGITATING],
+    superTypes=[PROCESS.ProcessStepDetail])
 
 PROCESS.Agitating.RotationalFrequency = COMPOSITION_PROPERTY(
     description='''
@@ -3202,10 +3306,16 @@ PROCESS.Agitating.ShaftPower = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
 
 PROCESS.ContactingInPacking = CONCRETE_CLASS(
-    superTypes=[PROCESS.ProcessStepDetail]
-    )
+    description='''
+        This :sp:element:`~Process.Process.ProcessStepDetail` is used to represent a process carried
+        out in a packed bed. Its role is to represent packing shown in process flow diagrams and to
+        support the functional breakdown of complex processing systems. See also
+        :sp:element:`~Process.Process.ContactingOnTray`.''',
+    superTypes=[PROCESS.ProcessStepDetail])
 
 PROCESS.ContactingInPacking.Height = COMPOSITION_PROPERTY(
+    description='''
+        The height of the packing.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.LengthUnit}]}],
@@ -3217,18 +3327,26 @@ PROCESS.ContactingInPacking.Height = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.LengthUnit.Centimetre)))
 
 PROCESS.ContactingInPacking.NumberOfTheoreticalStages = DATA_PROPERTY(
+    description='''
+        The number of theoretical stages realised in the packing.''',
     type=BUILTIN.Integer,
     lower=1,
-    upper=1)
+    upper=1,
+    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
 PROCESS.ContactingOnTray = CONCRETE_CLASS(
-    superTypes=[PROCESS.ProcessStepDetail]
-    )
+    description='''
+        This :sp:element:`~Process.Process.ProcessStepDetail` is used to represent a process carried
+        out in an assembly of trays. Its role is to represent trays shown in process flow diagrams
+        and to support the functional breakdown of complex processing systems. See also
+        :sp:element:`~Process.Process.ContactingInPacking`.''',
+    superTypes=[PROCESS.ProcessStepDetail])
 
 PROCESS.ContactingOnTray.Number = DATA_PROPERTY(
     type=BUILTIN.Integer,
     lower=1,
-    upper=1)
+    upper=1,
+    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
 PROCESS.ContactingOnTray.Role = DATA_PROPERTY(
     type=ENUMERATIONS.TrayRole,

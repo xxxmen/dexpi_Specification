@@ -261,7 +261,7 @@ Core.QualifiedValue = CONCRETE_CLASS(
 
 # TODO: any data type
 Core.QualifiedValue.Type = DATA_TYPE_PARAMETER(
-    type=Core.PhysicalQuantities.PhysicalQuantity)
+    type=Core.PhysicalQuantities.PhysicalQuantity | BUILTIN.Double)
 
 Core.QualifiedValue.Value = DATA_PROPERTY(
     type=Core.QualifiedValue.Type,

@@ -12,9 +12,6 @@ PLANT_STRUCTURE = Plant.PlantStructure
 PROCESS_EQUIPMENT = Plant.ProcessEquipment = PACKAGE()
 PLANT_TEMPLATES = TEMPLATE_MODEL(name='PlantTemplates')
 
-
-
-
 ###################
 #   BASIC EQUIPMENT
 ###################
@@ -1530,8 +1527,7 @@ PROCESS_EQUIPMENT.Lift.DischargeHead = DATA_PROPERTY(
 
 PROCESS_EQUIPMENT.LoadingUnloadingSystem = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.StationaryTransportSystem],
-    #TODO: rdl
-    #rdl=getattr(JORD, 'LOADING_-_UNLOADING_SYSTEM'),
+    rdl=getattr(JORD_RDL, 'LOADING_-_UNLOADING_SYSTEM'),
     description=AUTO,
     templates=[
         PLANT_TEMPLATES.UpperLimitDischargeHead,

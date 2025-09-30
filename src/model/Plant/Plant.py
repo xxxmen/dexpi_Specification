@@ -1,6 +1,6 @@
 Plant = MODEL(
     name='Plant',
-    doc='''
+    description='''
         Types for the representation of engineering information and associated graphical
         representations.''',
     uri='http://www.dexpi.org/specification/2.0/Plant')
@@ -10,8 +10,6 @@ EQUIPMENT = Plant.ProcessEquipment
 INSTRUMENTATION = Plant.Instrumentation
 PIPING = Plant.Piping
 PLANT_STRUCTURE = Plant.PlantStructure
-
-
 
 #-------------
 #   PlantModel
