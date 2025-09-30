@@ -1,5 +1,3 @@
-from dexpi.specificator.dsl import *
-
 Core = MODEL(name='Core')
 DATA_TYPES = Core.DataTypes
 PHYSICAL_QUANTITIES = Core.PhysicalQuantities

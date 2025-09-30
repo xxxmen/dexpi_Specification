@@ -1,5 +1,3 @@
-from dexpi.specificator.dsl import *
-
 Process = MODEL(
     name='Process',
     uri='http://www.dexpi.org/specification/2.0/Process',
