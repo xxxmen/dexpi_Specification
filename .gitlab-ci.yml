@@ -6,7 +6,7 @@ stages:
 variables:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
   PIP_NO_CACHE_DIR: "1"
-  SPECIFICATOR_VERSION: "1.0.0rc1"
+  SPECIFICATOR_VERSION: "1.0.0rc5"
 
 cache:
   key: "pip-${CI_COMMIT_REF_SLUG}"
