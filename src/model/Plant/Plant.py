@@ -94,7 +94,7 @@ Plant.PlantModel.ProcessInstrumentationFunctions = COMPOSITION_PROPERTY(
 Plant.PlantModel.TaggedPlantItems = COMPOSITION_PROPERTY(
     description=r'''
         The
-        :sp:element:`TaggedPlantItems <Plant.Equipment.TaggedPlantItem>`
+        :sp:element:`TaggedPlantItems <Plant.ProcessEquipment.TaggedPlantItem>`
         of the <OWNER>.
     ''',
     type=EQUIPMENT.TaggedPlantItem,

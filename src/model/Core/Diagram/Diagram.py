@@ -56,9 +56,9 @@ DIAGRAM = Core.Diagram = PACKAGE(
            Remove/adapt ConceptualModel
            
         We consider a simple :sp:element:`~Core.ConceptualModel` :sp:name:`cm` that contains a
-        single :sp:element:`~Plant.Equipment.CentrifugalPump` with two
-        :sp:element:`ProcessNozzles <Plant.Equipment.ProcessNozzle>` and a
-        :sp:element:`~Plant.Equipment.Chamber`; in total, there are five
+        single :sp:element:`~Plant.ProcessEquipment.CentrifugalPump` with two
+        :sp:element:`ProcessNozzles <Plant.ProcessEquipment.ProcessNozzle>` and a
+        :sp:element:`~Plant.ProcessEquipment.Chamber`; in total, there are five
         :sp:element:`ConceptualObjects <Core.ConceptualObject>`:
         
         .. image:: example1.*
@@ -82,10 +82,10 @@ DIAGRAM = Core.Diagram = PACKAGE(
           <SELF.Diagram> has a size (width and height) and a background color.
         
         - :sp:name:`cp_grp` is the <SELF.RepresentationGroup> for the
-          :sp:element:`~Plant.Equipment.CentrifugalPump` :sp:name:`cp`.
+          :sp:element:`~Plant.ProcessEquipment.CentrifugalPump` :sp:name:`cp`.
         
         - :sp:name:`pn1_grp` and :sp:name:`pn2_grp` represent the two
-          :sp:element:`ProcessNozzles <Plant.Equipment.ProcessNozzle>` :sp:name:`pn1` and
+          :sp:element:`ProcessNozzles <Plant.ProcessEquipment.ProcessNozzle>` :sp:name:`pn1` and
           :sp:name:`pn2`.
         
         Note that the composition hierarchy of the <!SELF.Diagram> corresponds exactly to the
@@ -95,7 +95,7 @@ DIAGRAM = Core.Diagram = PACKAGE(
         
         However, if a :sp:element:`~Core.ConceptualObject` (including all its descendants) has no
         graphical representation at all, no <SELF.RepresentationGroup> is required: In the example
-        above, there is no <SELF.RepresentationGroup> for the :sp:element:`~Plant.Equipment.Chamber`
+        above, there is no <SELF.RepresentationGroup> for the :sp:element:`~Plant.ProcessEquipment.Chamber`
         :sp:name:`ch`. 
         
         Adding Semantics
@@ -112,23 +112,23 @@ DIAGRAM = Core.Diagram = PACKAGE(
         .. image:: example3.*
         
         - Consider :sp:name:`cp_grp`, the <SELF.RepresentationGroup> of the 
-          :sp:element:`~Plant.Equipment.CentrifugalPump` :sp:name:`cp`. In addition to the two
-          groups for the :sp:element:`ProcessNozzles <Plant.Equipment.ProcessNozzle>`,
+          :sp:element:`~Plant.ProcessEquipment.CentrifugalPump` :sp:name:`cp`. In addition to the two
+          groups for the :sp:element:`ProcessNozzles <Plant.ProcessEquipment.ProcessNozzle>`,
           :sp:name:`cp_grp` now contains two
           :sp:element:`RepresentationTypeGroups <Core.Diagram.RepresentationTypeGroup>`.
         
           - The <SELF.Static> group contains the actual
-            :sp:element:`~Plant.Equipment.CentrifugalPump` graphics without any annotations, labels,
+            :sp:element:`~Plant.ProcessEquipment.CentrifugalPump` graphics without any annotations, labels,
             etc.
           
           - The :sp:element:`~Plant.Diagram.EquipmentTagNameLabel` group displays the tag name of
-            the :sp:element:`~Plant.Equipment.CentrifugalPump`.
+            the :sp:element:`~Plant.ProcessEquipment.CentrifugalPump`.
           
         - :sp:name:`pn1_grp` contains a <SELF.Static> group for the basic symbol of the
-          :sp:element:`~Plant.Equipment.ProcessNozzle`.
+          :sp:element:`~Plant.ProcessEquipment.ProcessNozzle`.
         
         - :sp:name:`pn2_grp` contains another <SELF.Static> group for the second
-          :sp:element:`~Plant.Equipment.ProcessNozzle` symbol.
+          :sp:element:`~Plant.ProcessEquipment.ProcessNozzle` symbol.
         
         Whereas :sp:element:`RepresentationGroups <Core.Diagram.RepresentationGroup>` can be
         decomposed in further groups,
@@ -145,15 +145,15 @@ DIAGRAM = Core.Diagram = PACKAGE(
         
         .. image:: example4.*
         
-        - The <SELF.Static> group for the :sp:element:`~Plant.Equipment.CentrifugalPump` contains a
+        - The <SELF.Static> group for the :sp:element:`~Plant.ProcessEquipment.CentrifugalPump` contains a
           <SELF.ShapeUsage>, i.e., a reference to a reusable <SELF.Shape> with information about
           this specific usage (scaling, rotation, position).
         
         - The :sp:element:`~Plant.Diagram.EquipmentTagNameLabel` for the
-          :sp:element:`~Plant.Equipment.CentrifugalPump` contains a <SELF.Text>.
+          :sp:element:`~Plant.ProcessEquipment.CentrifugalPump` contains a <SELF.Text>.
         
         - Both <SELF.Static> groups for the two
-          :sp:element:`ProcessNozzles <Plant.Equipment.ProcessNozzle>` contain a <SELF.ShapeUsage>.
+          :sp:element:`ProcessNozzles <Plant.ProcessEquipment.ProcessNozzle>` contain a <SELF.ShapeUsage>.
         
         
         Coordinate System

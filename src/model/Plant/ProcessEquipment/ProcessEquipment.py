@@ -83,7 +83,7 @@ PROCESS_EQUIPMENT.ChamberOwner = ABSTRACT_CLASS(
 
 PROCESS_EQUIPMENT.ChamberOwner.Chambers = COMPOSITION_PROPERTY(
     description=r'''
-        The :sp:element:`Chambers <!Plant.Equipment.Chamber>` of the <!OWNER>.
+        The :sp:element:`Chambers <!Plant.ProcessEquipment.Chamber>` of the <!OWNER>.
     ''',
     type=PROCESS_EQUIPMENT.Chamber,
     lower=0,
@@ -153,9 +153,9 @@ PROCESS_EQUIPMENT.Nozzle.NominalPressureTypeRepresentation = DATA_PROPERTY(
 
 PROCESS_EQUIPMENT.Nozzle.Chamber = REFERENCE_PROPERTY(
     description=r'''
-        The :sp:element:`~Plant.Equipment.Chamber` at which the <!OWNER> is located, if
-        applicable. The :sp:element:`!~Plant.Equipment.Chamber` must be a component of the same object
-        as the :sp:element:`!~Plant.Equipment.Nozzle`.
+        The :sp:element:`~Plant.ProcessEquipment.Chamber` at which the <!OWNER> is located, if
+        applicable. The :sp:element:`!~Plant.ProcessEquipment.Chamber` must be a component of the same object
+        as the :sp:element:`!~Plant.ProcessEquipment.Nozzle`.
     ''',
     type=PROCESS_EQUIPMENT.Chamber,
     lower=0,
@@ -167,7 +167,7 @@ PROCESS_EQUIPMENT.AccessNozzle = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Nozzle],
     rdl=DEXPI_RDL.ACCESS_NOZZLE,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Nozzle` intended to enable or facilitate access to the interior of its owner.
+        A :sp:element:`~Plant.ProcessEquipment.Nozzle` intended to enable or facilitate access to the interior of its owner.
         This comprises especially inspection holes like manholes, handholes, and sight holes (for equipment); see
         :sp:element:`~Plant.Piping.SightGlass` for piping components.
     ''')
@@ -176,7 +176,7 @@ PROCESS_EQUIPMENT.InstrumentNozzle = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Nozzle],
     rdl=JORD_RDL.INSTRUMENT_NOZZLE,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Nozzle` intended for connecting an instrument
+        A :sp:element:`~Plant.ProcessEquipment.Nozzle` intended for connecting an instrument
         (from
         `<http://data.posccaesar.org/rdl/RDS431675630>`_).
     ''')
@@ -185,7 +185,7 @@ PROCESS_EQUIPMENT.ProcessNozzle = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Nozzle],
     rdl=JORD_RDL.PROCESS_NOZZLE,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Nozzle` intended to enable transfer of process material
+        A :sp:element:`~Plant.ProcessEquipment.Nozzle` intended to enable transfer of process material
         (from
         `<http://data.posccaesar.org/rdl/RDS4316825252>`_).
     ''')
@@ -266,7 +266,7 @@ PROCESS_EQUIPMENT.TaggedPlantItem.TagNameSuffix = DATA_PROPERTY(
 
 PROCESS_EQUIPMENT.TransmissionDriver = ABSTRACT_CLASS(
     description=r'''
-        A Driver applied to drive :sp:element:`TransmissionSystems <Plant.Equipment.TransmissionSystem>`.
+        A Driver applied to drive :sp:element:`TransmissionSystems <Plant.ProcessEquipment.TransmissionSystem>`.
     ''')
 
 PROCESS_EQUIPMENT.TransmissionSystem = CONCRETE_CLASS(
@@ -275,14 +275,14 @@ PROCESS_EQUIPMENT.TransmissionSystem = CONCRETE_CLASS(
     rdl=JORD_RDL.TRANSMISSION_SYSTEM,
     description=r'''
         A rotating equipment system that can transmit mechanical power from its
-        :sp:element:`~Plant.Equipment.TransmissionSystem.Driver` to driven :sp:element:`~Plant.Equipment.Equipment`
+        :sp:element:`~Plant.ProcessEquipment.TransmissionSystem.Driver` to driven :sp:element:`~Plant.ProcessEquipment.Equipment`
         by means of an assembly of transmission components and auxiliaries.
     ''',
     templates=[PLANT_TEMPLATES.SubTagName])
 
 PROCESS_EQUIPMENT.TransmissionSystem.Driver = REFERENCE_PROPERTY(
     description=r'''
-        The :sp:element:`~Plant.Equipment.TransmissionDriver` that drives the <!OWNER>.
+        The :sp:element:`~Plant.ProcessEquipment.TransmissionDriver` that drives the <!OWNER>.
     ''',
     type=PROCESS_EQUIPMENT.TransmissionDriver,
     lower=0,
@@ -341,8 +341,8 @@ PROCESS_EQUIPMENT.ProcessEquipment = ABSTRACT_CLASS(
 
 PROCESS_EQUIPMENT.ProcessEquipment.DrivingTransmissionSystem = REFERENCE_PROPERTY(
     description=r'''
-        The :sp:element:`~Plant.Equipment.TransmissionSystem` that drives the <!OWNER>.
-        If given, it must be among the :sp:element:`~Plant.Equipment.Equipment.TransmissionSystems`
+        The :sp:element:`~Plant.ProcessEquipment.TransmissionSystem` that drives the <!OWNER>.
+        If given, it must be among the :sp:element:`~Plant.ProcessEquipment.Equipment.TransmissionSystems`
         of the same <!OWNER>.
     ''',
     type=PROCESS_EQUIPMENT.TransmissionSystem,
@@ -386,7 +386,7 @@ PROCESS_EQUIPMENT.ProcessEquipment.Motors = COMPOSITION_PROPERTY(
 
 PROCESS_EQUIPMENT.ProcessEquipment.Mounts = COMPOSITION_PROPERTY(
     description=r'''
-        The :sp:element:`Mounts <Plant.Equipment.Mount>` that are attached to the <!OWNER>.
+        The :sp:element:`Mounts <Plant.ProcessEquipment.Mount>` that are attached to the <!OWNER>.
     ''',
     type=PROCESS_EQUIPMENT.Mount,
     lower=0,
@@ -394,7 +394,7 @@ PROCESS_EQUIPMENT.ProcessEquipment.Mounts = COMPOSITION_PROPERTY(
 
 PROCESS_EQUIPMENT.ProcessEquipment.SprayNozzles = COMPOSITION_PROPERTY(
     description=r'''
-        The :sp:element:`SprayNozzles <!Plant.Equipment.SprayNozzle>` of the <!OWNER>.
+        The :sp:element:`SprayNozzles <!Plant.ProcessEquipment.SprayNozzle>` of the <!OWNER>.
     ''',
     type=PROCESS_EQUIPMENT.SprayNozzle,
     lower=0,
@@ -432,7 +432,7 @@ PROCESS_EQUIPMENT.AgitatorRotor = CONCRETE_CLASS(
     rdl=DEXPI_RDL.AGITATOR_ROTOR,
     description=r'''
         The machine component that is the rotating portion of an
-        :sp:element:`~Plant.Equipment.Agitator`.
+        :sp:element:`~Plant.ProcessEquipment.Agitator`.
     ''',
     templates=[
         PLANT_TEMPLATES.Chamber,
@@ -517,7 +517,7 @@ PROCESS_EQUIPMENT.ColumnSection = ABSTRACT_CLASS(
 
 PROCESS_EQUIPMENT.ColumnSection.Internals = COMPOSITION_PROPERTY(
     description=r'''
-        The :sp:element:`~Plant.Equipment.ColumnInternalsArrangement` of the <!OWNER>.
+        The :sp:element:`~Plant.ProcessEquipment.ColumnInternalsArrangement` of the <!OWNER>.
     ''',
     type=PROCESS_EQUIPMENT.ColumnInternalsArrangement,
     lower=0,
@@ -681,7 +681,7 @@ PROCESS_EQUIPMENT.HeatExchangerRotor = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.HEAT_EXCHANGER_ROTOR,
     description=r'''
-        A rotor as a component of a :sp:element:`~Plant.Equipment.HeatExchanger`.
+        A rotor as a component of a :sp:element:`~Plant.ProcessEquipment.HeatExchanger`.
     ''',
     templates=[
         PLANT_TEMPLATES.Chamber,
@@ -733,7 +733,7 @@ PROCESS_EQUIPMENT.Mount = CONCRETE_CLASS(
     description=r'''
         An object that is capable of supporting something that is mounted on it.''',
     details=r'''        
-        A mount is attached to a piece of :sp:element:`~Plant.Equipment.Equipment`
+        A mount is attached to a piece of :sp:element:`~Plant.ProcessEquipment.Equipment`
         and can explicitly be used as a :sp:element:`~Plant.Instrumentation.SensingLocation`.
     ''',
     templates=[
@@ -888,7 +888,7 @@ PROCESS_EQUIPMENT.Vessel.ColumnSections = REFERENCE_PROPERTY(
 
 PROCESS_EQUIPMENT.Vessel.Agitator = REFERENCE_PROPERTY(
     description=r'''
-        The :sp:element:`~Plant.Equipment.Agitator` of the <!OWNER>, if applicable.
+        The :sp:element:`~Plant.ProcessEquipment.Agitator` of the <!OWNER>, if applicable.
     ''',
     type=PROCESS_EQUIPMENT.Agitator,
     lower=0,
@@ -913,7 +913,7 @@ PROCESS_EQUIPMENT.Silo = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Vessel],
     rdl=JORD_RDL.SILO,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Vessel` with a conical shape that is intended to store
+        A :sp:element:`~Plant.ProcessEquipment.Vessel` with a conical shape that is intended to store
         solids in bulk (from
         `<http://data.15926.org/rdl/RDS1022399>`_).
     ''')
@@ -962,7 +962,7 @@ PROCESS_EQUIPMENT.HeatExchanger = CONCRETE_CLASS(
 
 PROCESS_EQUIPMENT.HeatExchanger.Agitator = REFERENCE_PROPERTY(
     description=r'''
-        The :sp:element:`~Plant.Equipment.Agitator` of the <!OWNER>, if applicable.
+        The :sp:element:`~Plant.ProcessEquipment.Agitator` of the <!OWNER>, if applicable.
     ''',
     type=PROCESS_EQUIPMENT.Agitator,
     lower=0,
@@ -1037,7 +1037,7 @@ PROCESS_EQUIPMENT.SpiralHeatExchanger = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.HeatExchanger],
     rdl=DEXPI_RDL.SPIRAL_HEAT_EXCHANGER,
     description=r'''
-        A :sp:element:`~Plant.Equipment.HeatExchanger` in which a pair of plates is formed into a
+        A :sp:element:`~Plant.ProcessEquipment.HeatExchanger` in which a pair of plates is formed into a
         spiral.
     ''')
 
@@ -1049,7 +1049,7 @@ PROCESS_EQUIPMENT.ThinFilmEvaporator = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.HeatExchanger],
     rdl=DEXPI_RDL.THIN_FILM_EVAPORATOR,
     description=r'''
-        A :sp:element:`~Plant.Equipment.HeatExchanger` and evaporator for the purification of
+        A :sp:element:`~Plant.ProcessEquipment.HeatExchanger` and evaporator for the purification of
         temperature-sensitive products by evaporation, where a thin film of the
         liquid product on the inner side of a vertical evaporation pipe is
         generated by a rotating wiper system.
@@ -1126,7 +1126,7 @@ PROCESS_EQUIPMENT.Boiler = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Heater],
     rdl=JORD_RDL.BOILER,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Heater` that brings a liquid to its boiling point.
+        A :sp:element:`~Plant.ProcessEquipment.Heater` that brings a liquid to its boiling point.
     ''')
 
 PROCESS_EQUIPMENT.Furnace = CONCRETE_CLASS(
@@ -1182,7 +1182,7 @@ PROCESS_EQUIPMENT.Chimney = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.WasteGasEmitter],
     rdl=DEXPI_RDL.CHIMNEY,
     description=r'''
-        A :sp:element:`~Plant.Equipment.WasteGasEmitter` that is intended to transport waste gas
+        A :sp:element:`~Plant.ProcessEquipment.WasteGasEmitter` that is intended to transport waste gas
         to a high location in the atmosphere.
     ''')
 
@@ -1282,7 +1282,7 @@ PROCESS_EQUIPMENT.RotaryMixer = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Mixer],
     rdl=DEXPI_RDL.ROTARY_MIXER,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Mixer` machine that mixes by means of rotating components.
+        A :sp:element:`~Plant.ProcessEquipment.Mixer` machine that mixes by means of rotating components.
     ''',
     templates=[
         PLANT_TEMPLATES.UpperLimitAllowableDesignPressureDrop,
@@ -1417,7 +1417,7 @@ PROCESS_EQUIPMENT.AxialCompressor = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Compressor],
     rdl=JORD_RDL.AXIAL_COMPRESSOR,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Compressor` in which the gas is accelerated by the action
+        A :sp:element:`~Plant.ProcessEquipment.Compressor` in which the gas is accelerated by the action
         of a bladed rotor and where the main flow is along the rotation axis of
         the rotor.
     ''',
@@ -1504,7 +1504,7 @@ PROCESS_EQUIPMENT.Lift = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.StationaryTransportSystem],
     rdl=JORD_RDL.LIFT,
     description=r'''
-        A :sp:element:`~Plant.Equipment.StationaryTransportSystem` for transporting persons or
+        A :sp:element:`~Plant.ProcessEquipment.StationaryTransportSystem` for transporting persons or
         things from one level to another (from
         `<http://data.posccaesar.org/rdl/RDS13601120>`_).
     ''',
@@ -1569,7 +1569,7 @@ PROCESS_EQUIPMENT.ForkliftTruck = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.MobileTransportSystem],
     rdl=JORD_RDL.FORKLIFT_TRUCK,
     description=r'''
-        A :sp:element:`~Plant.Equipment.MobileTransportSystem` and vehicle with power operated
+        A :sp:element:`~Plant.ProcessEquipment.MobileTransportSystem` and vehicle with power operated
         prongs that can be raised and lowered by will, for loading, transporting
         and unloading goods (from
         `<http://data.15926.org/rdl/RDS11590075>`_).
@@ -1596,7 +1596,7 @@ PROCESS_EQUIPMENT.Ship = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.MobileTransportSystem],
     rdl=JORD_RDL.SHIP,
     description=r'''
-        A watercraft and :sp:element:`~Plant.Equipment.MobileTransportSystem` that is a sea-going
+        A watercraft and :sp:element:`~Plant.ProcessEquipment.MobileTransportSystem` that is a sea-going
         vessel of considerable size.
     ''')
 
@@ -1877,7 +1877,7 @@ PROCESS_EQUIPMENT.BriquettingRoller = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.BRIQUETTING_ROLLER,
     description=r'''
-        An element of an :sp:element:`~Plant.Equipment.Agglomerator` that compresses bulk material
+        An element of an :sp:element:`~Plant.ProcessEquipment.Agglomerator` that compresses bulk material
         into briquettes.
     ''',
     templates=[
@@ -1893,7 +1893,7 @@ PROCESS_EQUIPMENT.RotatingPressureAgglomerator = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Agglomerator],
     rdl=DEXPI_RDL.ROTATING_PRESSURE_AGGLOMERATOR,
     description=r'''
-        An :sp:element:`~Plant.Equipment.Agglomerator` which uses briquetting rollers to produce pressure
+        An :sp:element:`~Plant.ProcessEquipment.Agglomerator` which uses briquetting rollers to produce pressure
         and to form material.
     ''',
     templates=[
@@ -1916,7 +1916,7 @@ PROCESS_EQUIPMENT.ReciprocatingPressureAgglomerator = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Agglomerator],
     rdl=DEXPI_RDL.RECIPROCATING_PRESSURE_AGGLOMERATOR,
     description=r'''
-        An :sp:element:`~Plant.Equipment.Agglomerator` which uses pistons to produce pressure and to form material
+        An :sp:element:`~Plant.ProcessEquipment.Agglomerator` which uses pistons to produce pressure and to form material
         (from
         `<http://data.15926.org/rdl/RDS2228720>`_).
     ''',
@@ -1933,7 +1933,7 @@ PROCESS_EQUIPMENT.PelletizerDisc = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.PELLETING_DISC,
     description=r'''
-        A rotating disc as a component of an :sp:element:`~Plant.Equipment.Agglomerator`.
+        A rotating disc as a component of an :sp:element:`~Plant.ProcessEquipment.Agglomerator`.
     ''',
     templates=[
         PLANT_TEMPLATES.Diameter,
@@ -1947,7 +1947,7 @@ PROCESS_EQUIPMENT.RotatingGrowthAgglomerator = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Agglomerator],
     rdl=DEXPI_RDL.ROTATING_GROWTH_AGGLOMERATOR,
     description=r'''
-        An :sp:element:`~Plant.Equipment.Agglomerator` which uses a pelletizer disc to produce pellets.
+        An :sp:element:`~Plant.ProcessEquipment.Agglomerator` which uses a pelletizer disc to produce pellets.
     ''')
 
 PROCESS_EQUIPMENT.RotatingGrowthAgglomerator.PelletizerDisc = COMPOSITION_PROPERTY(
@@ -2038,7 +2038,7 @@ PROCESS_EQUIPMENT.CrusherElement = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.CRUSHER_UNIT,
     description=r'''
-        A functional component of a :sp:element:`~Plant.Equipment.Crusher`.
+        A functional component of a :sp:element:`~Plant.ProcessEquipment.Crusher`.
     ''',
     templates=[
         PLANT_TEMPLATES.MaterialOfConstructionCode,
@@ -2062,7 +2062,7 @@ PROCESS_EQUIPMENT.Grinder = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Mill],
     rdl=DEXPI_RDL.GRINDER,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Mill` that has the capability of grinding.
+        A :sp:element:`~Plant.ProcessEquipment.Mill` that has the capability of grinding.
     ''')
 
 PROCESS_EQUIPMENT.Grinder.GrindingElements = COMPOSITION_PROPERTY(
@@ -2081,7 +2081,7 @@ PROCESS_EQUIPMENT.GrindingElement = CONCRETE_CLASS(
     superTypes=[Core.ConceptualObject],
     rdl=DEXPI_RDL.GRINDING_ELEMENT,
     description=r'''
-        A functional component of a :sp:element:`~Plant.Equipment.Grinder`.
+        A functional component of a :sp:element:`~Plant.ProcessEquipment.Grinder`.
     ''',
     templates=[
         PLANT_TEMPLATES.MaterialOfConstructionCode,
@@ -2190,7 +2190,7 @@ PROCESS_EQUIPMENT.SedimentalCentrifugeDrum = CONCRETE_CLASS(
     rdl=DEXPI_RDL.SEDIMENTAL_CENTRIFUGE_DRUM,
     description=r'''
         A :sp:name:`SedimentalCentrifugeDrum` is a drum and a component of a
-        :sp:element:`~Plant.Equipment.SedimentalCentrifuge`.
+        :sp:element:`~Plant.ProcessEquipment.SedimentalCentrifuge`.
     ''',
     templates=[
         PLANT_TEMPLATES.Chamber,
@@ -2215,8 +2215,8 @@ PROCESS_EQUIPMENT.DryingChamber = CONCRETE_CLASS(
 
 PROCESS_EQUIPMENT.DryingChamber.Chamber = REFERENCE_PROPERTY(
     description=r'''
-        The :sp:element:`~Plant.Equipment.Chamber` in which the <!OWNER> is located, if
-        applicable. The :sp:element:`!~Plant.Equipment.Chamber` must be a component of the same object
+        The :sp:element:`~Plant.ProcessEquipment.Chamber` in which the <!OWNER> is located, if
+        applicable. The :sp:element:`!~Plant.ProcessEquipment.Chamber` must be a component of the same object
         as the <!OWNER>.
     ''',
     type=PROCESS_EQUIPMENT.Chamber,
@@ -2251,7 +2251,7 @@ PROCESS_EQUIPMENT.ConvectionDryer = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Dryer],
     rdl=DEXPI_RDL.CONVECTION_DRYER,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Dryer` that dries a material by bringing it in contact
+        A :sp:element:`~Plant.ProcessEquipment.Dryer` that dries a material by bringing it in contact
         with a drying gas.
     ''')
 
@@ -2276,7 +2276,7 @@ PROCESS_EQUIPMENT.HeatedSurfaceDryer = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Dryer],
     rdl=DEXPI_RDL.HEATED_SURFACE_DRYER,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Dryer` that dries a material by radiation and/or
+        A :sp:element:`~Plant.ProcessEquipment.Dryer` that dries a material by radiation and/or
         conduction caused by a heated surface (from
         `<http://data.15926.org/rdl/RDS2228449>`_).
     ''')
@@ -2400,7 +2400,7 @@ PROCESS_EQUIPMENT.DryCoolingTower = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.CoolingTower],
     rdl=JORD_RDL.DRY_COOLING_TOWER,
     description=r'''
-        A :sp:element:`~Plant.Equipment.CoolingTower` that is an indirect contact heat exchanger
+        A :sp:element:`~Plant.ProcessEquipment.CoolingTower` that is an indirect contact heat exchanger
         where, by full utilization of dry surface coil sections, no direct
         contact (and no evaporation) occurs between air and water; hence the
         water is cooled totally by sensible heat transfer
@@ -2421,7 +2421,7 @@ PROCESS_EQUIPMENT.SprayCooler = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.CoolingTower],
     rdl=DEXPI_RDL.SPRAY_COOLER,
     description=r'''
-        A :sp:element:`~Plant.Equipment.CoolingTower` that is based on spraying a coolant on a
+        A :sp:element:`~Plant.ProcessEquipment.CoolingTower` that is based on spraying a coolant on a
         heated surface to be cooled.
     ''',
     templates=[
@@ -2435,7 +2435,7 @@ PROCESS_EQUIPMENT.WetCoolingTower = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.CoolingTower],
     rdl=JORD_RDL.WET_COOLING_TOWER,
     description=r'''
-        A :sp:element:`~Plant.Equipment.CoolingTower` that derives its primary cooling effect from
+        A :sp:element:`~Plant.ProcessEquipment.CoolingTower` that derives its primary cooling effect from
         the evaporation that takes place when air and water are brought into
         direct contact.
     ''',
@@ -2520,7 +2520,7 @@ PROCESS_EQUIPMENT.StationarySieve = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Sieve],
     rdl=DEXPI_RDL.STATIONARY_SCREEN,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Sieve` consisting of rakes or sieves, that, during
+        A :sp:element:`~Plant.ProcessEquipment.Sieve` consisting of rakes or sieves, that, during
         operation, remains in a fixed position (from
         `<http://data.15926.org/rdl/RDS2226669>`_).
     ''')
@@ -2533,7 +2533,7 @@ PROCESS_EQUIPMENT.VibratingSieve = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Sieve],
     rdl=DEXPI_RDL.VIBRATING_SCREEN,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Sieve` where the product to be sieved is transported over
+        A :sp:element:`~Plant.ProcessEquipment.Sieve` where the product to be sieved is transported over
         the mesh by vibration of the latter (from
         `<http://data.15926.org/rdl/RDS2226670>`_).
     ''',
@@ -2562,7 +2562,7 @@ PROCESS_EQUIPMENT.BatchWeigher = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Weigher],
     rdl=DEXPI_RDL.BATCH_WEIGHER,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Weigher` that is operating in batch mode.
+        A :sp:element:`~Plant.ProcessEquipment.Weigher` that is operating in batch mode.
     ''')
 
 PROCESS_EQUIPMENT.BatchWeigher.DesignCapacityWeighingQuantities = DATA_PROPERTY(
@@ -2600,7 +2600,7 @@ PROCESS_EQUIPMENT.ContinuousWeigher = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Weigher],
     rdl=DEXPI_RDL.CONTINUOUS_WEIGHER,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Weigher` that weighs a mass flow rate in continuous mode.
+        A :sp:element:`~Plant.ProcessEquipment.Weigher` that weighs a mass flow rate in continuous mode.
     ''')
 
 PROCESS_EQUIPMENT.ContinuousWeigher.BeltWidth = DATA_PROPERTY(
@@ -2735,7 +2735,7 @@ PROCESS_EQUIPMENT.DirectCurrentGenerator = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.ElectricGenerator],
     rdl=DEXPI_RDL.DIRECT_CURRENT_GENERATOR,
     description=r'''
-        An :sp:element:`~Plant.Equipment.ElectricGenerator` and current generator for the
+        An :sp:element:`~Plant.ProcessEquipment.ElectricGenerator` and current generator for the
         production of direct current (DC).
     ''')
 
@@ -2812,7 +2812,7 @@ PROCESS_EQUIPMENT.EquipmentVent = CONCRETE_CLASS(
     superTypes=[PROCESS_EQUIPMENT.Vent],
     rdl=JORD_RDL.CASING_VENT,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Vent` that is intended to release the pressure in a
+        A :sp:element:`~Plant.ProcessEquipment.Vent` that is intended to release the pressure in a
         casing or to prevent airlocks in a fluid, and also acts as valve to release air trapped
         in the casing.
     ''')
