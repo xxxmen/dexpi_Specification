@@ -27,6 +27,13 @@ run_specificator:
     # Install Node.js + npm
     - apt-get update && apt-get install -y nodejs npm && rm -rf /var/lib/apt/lists/*
     - node -v && npm -v
+    
+    # Install pdflatex
+    # cf. https://gist.github.com/rain1024/98dd5e2c6c8c28f9ea9d
+    - apt-get install texlive-latex-base
+    - apt-get install texlive-fonts-recommended
+    - apt-get install texlive-fonts-extra
+    - apt-get install texlive-latex-extra
 
     # Run Python Specificator
     - cd src
