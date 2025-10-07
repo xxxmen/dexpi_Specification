@@ -34,6 +34,7 @@ run_specificator:
    # - apt-get install texlive-latex-extra
     
     - apt-get install -y texlive
+    - apt-get install -y texlive-latex-extra
     
     # Install Node.js + npm
     - apt-get update && apt-get install -y nodejs npm && rm -rf /var/lib/apt/lists/*
