@@ -6,7 +6,7 @@ Core = MODEL(
         General types for the representation of engineering information and associated graphical
         representations.
     ''',
-    uri='http://www.dexpi.org/specification/2.0/Core')
+    uri='https://data.dexpi.org/models/2.0.0/Core.xml')
 
 DATA_TYPES = Core.DataTypes
 
@@ -23,7 +23,6 @@ Core.EngineeringModel = CONCRETE_CLASS(
     description='''
         An entire DEXPI engineering model.
     ''')
-
 
 Core.EngineeringModel.ExportDateTime = DATA_PROPERTY(
     description=r'''

@@ -3,7 +3,7 @@ Plant = MODEL(
     description='''
         Types for the representation of engineering information and associated graphical
         representations.''',
-    uri='http://www.dexpi.org/specification/2.0/Plant')
+    uri='https://data.dexpi.org/models/2.0.0/Plant.xml')
 
 Core = MODEL(name='Core')
 EQUIPMENT = Plant.ProcessEquipment

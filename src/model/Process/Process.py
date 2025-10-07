@@ -1,6 +1,6 @@
 Process = MODEL(
     name='Process',
-    uri='http://www.dexpi.org/specification/2.0/Process',
+    uri='https://data.dexpi.org/models/2.0.0/Process.xml',
     description='''
         Types for the representation of chemical processes and associated graphical representations.
         ''')

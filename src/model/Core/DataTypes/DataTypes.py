@@ -505,8 +505,7 @@ DATA_TYPES.MultiLanguageString = AGGREGATED_DATA_TYPE(
 
 DATA_TYPES.MultiLanguageString.SingleLanguageStrings = DATA_PROPERTY(
     description=r'''
-        The :sp:element:`~Core.DataTypes.SingleLanguageString`s with language-dependent
-        values for the <OWNER>.
+        Language-dependent values of the <OWNER>.
     ''',
     type=DATA_TYPES.SingleLanguageString,
     lower=1,
