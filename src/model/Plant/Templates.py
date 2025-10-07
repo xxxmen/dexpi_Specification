@@ -25,8 +25,8 @@ PLANT_TEMPLATES.AlternatingCurrentFrequency = DATA_PROPERTY(
 
 PLANT_TEMPLATES.Chamber = REFERENCE_PROPERTY(
     description=r'''
-        The :sp:element:`~Plant.Equipment.Chamber` in which the <!OWNER> is located, if
-        applicable. The :sp:element:`!~Plant.Equipment.Chamber` must be a component of the same object
+        The :sp:element:`~Plant.ProcessEquipment.Chamber` in which the <!OWNER> is located, if
+        applicable. The :sp:element:`!~Plant.ProcessEquipment.Chamber` must be a component of the same object
         as the <!OWNER>.
     ''',
     type=EQUIPMENT.Chamber,

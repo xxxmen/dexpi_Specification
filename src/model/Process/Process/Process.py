@@ -84,7 +84,12 @@ PROCESS.Composition.MoleFlow = COMPOSITION_PROPERTY(
 #   InformationVariant
 #---------------------
 
-PROCESS.InformationVariant = CONCRETE_CLASS()
+PROCESS.InformationVariant = CONCRETE_CLASS(
+    description='''
+        This data structure is embedded in the :sp:element:`~Process.Process.InformationFlow`
+        object and can be configured to represent scalars and arrays of boolean, integer and
+        real variables.'''
+    )
 
 PROCESS.InformationVariant.BooleanValue = DATA_PROPERTY(
     type=BUILTIN.Boolean,
@@ -115,7 +120,15 @@ PROCESS.InformationVariant.VectorSize = DATA_PROPERTY(
 #   InstrumentationActivity
 #--------------------------
 
-PROCESS.InstrumentationActivity = ABSTRACT_CLASS()
+PROCESS.InstrumentationActivity = ABSTRACT_CLASS(
+    description='''
+        This is the base type for control and instrumentation functions that are specified as
+        part of the process design. This is the parent type for
+        :sp:element:`~Process.Process.MeasuringProcessVariable`,
+        :sp:element:`~Process.Process.ControllingProcessVariable` and
+        :sp:element:`~Process.Process.CalculatingProcessVariable`.''',
+    todo='''
+        IS SUBTYPE SelectingProcessVariable MISSING?''')
 
 PROCESS.InstrumentationActivity.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -213,6 +226,10 @@ PROCESS.CalculatingSplitRange.SplitValue = DATA_PROPERTY(
     todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
 PROCESS.TransformingProcessVariable = CONCRETE_CLASS(
+    description='''
+        This process performs a specified mathematical transformation on one or more input
+        variables to calculate one or more output variables. The input and output variables
+        are :sp:element:`~Process.Process.InformationPort` objects owned by the type.''',
     superTypes=[PROCESS.CalculatingProcessVariable]
     )
 
@@ -277,6 +294,11 @@ PROCESS.ConveyingSignal.InformationValue = COMPOSITION_PROPERTY(
     upper=1)
 
 PROCESS.MeasuringProcessVariable = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.InstrumentationActivity` measures a process variable
+        and supplies its value at an outlet :sp:element:`~Process.Process.InformationPort`. The
+        measured variable is identified by reference to a parameter in any process step or
+        port.''',
     superTypes=[PROCESS.InstrumentationActivity]
     )
 
@@ -332,7 +354,16 @@ PROCESS.MeasuringProcessVariable.ProcessStepReference = REFERENCE_PROPERTY(
 #   InstrumentationSystemActivity
 #--------------------------------
 
-PROCESS.InstrumentationSystemActivity = CONCRETE_CLASS()
+PROCESS.InstrumentationSystemActivity = CONCRETE_CLASS(
+    description='''
+        An :sp:element:`~Process.Process.InstrumentationSystemActivity` is a collection of
+        related :sp:element:`~Process.Process.InstrumentationActivity` instances that together
+        perform a specified function. Thus a
+        :sp:element:`~Process.Process.MeasuringProcessVariable` and a
+        :sp:element:`~Process.Process.ControllingProcessVariable` activity can be grouped
+        into a single :sp:element:`~Process.Process.InstrumentationSystemActivity` that
+        represents the control loop.'''
+    )
 
 PROCESS.InstrumentationSystemActivity.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -358,7 +389,14 @@ PROCESS.InstrumentationSystemActivity.InstrumentationActivities = COMPOSITION_PR
 #   ListOfMaterialComponents
 #---------------------------
 
-PROCESS.ListOfMaterialComponents = CONCRETE_CLASS()
+PROCESS.ListOfMaterialComponents = CONCRETE_CLASS(
+    description='''
+        This is an ordered list of :sp:element:`~Process.Process.PureMaterialComponent` and
+        :sp:element:`~Process.Process.CustomMaterialComponent` objects. This is used in the
+        :sp:element:`~Process.Process.MaterialTemplate` to determine the structure of
+        composition vectors in the :sp:element:`~Process.Process.Stream` and
+        :sp:element:`~Process.Process.MaterialStateType` objects.'''
+    )
 
 PROCESS.ListOfMaterialComponents.Component = REFERENCE_PROPERTY(
     type=PROCESS.MaterialComponent,
@@ -372,7 +410,12 @@ PROCESS.ListOfMaterialComponents.Component = REFERENCE_PROPERTY(
 #   MaterialComponent
 #--------------------
 
-PROCESS.MaterialComponent = ABSTRACT_CLASS()
+PROCESS.MaterialComponent = ABSTRACT_CLASS(
+    description='''
+        This is the base type to chemical components in the model. It is parent class for
+        :sp:element:`~Process.Process.PureMaterialComponent` and
+        :sp:element:`~Process.Process.CustomMaterialComponent`.'''
+    )
 
 PROCESS.MaterialComponent.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -404,7 +447,13 @@ PROCESS.CustomMaterialComponent.ProjectReference = DATA_PROPERTY(
     upper=1)
 
 PROCESS.PureMaterialComponent = CONCRETE_CLASS(
-    superTypes=[PROCESS.MaterialComponent]
+    description='''
+        This data structure represents a :sp:element:`~Process.Process.MaterialComponent` that
+        is modelled as a pure chemical compound with defined composition and structure. This is
+        used in the :sp:element:`~Process.Process.MaterialTemplate` to document the composition
+        vector and define properties for use in the''',
+    superTypes=[PROCESS.MaterialComponent],
+    todo='check ending of description'
     )
 
 PROCESS.PureMaterialComponent.ChEBI_identifier = DATA_PROPERTY(
@@ -421,7 +470,12 @@ PROCESS.PureMaterialComponent.IUPAC_identifier = DATA_PROPERTY(
 #   MaterialState
 #----------------
 
-PROCESS.MaterialState = CONCRETE_CLASS()
+PROCESS.MaterialState = CONCRETE_CLASS(
+    description='''
+        This data structure contains the properties for a :sp:element:`~Process.Process.Stream`.
+        It contains one or more :sp:element:`~Process.Process.MaterialState` objects: one for
+        the total properties and then one for each of the phases present.'''
+    )
 
 PROCESS.MaterialState.Description = DATA_PROPERTY(
     type=BUILTIN.String,
@@ -458,7 +512,13 @@ PROCESS.MaterialState.State = REFERENCE_PROPERTY(
 #   MaterialStateType
 #--------------------
 
-PROCESS.MaterialStateType = CONCRETE_CLASS()
+PROCESS.MaterialStateType = CONCRETE_CLASS(
+    description='''
+        This data structure represents the properties of a material or a single material phase.
+        The :sp:element:`~Process.Process.MaterialState` data structure for a
+        :sp:element:`~Process.Process.Stream` is built up of one or more of these data
+        structures: one for the total properties and then one for each of the phases present.'''
+    )
 
 PROCESS.MaterialStateType.composition = REFERENCE_PROPERTY(
     type=PROCESS.Composition,
@@ -542,7 +602,15 @@ PROCESS.MaterialStateType.VolumeFlow = COMPOSITION_PROPERTY(
 #   MaterialTemplate
 #-------------------
 
-PROCESS.MaterialTemplate = CONCRETE_CLASS()
+PROCESS.MaterialTemplate = CONCRETE_CLASS(
+    description='''
+        This data structure defines the structure of :sp:element:`~Process.Process.Stream`
+        objects that correspond to a specific type of material. This structure contains
+        information about the thermodynamic model used to represent this type of material. It
+        contains the :sp:element:`~Process.Process.ListOfMaterialComponents`: pure and pseudo
+        components used to represent the system. It also determines the legend for a stream
+        table when the model is used to represent a Process Flow Diagram.'''
+    )
 
 PROCESS.MaterialTemplate.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -586,7 +654,15 @@ PROCESS.MaterialTemplate.ListOfComponents = REFERENCE_PROPERTY(
 #   Port
 #-------
 
-PROCESS.Port = ABSTRACT_CLASS()
+PROCESS.Port = ABSTRACT_CLASS(
+    description='''
+        A port represents a transfer of material, energy or information into or out of a process
+        step. It provides the anchor point for connecting two process steps to each other. The
+        term is derived from SysML and IDEF0 representations of processes.
+        
+        Note that a port in DEXPI Process is a conceptual object. It represents a contract
+        regarding the material, energy or information coming into or out of a process step.'''
+    )
 
 PROCESS.Port.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -626,10 +702,25 @@ PROCESS.Port.SuperReference = REFERENCE_PROPERTY(
     oppositeUpper=None)
 
 PROCESS.EnergyPort = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.Port` that models the transfer of energy, of whatever
+        form, into our out of a :sp:element:`~Process.Process.ProcessStep` object. This type
+        is parent to specific port types that specify the form of energy exchanged. This type
+        can be used to represent energy requirements where the type of energy is unspecified.
+        In practice, this type is abstract, and the child types are used in modelling.''',
+    rdls=[
+        RDL2.ENERGY],
     superTypes=[PROCESS.Port]
     )
 
 PROCESS.ElectricalEnergyPort = CONCRETE_CLASS(
+    description='''
+        An :sp:element:`~Process.Process.EnergyPort` that models the exchange of electrical
+        energy between :sp:element:`~Process.Process.ProcessStep` objects. The form of electrical
+        energy exchanged is defined by the values of the properties of the
+        :sp:element:`~Process.Process.ElectricalEnergyFlow` into or out of the port.''',
+    rdls=[
+        RDL2.ELECTRIC_ENERGY],
     superTypes=[PROCESS.EnergyPort]
     )
 
@@ -641,6 +732,9 @@ PROCESS.ElectricalEnergyPort.Role = DATA_PROPERTY(
     )
 
 PROCESS.MechanicalEnergyPort = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.Port` that models the transfer of mechanical energy
+        into or out of a :sp:element:`~Process.Process.ProcessStep` object.''',
     superTypes=[PROCESS.EnergyPort]
     )
 
@@ -652,6 +746,9 @@ PROCESS.MechanicalEnergyPort.Role = DATA_PROPERTY(
     )
 
 PROCESS.ThermalEnergyPort = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.Port` that exchanges heat or thermal energy
+        between processes.''',
     superTypes=[PROCESS.EnergyPort]
     )
 
@@ -663,6 +760,10 @@ PROCESS.ThermalEnergyPort.Role = DATA_PROPERTY(
     )
 
 PROCESS.InformationPort = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.Port` that models the transfer of information, of
+        whatever form, into our out of a :sp:element:`~Process.Process.ProcessStep` object.
+        This type is used to represent control signals.''',
     superTypes=[PROCESS.Port]
     )
 
@@ -674,6 +775,10 @@ PROCESS.InformationPort.Role = DATA_PROPERTY(
     )
 
 PROCESS.MaterialPort = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.Port` that models the transfer of material, of whatever
+        form, into our out of a :sp:element:`~Process.Process.ProcessStep` object. This type is
+        used flow of material: solids, liquids and gases.''',
     superTypes=[PROCESS.Port]
     )
 
@@ -696,7 +801,11 @@ PROCESS.MaterialPort.MaterialTemplateReference = REFERENCE_PROPERTY(
 #   ProcessConnection
 #--------------------
 
-PROCESS.ProcessConnection = ABSTRACT_CLASS()
+PROCESS.ProcessConnection = ABSTRACT_CLASS(
+    description='''
+        This data structure is the abstract parent for all connections between blocks in the
+        DEXPI Process model.'''
+    )
 
 PROCESS.ProcessConnection.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -730,6 +839,14 @@ PROCESS.ProcessConnection.Target = REFERENCE_PROPERTY(
     oppositeUpper=1)
 
 PROCESS.EnergyFlow = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.ProcessConnection` that defines the flow of energy
+        between two instances of :sp:element:`~Process.Process.EnergyPort`. This is used to
+        model flows of energy where the form of energy is unspecified. This type usually
+        abstract and child types of this type are used to model energy flows with a specified
+        form of energy.''',
+    rdls=[
+        RDL2.ENERGY_STREAM],
     superTypes=[PROCESS.ProcessConnection]
     )
 
@@ -745,6 +862,11 @@ PROCESS.EnergyFlow.Duty = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
 
 PROCESS.ElectricalEnergyFlow = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.ProcessConnection` that defines the flow of energy
+        between two instances of :sp:element:`~Process.Process.ElectricalEnergyPort`. This is
+        used to model flows of electricity into out of the port. The form of electrical energy
+        is defined by the properties of the object.''',
     superTypes=[PROCESS.EnergyFlow]
     )
 
@@ -772,6 +894,11 @@ PROCESS.ElectricalEnergyFlow.Voltage = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VoltageUnit.Volt)))
 
 PROCESS.MechanicalEnergyFlow = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.ProcessConnection` that defines the flow of mechanical
+        energy two instances of :sp:element:`~Process.Process.MechanicalEnergyPort`.''',
+    rdls=[
+        RDL2.MECHANICAL_ENERGY_STREAM],
     superTypes=[PROCESS.EnergyFlow]
     )
 
@@ -798,6 +925,10 @@ PROCESS.MechanicalEnergyFlow.Torque = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MomentOfForceUnit.NewtonMetre)))
 
 PROCESS.ThermalEnergyFlow = CONCRETE_CLASS(
+    description='''
+        This data structure defines the properties of a flow of heat or thermal energy between
+        two :sp:element:`~Process.Process.ThermalEnergyPort` objects.''',
+    rdls=[RDL2.THERMAL_ENERGY_STREAM],
     superTypes=[PROCESS.EnergyFlow]
     )
 
@@ -813,6 +944,10 @@ PROCESS.ThermalEnergyFlow.Temperature = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TemperatureUnit.DegreeCelsius)))
 
 PROCESS.InformationFlow = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.ProcessConnection` that defines the flow of information
+        between two instances of :sp:element:`~Process.Process.InformationPort`. This is used
+        to model signals and other information flows into out of the port.''',
     superTypes=[PROCESS.ProcessConnection]
     )
 
@@ -825,11 +960,15 @@ PROCESS.InformationFlow.InformationValue = COMPOSITION_PROPERTY(
 #   ProcessStep
 #--------------
 
-PROCESS.ProcessStep = ABSTRACT_CLASS()
+PROCESS.ProcessStep = ABSTRACT_CLASS(
+    description='''
+        The :sp:element:`~Process.Process.ProcessStep` type is the parent type for all process
+        steps in the model.'''
+    )
 
 PROCESS.ProcessStep.SubProcessSteps = COMPOSITION_PROPERTY(
     description=r'''
-        The  :sp:element:`ProcessSteps <Process.Process.ProcessStep>`
+        The :sp:element:`ProcessSteps <Process.Process.ProcessStep>`
         of the <OWNER>.''',
     type=PROCESS.ProcessStep,
     lower=0,
@@ -915,6 +1054,15 @@ PROCESS.ProcessStep.Temperature = COMPOSITION_PROPERTY(
 #-----------------------
 
 PROCESS.Emitting = CONCRETE_CLASS(
+    description='''
+        This type represents the destination for a flow out of a process that can be regarded
+        as an emission to the environment. It can be used instead of a
+        :sp:element:`~Process.Process.Sink`. It is provided as a convenience for calculating
+        emissions and sustainability calculations.''',
+    rdls=[
+        RDL2.EMITTING,
+        RDL2.PLANT_EMITTING,
+        RDL2.STACK_EMITTING],
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -941,6 +1089,9 @@ PROCESS.Emitting.VolumeFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VolumeFlowRateUnit.LitrePerSecond)))
 
 PROCESS.ExchangingThermalEnergy = CONCRETE_CLASS(
+    description='''
+        This process transfers thermal energy between two or more streams of material. This
+        process is realized by a heat exchanger.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -1038,6 +1189,9 @@ PROCESS.ExchangingThermalEnergy.TemperatureDifference = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TemperatureUnit.Kelvin)))
 
 PROCESS.Flaring = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SupplyingThermalEnergy` process represents the
+        flare system in a process plant.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -1075,6 +1229,11 @@ PROCESS.Flaring.SkinTemperature = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TemperatureUnit.DegreeCelsius)))
 
 PROCESS.FormingSolidMaterial = CONCRETE_CLASS(
+    description='''
+        This process takes a material containing solids and forms the solid material into
+        particles with specified sizes and shape. It is the parent type for
+        :sp:element:`~Process.Process.Pelletizing` and
+        :sp:element:`~Process.Process.Extruding`.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -1134,14 +1293,30 @@ PROCESS.FormingSolidMaterial.ProductParticleSize = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.ParticleSizeUnit.Millimetre)))
 
 PROCESS.Extruding = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.FormingSolidMaterial` process takes solid material
+        and forms it by forcing it through a specially designed opening, so that the material
+        is given a specific shape.''',
+    rdls=[
+        RDL2.EXTRUDING],
     superTypes=[PROCESS.FormingSolidMaterial]
     )
 
 PROCESS.Pelletizing = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.FormingSolidMaterial` process takes solid material
+        and forms it into, pellets, small particles of uniform size and shape.''',
+    rdls=[
+        RDL2.PELLETIZER,
+        RDL2.PELLET],
     superTypes=[PROCESS.FormingSolidMaterial]
     )
 
 PROCESS.GeneratingFlow = CONCRETE_CLASS(
+    description='''
+        This is a base type for processes with the purpose of generating flow and/or increasing
+        pressure of a fluid stream. The child types are :sp:element:`~Process.Process.Pumping`
+        and :sp:element:`~Process.Process.Compressing`.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -1249,6 +1424,13 @@ PROCESS.Compressing.ShaftPower = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
 
 PROCESS.Pumping = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.GeneratingFlow` process represents transfer of
+        mechanical energy to a liquid to increase pressure and generate a flow. The physical
+        principle used to compress the gas can be specified by selecting a value from the
+        :sp:element:`~Process.Enumerations.PumpingMethod` enumeration.''',
+    rdls=[
+        RDL2.PUMPING],
     superTypes=[PROCESS.GeneratingFlow]
     )
 
@@ -1280,6 +1462,9 @@ PROCESS.Pumping.VolumeFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VolumeFlowRateUnit.LitrePerSecond)))
 
 PROCESS.IncreasingParticleSize = CONCRETE_CLASS(
+    description='''
+        This process takes a material containing solids and performs an operation so that the
+        solids have a larger particle size.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -1408,14 +1593,26 @@ PROCESS.Crystallizing.Duty = COMPOSITION_PROPERTY(
     todo='''check if same as "Power" interherited from IncreasingParticleSize''')
 
 PROCESS.Flocculating = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.IncreasingParticleSize` process produces larger
+        particles, flocs, through aggregation and coalesence under the influence addition of
+        surfactant chemicals.''',
+    rdls=[
+        RDL2.FLOCCULATING],
     superTypes=[PROCESS.IncreasingParticleSize]
     )
 
 PROCESS.Mixing = CONCRETE_CLASS(
+    description='''
+        This is the base class for processes that combine several flows of material into a
+        single flow.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
 PROCESS.Humidifying = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.Mixing` process increases the water or liquid
+        content of a material stream by mixing a feed with the water or liquid.''',
     superTypes=[PROCESS.Mixing]
     )
 
@@ -1442,6 +1639,11 @@ PROCESS.Humidifying.WaterFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.Kneading = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.Mixing` process produces a solid material as a
+        uniform mass by mechanically folding, pressing and stretching of the material.''',
+    rdls=[
+        RDL2.KNEADING],
     superTypes=[PROCESS.Mixing]
     )
 
@@ -1479,10 +1681,20 @@ PROCESS.Kneading.RotationalFrequency = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.RotationalFrequencyUnit.ReciprocalMinute)))
 
 PROCESS.MixingSimple = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.Mixing` process that simply combines one or
+        more inlet flows into an outlet flow. This process step is used to represent converging
+        branches of flows in a PFD or BFD. It is the counterpart of
+        :sp:element:`~Process.Process.Splitting`.''',
     superTypes=[PROCESS.Mixing]
     )
 
 PROCESS.RotaryMixing = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.Mixing` process uses an externally powered rotating
+        impeller to produce a homogeneous material.''',
+    rdls=[
+        RDL2.DYNAMIC_MIXER],
     superTypes=[PROCESS.Mixing]
     )
 
@@ -1509,14 +1721,26 @@ PROCESS.RotaryMixing.RotationalFrequency = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.RotationalFrequencyUnit.ReciprocalMinute)))
 
 PROCESS.StaticMixing = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.Mixing` process uses a stationary element in the flow
+        of material to produce the necessary homogeneity in the material that comes out of the
+        process. It is realized by a :sp:element:`~Plant.ProcessEquipment.StaticMixer`.''',
+    rdls=[
+        RDL2.STATIC_MIXER],
     superTypes=[PROCESS.Mixing]
     )
 
 PROCESS.Packaging = CONCRETE_CLASS(
+    description='''
+        This process takes a flow of material and processes it into packages that allow transport
+        and distribution.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
 PROCESS.ReactingChemicals = CONCRETE_CLASS(
+    description='''
+        This process performs chemical reactions on material in order to produce products of
+        value or to remove undesirable chemical compounds.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -1537,6 +1761,12 @@ PROCESS.ReactingChemicals.Volume = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VolumeUnit.CentimetreCubed)))
 
 PROCESS.ReducingParticleSize = CONCRETE_CLASS(
+    description='''
+        A process where a solid material is broken down into particles with a smaller size.
+        This is the parent class for :sp:element:`~Process.Process.Cutting`,
+        :sp:element:`~Process.Process.Milling`,
+        :sp:element:`~Process.Process.Crushing` and
+        :sp:element:`~Process.Process.Grinding`.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -1603,14 +1833,27 @@ PROCESS.Cutting = CONCRETE_CLASS(
     superTypes=[PROCESS.ReducingParticleSize])
 
 PROCESS.Grinding = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.ReducingParticleSize` process produces fine particles
+        by abrasion of solid material.''',
+    rdls=[
+        RDL2.GRINDING],
     superTypes=[PROCESS.ReducingParticleSize]
     )
 
 PROCESS.Milling = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.ReducingParticleSize` process divides solid material
+        into smaller particles with precise sizes and shapes.''',
+    rdls=[
+        RDL2.MILLING],
     superTypes=[PROCESS.ReducingParticleSize]
     )
 
 PROCESS.RemovingThermalEnergy = CONCRETE_CLASS(
+    description='''
+        This process removes enthalpy from a material in order to reduce temperature or change
+        the state of the material. See also :sp:element:`~Process.Process.Cooling`.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -1697,6 +1940,10 @@ PROCESS.Cooling = CONCRETE_CLASS(
     )
 
 PROCESS.Separating = CONCRETE_CLASS(
+    description='''
+        This is the base type for all processes where one or more feeds are transformed into
+        streams of material, each with different intensive properties and chemical
+        composition.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -1734,6 +1981,11 @@ PROCESS.Separating.WasteInProduct = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PercentageUnit.Percent)))
 
 PROCESS.SeparatingByElectromagneticForce = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.Separating` process where a material mixture is
+        separated by the application of an electrical or magnetic field. This type is parent to
+        :sp:element:`~Process.Process.SeparatingByElectrostaticForce` and
+        :sp:element:`~Process.Process.SeparatingByMagneticForce`.''',
     superTypes=[PROCESS.Separating]
     )
 
@@ -1760,6 +2012,9 @@ PROCESS.SeparatingByElectromagneticForce.Power = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
 
 PROCESS.SeparatingByElectrostaticForce = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.SeparatingByElectromagneticForce` process where a
+        material mixture is separated by the application of an electrostatic field.''',
     superTypes=[PROCESS.SeparatingByElectromagneticForce]
     )
 
@@ -1786,6 +2041,9 @@ PROCESS.SeparatingByElectrostaticForce.Velocity = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VelocityUnit.MetrePerSecond)))
 
 PROCESS.SeparatingByMagneticForce = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.SeparatingByElectromagneticForce` process where
+        a material mixture is separated by the application of a magnetic field.''',
     superTypes=[PROCESS.SeparatingByElectromagneticForce]
     )
 
@@ -1819,14 +2077,28 @@ PROCESS.SeparatingByMagneticForce.Velocity = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VelocityUnit.MetrePerSecond)))
 
 PROCESS.SeparatingByFlash = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.SeparatingByThermalProcess` process where a fluid
+        mixture is separated into a vapour phase and a liquid phase in a vessel, usually after a
+        sudden decrease in pressure. This is a single-stage process, unlike
+        :sp:element:`~Process.Process.Distilling`.''',
+    rdls=[
+        getattr(RDL2, 'FLASHING(evaporating)')],
     superTypes=[PROCESS.Separating]
     )
 
 PROCESS.SeparatingByPhaseSeparation = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.Separating` process where the materials form
+        distinct phases, which can then be separated.''',
     superTypes=[PROCESS.Separating]
     )
 
 PROCESS.SeparatingByCentrifugalForce = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.SeparatingByPhaseSeparation` process where a
+        fluid mixture is separated into a heavy phase and light phase through the external
+        application mechanical energy to produce centrifugal forces.''',
     superTypes=[PROCESS.SeparatingByPhaseSeparation]
     )
 
@@ -1875,6 +2147,10 @@ PROCESS.SeparatingByCentrifugalForce.RotationalFrequency = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.RotationalFrequencyUnit.ReciprocalMinute)))
 
 PROCESS.SeparatingByCyclonicMotion = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.SeparatingByPhaseSeparation` process where a
+        fluid mixture is separated into a heavy phase and light phase through the centrifugal
+        forces generated by the flow of fluids through a cyclone arrangement.''',
     superTypes=[PROCESS.SeparatingByPhaseSeparation]
     )
 
@@ -1890,6 +2166,12 @@ PROCESS.SeparatingByCyclonicMotion.ParticleSize = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.ParticleSizeUnit.Millimetre)))
 
 PROCESS.SeparatingByGravity = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SeparatingByPhaseSeparation` process separates
+        substances based on the influence of gravity on substances with different density or
+        specific gravity.''',
+    rdls=[
+        RDL2.GRAVITY_SEPARATION],
     superTypes=[PROCESS.SeparatingByPhaseSeparation]
     )
 
@@ -1905,6 +2187,14 @@ PROCESS.SeparatingByGravity.ParticleSize = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.ParticleSizeUnit.Millimetre)))
 
 PROCESS.SeparatingByPhysicalProcess = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.Separating` process uses a physical phenomenon, such
+        as mass transfer, ion exchange or surface tension to separate materials. Its child types
+        are :sp:element:`~Process.Process.SeparatingByContact`,
+        :sp:element:`~Process.Process.SeparatingByIonExchange`,
+        :sp:element:`~Process.Process.Absorbing`,
+        :sp:element:`~Process.Process.Adsorbing` and
+        :sp:element:`~Process.Process.SeparatingBySurfaceTension`.''',
     superTypes=[PROCESS.Separating]
     )
 
@@ -1930,14 +2220,34 @@ PROCESS.Adsorbing = CONCRETE_CLASS(
     superTypes=[PROCESS.SeparatingByPhysicalProcess])
 
 PROCESS.SeparatingByContact = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.SeparatingByPhysicalProcess` process where
+        materials are brought into contact with each to transfer mass and energy.''',
+    rdls=[
+        RDL2.CONTACTING],
     superTypes=[PROCESS.SeparatingByPhysicalProcess]
     )
 
 PROCESS.SeparatingByIonExchange = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SeparatingByPhysicalProcess` is a reversible
+        interchange of one kind of ion present on an insoluble solid with another of like charge
+        present in a solution surrounding the solid with the reaction being used especially for
+        softening or demineralizing water, the purification of chemicals, or the separation of
+        substances.''',
+    rdls=[
+        RDL2.ION_EXCHANGE],
     superTypes=[PROCESS.SeparatingByPhysicalProcess]
     )
 
 PROCESS.SeparatingBySurfaceTension = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.Separating` process where the materials are
+        separated through a difference in surface forces between different liquid phases or
+        between liquids and solid particles. Froth flotation is a typical process of this
+        type.''',
+    rdls=[
+        RDL2.FLOTATION],
     superTypes=[PROCESS.SeparatingByPhysicalProcess]
     )
 
@@ -2019,6 +2329,9 @@ PROCESS.SeparatingBySurfaceTension.pH = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.pHUnit.pH)))
 
 PROCESS.SeparatingByThermalProcess = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.Separating` process where the materials are
+        separated through the application of heat or thermal energy.''',
     superTypes=[PROCESS.Separating]
     )
 
@@ -2147,18 +2460,41 @@ PROCESS.Distilling.TopTemperature = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TemperatureUnit.DegreeCelsius)))
 
 PROCESS.StabilizingDistilling = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.Distilling` process has the purpose of producing a
+        stabilized liquid product by removing the volatile chemical compounds that would
+        otherwise make the product unstable for transport or storage.''',
+    rdls=[
+        RDL2.STABILIZING,
+        RDL2.CONDENSATE_STABILISING,
+        RDL2.FLUID_STABILIZING],
     superTypes=[PROCESS.Distilling]
     )
 
 PROCESS.StrippingDistilling = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.Distilling` process has the purpose of removing
+        volatile components from a fluid.''',
+    rdls=[RDL2.STRIPPER,
+          RDL2.STRIPPING],
     superTypes=[PROCESS.Distilling]
     )
 
 PROCESS.VacuumDistilling = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.Distilling` process that is conducted at
+        sub-atmospheric pressures.''',
     superTypes=[PROCESS.Distilling]
     )
 
 PROCESS.Drying = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SeparatingByThermalProcess` process removes
+        moisture or liquids from a solid material, producing a solid product with a lower
+        content of the liquid components.''',
+    rdls=[
+        RDL2.DRYING,
+        RDL2.THERMAL_DRYING],
     superTypes=[PROCESS.SeparatingByThermalProcess]
     )
 
@@ -2196,6 +2532,10 @@ PROCESS.Drying.SolidsMassFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.Evaporating = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SeparatingByThermalProcess` process applies thermal
+        energy to drive off moisture or other volatile liquid as gas. This results in a vapour
+        product and a more concentrated liquid or solid product.''',
     superTypes=[PROCESS.SeparatingByThermalProcess]
     )
 
@@ -2222,10 +2562,22 @@ PROCESS.Evaporating.EvaporationRate = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.SeparatingMechanically = CONCRETE_CLASS(
+    description='''
+        This is a parent process where the materials are separated by a mechanical operation,
+        such as :sp:element:`~Process.Process.Filtering`,
+        :sp:element:`~Process.Process.Skimming` or
+        :sp:element:`~Process.Process.Sieving`.''',
+    rdls=[
+        RDL2.MECHANICAL_SEPARATION,
+        RDL2.MECHANICAL_SEPARATOR],
     superTypes=[PROCESS.Separating]
     )
 
 PROCESS.Filtering = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SeparatingMechanically` process separates solids
+        from fluids by passing the fluid through a porous barrier.''',
+    rdls=[RDL2.FILTERING],
     superTypes=[PROCESS.SeparatingMechanically]
     )
 
@@ -2263,6 +2615,11 @@ PROCESS.Filtering.PressureDifference = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PressureAbsoluteUnit.Bar)))
 
 PROCESS.Sieving = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SeparatingMechanically` processs for solids is based
+        on particle size. Material is passed over a series of screens with a specified aperture
+        size. Smaller particles pass through the screens, while larger particles remain on the
+        screen.''',
     superTypes=[PROCESS.SeparatingMechanically]
     )
 
@@ -2300,10 +2657,19 @@ PROCESS.Sieving.Power = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
 
 PROCESS.Skimming = CONCRETE_CLASS(
+    description='''
+        This is a :sp:element:`~Process.Process.SeparatingMechanically` process in which a
+        lighter immiscible fluid, such as oil, is separated from a heaver fluid, such as water,
+        by mechanical wiping of the surface of the heavier fluid.''',
+    rdls=[
+        RDL2.SKIMMER],
     superTypes=[PROCESS.SeparatingMechanically]
     )
 
 PROCESS.Sink = CONCRETE_CLASS(
+    description='''
+        This type is used to represent a flow of material out of the process. It can be used to
+        represent an outgoing off-page connector in a PFD or BFD.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -2313,6 +2679,9 @@ PROCESS.Sink.SourceReference = DATA_PROPERTY(
     upper=1)
 
 PROCESS.Source = CONCRETE_CLASS(
+    description='''
+        This type is used to represent a flow of material into the process. It can be used to
+        represent an incoming off-page connector in a PFD or BFD.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -2322,10 +2691,18 @@ PROCESS.Source.SinkReference = DATA_PROPERTY(
     upper=1)
 
 PROCESS.Splitting = ABSTRACT_CLASS(
+    description='''
+        This type is used to represent the splitting of a material or energy flow. This type is
+        abstract, and the child types :sp:element:`~Process.Process.SplittingMaterial` and
+        :sp:element:`~Process.Process.SplittingEnergy` are used in practice.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
 PROCESS.SplittingEnergy = CONCRETE_CLASS(
+    description='''
+        This type is used to represent the splitting of an energy flow. The intensive properties
+        of the flow remain the same, but the total amount of flow (power) is divided among the
+        outlet ports.''',
     superTypes=[PROCESS.Splitting]
     )
 
@@ -2341,6 +2718,9 @@ PROCESS.SplittingEnergy.Capacity = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassUnit.Kilogram)))
 
 PROCESS.SplittingMaterial = CONCRETE_CLASS(
+    description='''
+        This process splits an incoming flow of material into two or more outgoing flows of
+        material. The intensive properties of the material flows remain the same.''',
     superTypes=[PROCESS.Splitting]
     )
 
@@ -2356,6 +2736,11 @@ PROCESS.SplittingMaterial.Flow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.SteeringFlow = ABSTRACT_CLASS(
+    description='''
+        The base type for processes that manipulate the rate of flow of material into and out of
+        the process step. This process is usually realized using a valve. Child types of this
+        type have been specified to support design of the process control and safety
+        systems.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -2398,6 +2783,10 @@ PROCESS.Draining = CONCRETE_CLASS(
     superTypes=[PROCESS.SteeringFlow])
 
 PROCESS.FeedingMaterial = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SteeringFlow` process supplies material to a process
+        at a controllable rate. This process can be used to represent solid feeding processes
+        or dosing systems.''',
     superTypes=[PROCESS.SteeringFlow]
     )
 
@@ -2413,6 +2802,13 @@ PROCESS.FeedingMaterial.Capacity = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassUnit.Kilogram)))
 
 PROCESS.LimitingFlow = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SteeringFlow` process is used to ensure that the flow
+        of material remains below a specified value. This process is usually realized using a
+        flow orifice.''',
+    rdls=[
+        RDL2.LIMITING,
+        'http://staging3.data.posccaesar.org/rdl/RDS1011329 A <FLOW LIMITER> is an <INSTRUMENTATION ITEM> and a <LIMITER> that normally use the differential pressure across an orifice to control a valve trim and limit the flow'],
     superTypes=[PROCESS.SteeringFlow]
     )
 
@@ -2428,6 +2824,12 @@ PROCESS.LimitingFlow.PressureDifference = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PressureAbsoluteUnit.Bar)))
 
 PROCESS.PreventingBackflow = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SteeringFlow` process is used to ensure that a flow
+        of material cannot be reversed. This process is used in safety design and is realized by
+        a check valve or non-return valve.''',
+    rdls=[
+        RDL2.CHECK_VALVE],
     superTypes=[PROCESS.SteeringFlow]
     )
 
@@ -2450,6 +2852,12 @@ PROCESS.PreventingBackflow.PressureDifference = DATA_PROPERTY(
     upper=1)
 
 PROCESS.RegulatingFlow = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.SteeringFlow` process where a flow of material is
+        manipulated over a continuous range of values. The desired flow rate is supplied in the
+        XG1 :sp:element:`~Process.Process.InformationPort`.''',
+    rdls=[
+        RDL2.REGULATING_FLOW_RATE],
     superTypes=[PROCESS.SteeringFlow]
     )
 
@@ -2487,18 +2895,34 @@ PROCESS.RegulatingFlow.PressureDifference = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PressureAbsoluteUnit.Bar)))
 
 PROCESS.RelievingOverpressure = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.SteeringFlow` process where a flow of material is
+        manipulated to ensure that the pressure in a system shall not exceed a specified
+        value.''',
     superTypes=[PROCESS.SteeringFlow]
     )
 
 PROCESS.RelievingVacuum = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.SteeringFlow` process where a flow of material is
+        manipulated to ensure that the pressure in a system shall not become
+        sub-atmospheric.''',
     superTypes=[PROCESS.SteeringFlow]
     )
 
 PROCESS.RelievingVacuumAndOverpressure = CONCRETE_CLASS(
+    description='''
+        A :sp:element:`~Process.Process.SteeringFlow` process where a flow of material is
+        manipulated to ensure that the pressure in a system shall neither become
+        sub-atmospheric nor exceed a specified value.''',
     superTypes=[PROCESS.SteeringFlow]
     )
 
 PROCESS.ShuttingOffFlow = CONCRETE_CLASS(
+    description='''
+        This is :sp:element:`~Process.Process.SteeringFlow` process with the purpose of shutting
+        off flow for operational and/or safety reasons. It is usually realized by an on-off
+        valve.''',
     superTypes=[PROCESS.SteeringFlow]
     )
 
@@ -2536,6 +2960,13 @@ PROCESS.ShuttingOffFlow.PressureDifference = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PressureAbsoluteUnit.Bar)))
 
 PROCESS.Storing = ABSTRACT_CLASS(
+    description='''
+        An abstract process step that is the parent class for processes that accumulate material.
+        It is often the intention of these steps that the accumulated material can be used as
+        supply for other process steps.''',
+    rdls=[
+        RDL2.STORING,
+        RDL2.ACCUMULATING],
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -2551,6 +2982,18 @@ PROCESS.Storing.Volume = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VolumeUnit.MetreSquared)))
 
 PROCESS.StoringFluids = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.Storing` process accumulates fluids: gases and liquids.
+        It can be connected to a filling flow of material and an optional emptying flow of
+        material. In this way it can be used as supplier of material for other process steps. The
+        principle and construction of the storage is unspecified. The sub-types of this type are
+        differentiated according to whether the storage is pressurised or not.
+        :sp:element:`~Process.Process.StoringInTank` is used for atmospheric storage of liquids,
+        whereas :sp:element:`~Process.Process.StoringInPressureVessel` is used for storage of
+        gases and fluids at above-atmospheric or sub-atmospheric pressure.''',
+    rdls=[
+        RDL2.FLUID_CONTAINER,
+        RDL2.STORING_FLUID],
     superTypes=[PROCESS.Storing]
     )
 
@@ -2566,22 +3009,67 @@ PROCESS.StoringFluids.Level = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.LengthUnit.Centimetre)))
 
 PROCESS.StoringInPressureVessel = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.Storing` process accumulates fluid materials in a
+        :sp:element:`~Plant.ProcessEquipment.PressureVessel`. This process assumes atmospheric
+        storage of the material at pressures above or below atmospheric pressure. Use
+        :sp:element:`~Process.Process.StoringInTank` where fluid is stored at atmospheric
+        conditions. It can be connected to a filling flow of material and an optional emptying
+        flow of material. In this way it can be used as supplier of material for other process
+        steps.''',
+    rdls=[
+        RDL2.VESSEL,
+        RDL2.PRESSURISED_TANK,
+        RDL2.STORING_FLUID],
     superTypes=[PROCESS.StoringFluids]
     )
 
 PROCESS.StoringInTank = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.StoringFluids` process accumulates fluid, solid or
+        mixed materials in a :sp:element:`~Plant.ProcessEquipment.Tank`. This process assumes
+        atmospheric storage of the material. Use
+        :sp:element:`~Process.Process.StoringInPressureVessel` where fluid or gas is to be
+        stored at above-atmospheric or sub-atmospheric conditions. It can be connected to a
+        filling flow of material and an optional emptying flow of material. In this way it can
+        be used as supplier of material for other process steps.''',
+    rdls=[
+        RDL2.TANK,
+        RDL2.STORING_FLUID],
     superTypes=[PROCESS.StoringFluids]
     )
 
 PROCESS.StoringSolids = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.Storing` process accumulates solid material. It can
+        be connected to a filling flow of material and an optional emptying flow of material. In
+        this way it can be used as supplier of material for other process steps. The principle
+        and construction of the storage is unspecified.''',
+    rdls=[
+        RDL2.SOLIDS_STORAGE_SYSTEM],
     superTypes=[PROCESS.Storing]
     )
 
 PROCESS.StoringInSilo = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.StoringSolids` process is realized by a
+        :sp:element:`~Plant.ProcessEquipment.Silo`.''',
+    rdls=[
+        RDL2.SILO],
     superTypes=[PROCESS.StoringSolids]
     )
 
 PROCESS.StoringElectricalEnergy = CONCRETE_CLASS(
+    description='''
+        This process step stores electrical energy. It can be connected to a charging flow of
+        electricity and can also be used as a supplier of electrical energy to other process
+        steps. The principle of storage is unspecified.
+        
+        The :sp:element:`~Process.Process.StoringInBattery` type can be used when a chemical
+        battery is used as the storage system.''',
+    rdls=[
+        RDL2.ACCUMULATING,
+        RDL2.STORING],
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -2630,15 +3118,28 @@ PROCESS.StoringElectricalEnergy.Voltage = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VoltageUnit.Volt)))
 
 PROCESS.StoringInBattery = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.StoringElectricalEnergy` process step stores
+        electrical energy in a battery. It can be connected to a charging flow of electricity
+        and can also be used as a supplier of electrical energy to other process steps.''',
+    rdls=[
+        RDL2.ACCUMULATING,
+        RDL2.STORING],
     superTypes=[PROCESS.StoringElectricalEnergy]
     )
 
 
 PROCESS.StoringThermalEnergy = CONCRETE_CLASS(
+    description='''
+        This process accumulates and stores thermal energy for use in other processes.
+        A calorifier is an example of this process in HVAC systems.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
 PROCESS.SupplyingFluids = CONCRETE_CLASS(
+    description='''
+        This process is a source of fluid materials (liquids, gases or multiphase mixtures) for
+        use in other processes.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -2665,6 +3166,8 @@ PROCESS.SupplyingFluids.Flow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.SupplyingElectricalEnergy = CONCRETE_CLASS(
+    description='''
+        This process is a source of electrical energy for use in other processes.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -2702,6 +3205,9 @@ PROCESS.SupplyingElectricalEnergy.Voltage = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VoltageUnit.Volt)))
 
 PROCESS.GeneratingACPower = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SupplyingElectricalEnergy` process produces
+        alternating current electrical energy from mechanical energy.''',
     superTypes=[PROCESS.SupplyingElectricalEnergy]
     )
 
@@ -2713,10 +3219,15 @@ PROCESS.GeneratingACPower.Frequency = DATA_PROPERTY(
     upper=1)
 
 PROCESS.GeneratingDCPower = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SupplyingElectricalEnergy` process produces
+        alternating current electrical energy from mechanical energy.''',
     superTypes=[PROCESS.SupplyingElectricalEnergy]
     )
 
 PROCESS.GeneratingInFuelCell = CONCRETE_CLASS(
+    description='''
+        This process generates electricity using a fuel cell.''',
     superTypes=[PROCESS.SupplyingElectricalEnergy]
     )
 
@@ -2732,6 +3243,11 @@ PROCESS.GeneratingInFuelCell.FuelFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.SupplyingMechanicalEnergy = CONCRETE_CLASS(
+    description='''
+        This process is a source of mechanical energy for use in other processes. It is the parent
+        type for the :sp:element:`~Process.Process.DrivingByEngine`,
+        :sp:element:`~Process.Process.DrivingByMotor` and
+        :sp:element:`~Process.Process.DrivingByTurbine` types.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -2840,6 +3356,8 @@ PROCESS.DrivingByTurbine.PressureDifference = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PressureAbsoluteUnit.Bar)))
 
 PROCESS.SupplyingSolids = CONCRETE_CLASS(
+    description='''
+        This process is a source of solid material for use in other processes.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -2866,6 +3384,8 @@ PROCESS.SupplyingSolids.Flow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.SupplyingThermalEnergy = CONCRETE_CLASS(
+    description='''
+        This process is a source of thermal energy for use in other processes.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -2970,10 +3490,18 @@ PROCESS.Boiling.Efficiency = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PercentageUnit.Percent)))
 
 PROCESS.GeneratingSteam = CONCRETE_CLASS(
+    description='''
+        This process produces steam for use in other processes.''',
     superTypes=[PROCESS.SupplyingThermalEnergy]
     )
 
 PROCESS.HeatingElectrical = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SupplyingThermalEnergy` process increases the
+        enthalpy content of one or more material streams through the application of electrical
+        energy.''',
+    rdls=[
+        RDL2.ELECTRICAL_HEATING],
     superTypes=[PROCESS.SupplyingThermalEnergy]
     )
 
@@ -3022,6 +3550,10 @@ PROCESS.HeatingElectrical.Voltage = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VoltageUnit.Volt)))
 
 PROCESS.HeatingInFurnace = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.SupplyingThermalEnergy` process increases the
+        enthalpy content of one or more material streams by passing them through a fired
+        heater or furnace.''',
     superTypes=[PROCESS.SupplyingThermalEnergy]
     )
 
@@ -3048,6 +3580,8 @@ PROCESS.HeatingInFurnace.FuelFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.TransportingElectricalEnergy = CONCRETE_CLASS(
+    description='''
+        This process transmits electrical energy between processes.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -3063,6 +3597,14 @@ PROCESS.TransportingElectricalEnergy.Capacity = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
 
 PROCESS.TransportingFluids = CONCRETE_CLASS(
+    description='''
+        This process moves fluids: gas, liquid or multiphase flows, between processes. It is also
+        used to model distribution processes, such as steam supply systems, gas reticulation
+        networks, cooling water systems and flare systems. Three child types are used to specify
+        the realisation of this process, as the realization has implications for process design.
+        The child types are :sp:element:`~Process.Process.TransportingFluidsInChannel`,
+        :sp:element:`~Process.Process.TransportingFluidsInHose` and
+        :sp:element:`~Process.Process.TransportingFluidsInPipe`.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -3111,6 +3653,12 @@ PROCESS.TransportingFluids.VolumeFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VolumeFlowRateUnit.LitrePerSecond)))
 
 PROCESS.TransportingFluidsInChannel = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.TransportingFluids` process is realized by an open
+        channel or drain. This type can be used to model open drain systems.''',
+    rdls=[
+        getattr(RDL2, 'CHANNEL(geo)'),
+        RDL2.OPEN_FLUID_TRANSPORTING],
     superTypes=[PROCESS.TransportingFluids]
     )
 
@@ -3137,6 +3685,9 @@ PROCESS.TransportingFluidsInChannel.Width = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.LengthUnit.Centimetre)))
 
 PROCESS.TransportingFluidsInHose = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.TransportingFluids` process is realized by a flexible
+        connector or hose. This type can be used to model hose or flexible piping systems.''',
     superTypes=[PROCESS.TransportingFluids]
     )
 
@@ -3152,6 +3703,10 @@ PROCESS.TransportingFluidsInHose.Diameter = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.LengthUnit.Centimetre)))
 
 PROCESS.TransportingFluidsInPipe = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.TransportingFluids` process is realized by a rigid
+        connector, duct or pipe. This type can be used to pipeline systems, piping-based fluid
+        distribution systems and ducting systems.''',
     superTypes=[PROCESS.TransportingFluids]
     )
 
@@ -3167,6 +3722,11 @@ PROCESS.TransportingFluidsInPipe.Diameter = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.LengthUnit.Centimetre)))
 
 PROCESS.TransportingSolids = CONCRETE_CLASS(
+    description='''
+        This process moves solid material between processes. Two child types are used to specify
+        the realisation of this process, as the realization has implications for process design.
+        The child types are :sp:element:`~Process.Process.TransportingSolidsContinuously` and
+        :sp:element:`~Process.Process.TransportingSolidsDiscontinuously`.''',
     superTypes=[PROCESS.ProcessStep]
     )
 
@@ -3182,6 +3742,9 @@ PROCESS.TransportingSolids.Flow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.TransportingSolidsContinuously = CONCRETE_CLASS(
+    description='''
+        This process moves solid material between processes using a continuous operation, such as
+        a conveyor of various types.''',
     superTypes=[PROCESS.TransportingSolids]
     )
 
@@ -3208,6 +3771,11 @@ PROCESS.TransportingSolidsContinuously.Velocity = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VelocityUnit.MetrePerSecond)))
 
 PROCESS.TransportingSolidsDiscontinuously = CONCRETE_CLASS(
+    description='''
+        This process moves solid material between processes using a discontinuous or batch
+        operation, such as a vehicle, container or crane.''',
+    rdls=[
+        RDL2.VACUUM_DISTILLATION],
     superTypes=[PROCESS.TransportingSolids]
     )
 
@@ -3226,7 +3794,14 @@ PROCESS.TransportingSolidsDiscontinuously.BatchSize = COMPOSITION_PROPERTY(
 #   ProcessStepDetail
 #--------------------
 
-PROCESS.ProcessStepDetail = ABSTRACT_CLASS()
+PROCESS.ProcessStepDetail = ABSTRACT_CLASS(
+    description='''
+        This type is the parent type for processes that cannot be run independently of another
+        process. It is the parent type for :sp:element:`~Process.Process.Agitating`,
+        :sp:element:`~Process.Process.ContactingOnTray`,
+        :sp:element:`~Process.Process.ContactingInPacking` and
+        :sp:element:`~Process.Process.SupplyingThermalEnergyWithBurner`.'''
+    )
 
 PROCESS.ProcessStepDetail.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -3352,6 +3927,11 @@ PROCESS.ContactingOnTray.Role = DATA_PROPERTY(
     upper=1)
 
 PROCESS.SupplyingThermalEnergyWithBurner = CONCRETE_CLASS(
+    description='''
+        This :sp:element:`~Process.Process.ProcessStepDetail` is used to specify a combustion
+        process as a sub-process of some other process, such as a sub-type of
+        :sp:element:`~Process.Process.SupplyingThermalEnergy`. This process is usually realized
+        by one or more :sp:element:`~Plant.ProcessEquipment.Burner` components.''',
     superTypes=[PROCESS.ProcessStepDetail]
     )
 
@@ -3382,6 +3962,9 @@ PROCESS.SupplyingThermalEnergyWithBurner.FuelConsumption = COMPOSITION_PROPERTY(
 #---------
 
 PROCESS.Stream = CONCRETE_CLASS(
+    description='''
+        This data structure defines the properties of a flow of fluid or solid material between
+        two :sp:element:`~Process.Process.MaterialPort` objects.''',
     superTypes=[PROCESS.ProcessConnection]
     )
 
