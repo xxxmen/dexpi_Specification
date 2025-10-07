@@ -32,7 +32,7 @@ run_specificator:
     #- apt-get install texlive-fonts-extra
     #- apt-get install texlive-latex-extra
     
-    - apt install texlive
+    - apt-get install texlive
     
     # Install Node.js + npm
     - apt-get update && apt-get install -y nodejs npm && rm -rf /var/lib/apt/lists/*
