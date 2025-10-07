@@ -19,8 +19,8 @@ def run():
         args=['make',
               'xml',
               'xmi',
-              'html'
-            # 'pdf'
+            #  'html'
+              'pdf'
               ])
 
 run()
