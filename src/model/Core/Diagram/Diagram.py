@@ -747,7 +747,7 @@ DIAGRAM.EllipseArc = CONCRETE_CLASS(
         
            \left(\begin{array}{c} x_1 \\ y_1 \end{array}\right) = 
              \left(\begin{array}{cc} \cos \varphi & -\sin \varphi \\ \sin \varphi & \cos \varphi \end{array}\right)
-             ⋅
+             \cdotp
              \left(\begin{array}{c} r_x \cos \theta_1 \\ r_y \sin \theta_1 \end{array}\right)
              +
              \left(\begin{array}{c} c_x \\ c_y \end{array}\right)
@@ -758,7 +758,7 @@ DIAGRAM.EllipseArc = CONCRETE_CLASS(
         
            \left(\begin{array}{c} x_2 \\ y_2 \end{array}\right) = 
              \left(\begin{array}{cc} \cos \varphi & -\sin \varphi \\ \sin \varphi & \cos \varphi \end{array}\right)
-             ⋅
+             \cdotp
              \left(\begin{array}{c} r_x \cos \theta_2 \\ r_y \sin \theta_2 \end{array}\right)
              +
              \left(\begin{array}{c} c_x \\ c_y \end{array}\right) \quad .
@@ -788,13 +788,13 @@ DIAGRAM.EllipseArc = CONCRETE_CLASS(
             
             .. math::
             
-               x_1 = 65.1197
+               x_1 &= 65.1197
             
-               y_1 = 0.5439
+               y_1 &= 0.5439
             
-               x_2 = 84.8639
+               x_2 &= 84.8639
             
-               y_2 = 93.2967
+               y_2 &= 93.2967
         
         .. rubric:: Interpretation of StartAngle and EndAngle
         
@@ -829,13 +829,13 @@ DIAGRAM.EllipseArc = CONCRETE_CLASS(
             
             .. math::
             
-                \theta_{actual, 1} = \textrm{atan2}( 50 ⋅ \sin 288, 110 ⋅ \cos 288) \,\textrm{mod}\, 360 = 305.56 
+                \theta_{actual, 1} = \textrm{atan2}( 50 \cdotp \sin 288, 110 \cdotp \cos 288) \,\textrm{mod}\, 360 = 305.56 
             
             and 
             
             .. math::
             
-                \theta_{actual, 2} = \textrm{atan2}( 50 ⋅ \sin 20, 110 ⋅ \cos 20)   \,\textrm{mod}\, 360 = 9.39 \quad .
+                \theta_{actual, 2} = \textrm{atan2}( 50 \cdotp \sin 20, 110 \cdotp \cos 20)   \,\textrm{mod}\, 360 = 9.39 \quad .
         
         The inverse formula is
         
@@ -890,10 +890,11 @@ DIAGRAM.EllipseArc = CONCRETE_CLASS(
         
           .. math::
         
-             \Delta \theta = (\theta_2 - \theta_1)\, \textrm{{mod}}\, 360 \quad ,
+             \Delta \theta &= (\theta_2 - \theta_1)\, \textrm{mod}\, 360 \quad ,
         
-             f_A = \left\{{\begin{{array}}{{cl}} 0 & \textrm{{if}}\, \Delta \theta < 180, \\ 1 & \textrm{{otherwise}}. \end{{array}}\right.
-        
+             f_A &= 0 \quad \textrm{if} \, \Delta \theta < 180 \quad ,
+             
+             f_A &= 1 \quad \textrm{if} \, \Delta \theta \geq 180 \quad .
         
           The other variables have been defined above.
         
