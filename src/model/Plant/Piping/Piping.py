@@ -512,7 +512,7 @@ PIPING.VentLine = CONCRETE_CLASS(
                 EQUIPMENT.Vent],
     rdl=JORD_RDL.VENT_LINE,
     description=r'''
-        A :sp:element:`~Plant.Equipment.Vent` that is intended for transport of vented gas from a
+        A :sp:element:`~Plant.ProcessEquipment.Vent` that is intended for transport of vented gas from a
         fluid container, e.g. a vessel or a pipeline, to a vent stack or to a safe area.
     ''')
 
@@ -611,8 +611,8 @@ PIPING.PipeOffPageConnector = ABSTRACT_CLASS(
 
 PIPING.PipeOffPageConnector.ConnectorReference = COMPOSITION_PROPERTY(
     description=r'''
-        A reference indicating to which other :sp:element:`~Plant.Equipment.PipeOffPageConnector` this
-        :sp:element:`~Plant.Equipment.PipeOffPageConnector` is connected.
+        A reference indicating to which other :sp:element:`~Plant.ProcessEquipment.PipeOffPageConnector` this
+        :sp:element:`~Plant.ProcessEquipment.PipeOffPageConnector` is connected.
     ''',
     type=PIPING.PipeOffPageConnectorReference,
     lower=0,
@@ -667,7 +667,7 @@ PIPING.PipeOffPageConnectorObjectReference = CONCRETE_CLASS(
 
 PIPING.PipeOffPageConnectorObjectReference.ReferencedConnector = REFERENCE_PROPERTY(
     description=r'''
-        The :sp:element:`~Plant.Equipment.PipeOffPageConnector` referenced.
+        The :sp:element:`~Plant.ProcessEquipment.PipeOffPageConnector` referenced.
     ''',
     type=PIPING.PipeOffPageConnector,
     lower=0,

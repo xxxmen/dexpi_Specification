@@ -28,8 +28,7 @@ PLANT_STRUCTURE.PlantArea = CONCRETE_CLASS(
     superTypes=[PLANT_STRUCTURE.PlantStructureItem],
     rdl=JORD_RDL.AREA_ISA95,
     description=r'''
-        An area as defined by ISA 95. The name :sp:name:`PlantArea` has been chosen to avoid
-        confusion with the data type :sp:element:`~Core.PhysicalQuantities.Area`.
+        An area as defined by ISA 95.
     ''',
     templates=[
         PLANT_TEMPLATES.PlantAreaIdentificationCode,
