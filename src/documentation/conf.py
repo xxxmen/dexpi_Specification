@@ -10,7 +10,7 @@
 project = 'DEXPI Specification'
 copyright = '2025, DEXPI'
 author = 'DEXPI'
-version = '2.0 RC 1'
+version = '2.0.0'
 release = version
 
 extensions = [

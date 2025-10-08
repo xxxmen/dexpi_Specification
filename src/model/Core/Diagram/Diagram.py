@@ -738,7 +738,7 @@ DIAGRAM.EllipseArc = CONCRETE_CLASS(
         .. admonition:: technical
         
             The notation is based on that used by the
-            `SVG Arc Implementation Nodes <https://www.w3.org/TR/SVG2/implnote.html#ArcImplementationNotes>`__
+            `SVG Arc Implementation Notes <https://www.w3.org/TR/SVG2/implnote.html#ArcImplementationNotes>`__
             which may be useful for implementors. 
         
         The start position is
@@ -849,7 +849,7 @@ DIAGRAM.EllipseArc = CONCRETE_CLASS(
             are numerically more stable when an <SELF> is scaled
             with small values (i.e., in a :sp:element:`~Core.Diagram.ShapeUsage`) and that some
             calculations are simpler (cf.
-            `SVG 2 Arc Implementation Nodes <https://www.w3.org/TR/SVG2/implnote.html#ArcImplementationNotes>`__).
+            `SVG 2 Arc Implementation Notes <https://www.w3.org/TR/SVG2/implnote.html#ArcImplementationNotes>`__).
             
         Mapping to SVG
         ==============
