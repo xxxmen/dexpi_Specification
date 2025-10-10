@@ -519,14 +519,24 @@ DATA_TYPES.MultiLanguageString.SingleLanguageStrings = DATA_PROPERTY(
 #   Enumerations
 #---------------
 
-DATA_TYPES.QuantityMode = ENUMERATION()
-DATA_TYPES.QuantityMode.Allowable = ENUMERATION_LITERAL(
-    description="mimi")
-DATA_TYPES.QuantityMode.Design = ENUMERATION_LITERAL()
-DATA_TYPES.QuantityMode.Expected = ENUMERATION_LITERAL()
-DATA_TYPES.QuantityMode.Incidental = ENUMERATION_LITERAL()
-DATA_TYPES.QuantityMode.Operating = ENUMERATION_LITERAL()
-DATA_TYPES.QuantityMode.Test = ENUMERATION_LITERAL()
+
+
+
+DATA_TYPES.Scope = ENUMERATION()
+
+
+DATA_TYPES.Scope.Alarm = ENUMERATION_LITERAL(description='The value raises an alarm.')
+DATA_TYPES.Scope.Allowable = ENUMERATION_LITERAL(description='The value that can be tolerated for an extended period. It has a specific meaning in safety specifications.')
+DATA_TYPES.Scope.Design = ENUMERATION_LITERAL(description='The value is that used for design. It has a specific meaning in safety specifications.')
+DATA_TYPES.Scope.Expected = ENUMERATION_LITERAL(description='A value that is estimated and subject to uncertainty.')
+DATA_TYPES.Scope.Incidental = ENUMERATION_LITERAL(description='The value that can be tolerated for a short period. It has a specific meaning in safety specifications.')
+DATA_TYPES.Scope.Operating = ENUMERATION_LITERAL(description='A value specified for operation.')
+DATA_TYPES.Scope.Protection = ENUMERATION_LITERAL(description='The value initiates a protective action.')
+DATA_TYPES.Scope.Rated = ENUMERATION_LITERAL(description='A value assigned by the manufacturer representing a specified operating condition.')
+DATA_TYPES.Scope.Test = ENUMERATION_LITERAL(description='The value that will be set to test a system or piece of equipment.')
+DATA_TYPES.Scope.Warning = ENUMERATION_LITERAL(description='The value raises a warning.')
+
+
 
 DATA_TYPES.QuantityProvenance = ENUMERATION()
 DATA_TYPES.QuantityProvenance.Calculated = ENUMERATION_LITERAL()

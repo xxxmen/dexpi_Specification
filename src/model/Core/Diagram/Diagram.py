@@ -21,10 +21,6 @@ DIAGRAM = Core.Diagram = PACKAGE(
            standard and it does not prescribe which information in a
            :sp:element:`~!Core.ConceptualObject` has to be represented in a <SELF.Diagram>.
 
-        .. todo::
-        
-           Remove/adapt next admonition
-
         .. admonition:: technical
         
            Until version 1.2, graphics has not been in the scope of the DEXPI P&ID Specification.
@@ -35,7 +31,7 @@ DIAGRAM = Core.Diagram = PACKAGE(
            In DEXPI P&ID Specification 1.3, an informative Graphics package was added to cover
            conceptual and graphics information in a single comprehensive model.
            
-           For the current DEXPI P&ID Specification 1.4, the Graphics package was further
+           For the P&ID Specification 1.4, the Graphics package was further
            elaborated, and it is now a normative part of the specification. It serves to document
            the best practices that have emerged in the past, but no new features have been added.  
            
@@ -46,14 +42,13 @@ DIAGRAM = Core.Diagram = PACKAGE(
            by Proteus Schema. Future versions of the DEXPI P&ID Specification will skip support for
            Proteus Schema, such that additional features can be added to the Graphics package
            depending on the DEXPI community's needs.
+           
+           Since DEXPI 2.0, the Graphics package can be used for both P&IDs and process models.
         
         
         Example
         -------
-        
-        .. todo::
-        
-           Remove/adapt ConceptualModel
+
            
         We consider a simple :sp:element:`~Core.ConceptualModel` :sp:name:`cm` that contains a
         single :sp:element:`~Plant.ProcessEquipment.CentrifugalPump` with two

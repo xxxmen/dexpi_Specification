@@ -37,6 +37,11 @@
 DEXPI Specification 2.0.0
 =========================
 
+.. only:: html
+
+   Released on October 10, 2025.
+
+
 .. toctree::
    :maxdepth: 2
    

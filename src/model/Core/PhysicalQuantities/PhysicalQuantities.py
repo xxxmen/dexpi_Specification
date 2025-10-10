@@ -44,3 +44,51 @@ Core.PhysicalQuantities.PhysicalQuantity.Unit = DATA_PROPERTY(
     lower=1,
     upper=1,
     exampleValue=Core.PhysicalQuantities.MoleFlowRateUnit.KilomolePerSecond)
+
+
+
+
+
+
+Core.PhysicalQuantities.PhysicalQuantityVector = AGGREGATED_DATA_TYPE(
+    description='''
+        A quantification of a vector of physical properties such as length or force. A <!SELF>
+        comprises an arbitrary number of <SELF.Values> and a <SELF.Unit>.
+    ''')
+
+Core.PhysicalQuantities.PhysicalQuantityVector.UnitType = DATA_TYPE_PARAMETER(
+    description='''
+        A type parameter that gives the type of the <OWNER.Unit>.
+    ''',
+    type=Core.PhysicalQuantities.PhysicalQuantityUnit)
+
+Core.PhysicalQuantities.PhysicalQuantityVector.Values = DATA_PROPERTY(
+    description='''
+        The numerical values of the <OWNER>.
+    ''',
+    type=BUILTIN.Undefined | BUILTIN.Double,
+    lower=0,
+    upper=None,
+    isUnique=False,
+    isOrdered=True,
+    exampleValue=[8.5, 17.3])
+
+Core.PhysicalQuantities.PhysicalQuantityVector.Unit = DATA_PROPERTY(
+    description='''
+        The unit of measurement of the <OWNER>.
+    ''',
+    type=Core.PhysicalQuantities.PhysicalQuantityVector.UnitType,
+    lower=1,
+    upper=1,
+    exampleValue=Core.PhysicalQuantities.MoleFlowRateUnit.KilomolePerSecond)
+
+
+
+
+
+
+
+
+
+
+

@@ -23,15 +23,7 @@ PROCESS.Composition = CONCRETE_CLASS(
         
         Note: ISO 15926 uses the concept of CONCENTRATION and does not model the concept of material
         composition as an attribute.''',
-    todo='''
-        FIX ALL PROPERTIES''')
-
-PROCESS.Composition.Basis = DATA_PROPERTY(
-    description='''
-        The basis of the composition.''',
-    type=ENUMERATIONS.CompositionBasis,
-    lower=0,
-    upper=1)
+    superTypes=[Core.ConceptualObject])
 
 PROCESS.Composition.Display = DATA_PROPERTY(
     description='''
@@ -41,17 +33,30 @@ PROCESS.Composition.Display = DATA_PROPERTY(
     lower=0,
     upper=1)
 
-PROCESS.Composition.Fraction = COMPOSITION_PROPERTY(
+PROCESS.Composition.MassFractions = COMPOSITION_PROPERTY(
     description='''
-        Vector of mass or mole fraction values for each component.''',
+        Vector of mass fraction values for each component.''',
     type=Core.QualifiedValue[{
-        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantityVector[
             {'UnitType': PHYSICAL_QUANTITIES.PercentageUnit}]}],
     lower=0,
     upper=None,
     exampleValue=Core.QualifiedValue(
         Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
-            Value=17.,
+            Value=[19., 81.],
+            Unit=PHYSICAL_QUANTITIES.PercentageUnit.Percent)))
+
+PROCESS.Composition.MoleFractiona = COMPOSITION_PROPERTY(
+    description='''
+        Vector of mole fraction values for each component.''',
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantityVector[
+            {'UnitType': PHYSICAL_QUANTITIES.PercentageUnit}]}],
+    lower=0,
+    upper=None,
+    exampleValue=Core.QualifiedValue(
+        Value=PHYSICAL_QUANTITIES.PhysicalQuantityVector(
+            Values=[17., 83.],
             Unit=PHYSICAL_QUANTITIES.PercentageUnit.Percent)))
 
 PROCESS.Composition.MassFlow = COMPOSITION_PROPERTY(
@@ -88,8 +93,8 @@ PROCESS.InformationVariant = CONCRETE_CLASS(
     description='''
         This data structure is embedded in the :sp:element:`~Process.Process.InformationFlow`
         object and can be configured to represent scalars and arrays of boolean, integer and
-        real variables.'''
-    )
+        real variables.''',
+    superTypes=[Core.ConceptualObject])
 
 PROCESS.InformationVariant.BooleanValue = DATA_PROPERTY(
     type=BUILTIN.Boolean,
@@ -124,8 +129,7 @@ PROCESS.InstrumentationActivity = ABSTRACT_CLASS(
     description='''
         This is the base type for control and instrumentation functions that are specified as
         part of the process design.''',
-    todo='''
-        IS SUBTYPE SelectingProcessVariable MISSING?''')
+    superTypes=[Core.ConceptualObject])
 
 PROCESS.InstrumentationActivity.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -198,29 +202,26 @@ PROCESS.CalculatingSplitRange = CONCRETE_CLASS(
         split range. It can be used to specify and design split range control functions.''',
     superTypes=[PROCESS.CalculatingProcessVariable])
 
-PROCESS.CalculatingSplitRange.InputValue = DATA_PROPERTY(
-    type=BUILTIN.Undefined | BUILTIN.Double,
-    lower=1,
+PROCESS.CalculatingSplitRange.InputValue = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
     upper=None,
     todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
-PROCESS.CalculatingSplitRange.Output1Value = DATA_PROPERTY(
-    type=BUILTIN.Undefined | BUILTIN.Double,
-    lower=1,
-    upper=1,
-    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
+PROCESS.CalculatingSplitRange.Output1Value = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
-PROCESS.CalculatingSplitRange.Output2Value = DATA_PROPERTY(
-    type=BUILTIN.Undefined | BUILTIN.Double,
-    lower=1,
-    upper=1,
-    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
+PROCESS.CalculatingSplitRange.Output2Value = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
-PROCESS.CalculatingSplitRange.SplitValue = DATA_PROPERTY(
-    type=BUILTIN.Undefined | BUILTIN.Double,
-    lower=1,
-    upper=1,
-    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
+PROCESS.CalculatingSplitRange.SplitValue = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
 PROCESS.TransformingProcessVariable = CONCRETE_CLASS(
     description='''
@@ -230,25 +231,25 @@ PROCESS.TransformingProcessVariable = CONCRETE_CLASS(
     superTypes=[PROCESS.CalculatingProcessVariable]
     )
 
-PROCESS.TransformingProcessVariable.Gain = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.TransformingProcessVariable.Gain = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
-PROCESS.TransformingProcessVariable.InputValue = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.TransformingProcessVariable.InputValue = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
-PROCESS.TransformingProcessVariable.Offset = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.TransformingProcessVariable.Offset = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
-PROCESS.TransformingProcessVariable.OutputValue = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.TransformingProcessVariable.OutputValue = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
 PROCESS.ControllingProcessVariable = CONCRETE_CLASS(
     description='''
@@ -261,20 +262,20 @@ PROCESS.ControllingProcessVariable = CONCRETE_CLASS(
         RDL2.REGULATING],
     superTypes=[PROCESS.InstrumentationActivity])
 
-PROCESS.ControllingProcessVariable.InputValue = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.ControllingProcessVariable.InputValue = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
-PROCESS.ControllingProcessVariable.OutputValue = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.ControllingProcessVariable.OutputValue = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
-PROCESS.ControllingProcessVariable.Setpoint = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.ControllingProcessVariable.Setpoint = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
 PROCESS.ConveyingSignal = CONCRETE_CLASS(
     description='''
@@ -299,20 +300,20 @@ PROCESS.MeasuringProcessVariable = CONCRETE_CLASS(
     superTypes=[PROCESS.InstrumentationActivity]
     )
 
-PROCESS.MeasuringProcessVariable.InputValue = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.MeasuringProcessVariable.InputValue = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
-PROCESS.MeasuringProcessVariable.MeasuredVariable = DATA_PROPERTY(
-    type=ENUMERATIONS.MeasuredQuantity,
-    lower=1,
-    upper=1)
+PROCESS.MeasuringProcessVariable.MeasuredVariable = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
-PROCESS.MeasuringProcessVariable.OutputValue = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.MeasuringProcessVariable.OutputValue = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None)
 
 PROCESS.MeasuringProcessVariable.ConnectionReference = REFERENCE_PROPERTY(
     type=PROCESS.ProcessConnection,
@@ -359,8 +360,8 @@ PROCESS.InstrumentationSystemActivity = CONCRETE_CLASS(
         :sp:element:`~Process.Process.MeasuringProcessVariable` and a
         :sp:element:`~Process.Process.ControllingProcessVariable` activity can be grouped
         into a single :sp:element:`~Process.Process.InstrumentationSystemActivity` that
-        represents the control loop.'''
-    )
+        represents the control loop.''',
+    superTypes=[Core.ConceptualObject])
 
 PROCESS.InstrumentationSystemActivity.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -392,8 +393,9 @@ PROCESS.ListOfMaterialComponents = CONCRETE_CLASS(
         :sp:element:`~Process.Process.CustomMaterialComponent` objects. This is used in the
         :sp:element:`~Process.Process.MaterialTemplate` to determine the structure of
         composition vectors in the :sp:element:`~Process.Process.Stream` and
-        :sp:element:`~Process.Process.MaterialStateType` objects.'''
-    )
+        :sp:element:`~Process.Process.MaterialStateType` objects.''',
+    superTypes=[Core.ConceptualObject])
+
 
 PROCESS.ListOfMaterialComponents.Component = REFERENCE_PROPERTY(
     type=PROCESS.MaterialComponent,
@@ -411,7 +413,8 @@ PROCESS.MaterialComponent = ABSTRACT_CLASS(
     description='''
         This is the base type to chemical components in the model. It is parent class for
         :sp:element:`~Process.Process.PureMaterialComponent` and
-        :sp:element:`~Process.Process.CustomMaterialComponent`.'''
+        :sp:element:`~Process.Process.CustomMaterialComponent`.''',
+    superTypes=[Core.ConceptualObject]
     )
 
 PROCESS.MaterialComponent.Description = DATA_PROPERTY(
@@ -478,8 +481,8 @@ PROCESS.MaterialState = CONCRETE_CLASS(
     description='''
         This data structure contains the properties for a :sp:element:`~Process.Process.Stream`.
         It contains one or more :sp:element:`~Process.Process.MaterialState` objects: one for
-        the total properties and then one for each of the phases present.'''
-    )
+        the total properties and then one for each of the phases present.''',
+    superTypes=[Core.ConceptualObject])
 
 PROCESS.MaterialState.Description = DATA_PROPERTY(
     type=BUILTIN.String,
@@ -521,10 +524,11 @@ PROCESS.MaterialStateType = CONCRETE_CLASS(
         This data structure represents the properties of a material or a single material phase.
         The :sp:element:`~Process.Process.MaterialState` data structure for a
         :sp:element:`~Process.Process.Stream` is built up of one or more of these data
-        structures: one for the total properties and then one for each of the phases present.'''
+        structures: one for the total properties and then one for each of the phases present.''',
+    superTypes = [Core.ConceptualObject]
     )
 
-PROCESS.MaterialStateType.composition = REFERENCE_PROPERTY(
+PROCESS.MaterialStateType.Composition = REFERENCE_PROPERTY(
     type=PROCESS.Composition,
     lower=1,
     upper=1,
@@ -613,8 +617,8 @@ PROCESS.MaterialTemplate = CONCRETE_CLASS(
         information about the thermodynamic model used to represent this type of material. It
         contains the :sp:element:`~Process.Process.ListOfMaterialComponents`: pure and pseudo
         components used to represent the system. It also determines the legend for a stream
-        table when the model is used to represent a Process Flow Diagram.'''
-    )
+        table when the model is used to represent a Process Flow Diagram.''',
+    superTypes=[Core.ConceptualObject])
 
 PROCESS.MaterialTemplate.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -665,7 +669,8 @@ PROCESS.Port = ABSTRACT_CLASS(
         term is derived from SysML and IDEF0 representations of processes.
         
         Note that a port in DEXPI Process is a conceptual object. It represents a contract
-        regarding the material, energy or information coming into or out of a process step.'''
+        regarding the material, energy or information coming into or out of a process step.''',
+    superTypes=[Core.ConceptualObject]
     )
 
 PROCESS.Port.Description = DATA_PROPERTY(
@@ -722,75 +727,113 @@ PROCESS.ElectricalEnergyPort = CONCRETE_CLASS(
         An :sp:element:`~Process.Process.EnergyPort` that models the exchange of electrical
         energy between :sp:element:`~Process.Process.ProcessStep` objects. The form of electrical
         energy exchanged is defined by the values of the properties of the
-        :sp:element:`~Process.Process.ElectricalEnergyFlow` into or out of the port.''',
+        :sp:element:`~Process.Process.ElectricalEnergyFlow` into or out of the port.
+        
+        :sp:element:`Roles <Core.Role>` referenced via
+        :sp:element:`PerformedRoles <Core.ConceptualObject.PerformedRoles>`
+        should have one of the following 
+        :sp:element:`Names <Core.Role.Name>`:
+        
+        - Instrumentation
+        - Power
+        - Utility''',
     rdls=[
         RDL2.ELECTRIC_ENERGY],
     superTypes=[PROCESS.EnergyPort]
     )
 
-PROCESS.ElectricalEnergyPort.Role = DATA_PROPERTY(
-    type=ENUMERATIONS.ElectricalEnergyPortRole,
-    lower=0,
-    upper=None,
-    exampleValue=[ENUMERATIONS.ElectricalEnergyPortRole.Power]
-    )
-
 PROCESS.MechanicalEnergyPort = CONCRETE_CLASS(
     description='''
         A :sp:element:`~Process.Process.Port` that models the transfer of mechanical energy
-        into or out of a :sp:element:`~Process.Process.ProcessStep` object.''',
+        into or out of a :sp:element:`~Process.Process.ProcessStep` object.
+        
+        :sp:element:`Roles <Core.Role>` referenced via
+        :sp:element:`PerformedRoles <Core.ConceptualObject.PerformedRoles>`
+        should have one of the following 
+        :sp:element:`Names <Core.Role.Name>`:
+        
+        - Input
+        - Output''',
     superTypes=[PROCESS.EnergyPort]
     )
 
-PROCESS.MechanicalEnergyPort.Role = DATA_PROPERTY(
-    type=ENUMERATIONS.MechanicalEnergyPortRole,
-    lower=0,
-    upper=None,
-    exampleValue=[ENUMERATIONS.MechanicalEnergyPortRole.Input]
-    )
 
 PROCESS.ThermalEnergyPort = CONCRETE_CLASS(
     description='''
         This is a :sp:element:`~Process.Process.Port` that exchanges heat or thermal energy
-        between processes.''',
+        between processes.
+        
+        :sp:element:`Roles <Core.Role>` referenced via
+        :sp:element:`PerformedRoles <Core.ConceptualObject.PerformedRoles>`
+        should have one of the following 
+        :sp:element:`Names <Core.Role.Name>`:
+        
+        - Input
+        - Output''',
     superTypes=[PROCESS.EnergyPort]
-    )
-
-PROCESS.ThermalEnergyPort.Role = DATA_PROPERTY(
-    type=ENUMERATIONS.ThermalEnergyPortRole,
-    lower=0,
-    upper=None,
-    exampleValue=[ENUMERATIONS.ThermalEnergyPortRole.Output]
     )
 
 PROCESS.InformationPort = CONCRETE_CLASS(
     description='''
         A :sp:element:`~Process.Process.Port` that models the transfer of information, of
         whatever form, into our out of a :sp:element:`~Process.Process.ProcessStep` object.
-        This type is used to represent control signals.''',
+        This type is used to represent control signals.
+        
+        :sp:element:`Roles <Core.Role>` referenced via
+        :sp:element:`PerformedRoles <Core.ConceptualObject.PerformedRoles>`
+        should have one of the following 
+        :sp:element:`Names <Core.Role.Name>`:
+        
+        - Feedback
+        - Input
+        - Output
+        - Override
+        - Setpoint''',
     superTypes=[PROCESS.Port]
-    )
-
-PROCESS.InformationPort.Role = DATA_PROPERTY(
-    type=ENUMERATIONS.InformationPortRole,
-    lower=0,
-    upper=None,
-    exampleValue=[ENUMERATIONS.InformationPortRole.Setpoint]
     )
 
 PROCESS.MaterialPort = CONCRETE_CLASS(
     description='''
         A :sp:element:`~Process.Process.Port` that models the transfer of material, of whatever
         form, into our out of a :sp:element:`~Process.Process.ProcessStep` object. This type is
-        used flow of material: solids, liquids and gases.''',
+        used flow of material: solids, liquids and gases.
+        
+        :sp:element:`Roles <Core.Role>` referenced via
+        :sp:element:`PerformedRoles <Core.ConceptualObject.PerformedRoles>`
+        should have one of the following 
+        :sp:element:`Names <Core.Role.Name>`:
+        
+        - Air
+        - BottomProduct
+        - ChemicalFeed
+        - Discharge
+        - Drain
+        - Exhaust
+        - Feed
+        - Fuel
+        - HeavyLiquid
+        - Inlet
+        - LeanSolvent
+        - LightLiquid
+        - Liquid
+        - LiquidInlet
+        - LiquidOutlet
+        - Outlet
+        - Product
+        - Reboil
+        - Reflux
+        - Relief
+        - RichSolvent
+        - Sidedraw
+        - Suction
+        - TopProduct
+        - Vapour
+        - VapourInlet
+        - VapourOutlet
+        - Vent
+        - Waste''',
+        
     superTypes=[PROCESS.Port]
-    )
-
-PROCESS.MaterialPort.Role = DATA_PROPERTY(
-    type=ENUMERATIONS.MaterialPortRole,
-    lower=0,
-    upper=None,
-    exampleValue=[ENUMERATIONS.MaterialPortRole.Sidedraw]
     )
 
 PROCESS.MaterialPort.MaterialTemplateReference = REFERENCE_PROPERTY(
@@ -808,8 +851,8 @@ PROCESS.MaterialPort.MaterialTemplateReference = REFERENCE_PROPERTY(
 PROCESS.ProcessConnection = ABSTRACT_CLASS(
     description='''
         This data structure is the abstract parent for all connections between blocks in the
-        DEXPI Process model.'''
-    )
+        DEXPI Process model.''',
+    superTypes=[Core.ConceptualObject])
 
 PROCESS.ProcessConnection.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -989,8 +1032,8 @@ PROCESS.InformationFlow.InformationValue = COMPOSITION_PROPERTY(
 PROCESS.ProcessStep = ABSTRACT_CLASS(
     description='''
         The :sp:element:`~Process.Process.ProcessStep` type is the parent type for all process
-        steps in the model.'''
-    )
+        steps in the model.''',
+    superTypes=[Core.ConceptualObject])
 
 PROCESS.ProcessStep.SubProcessSteps = COMPOSITION_PROPERTY(
     description=r'''
@@ -1394,13 +1437,12 @@ PROCESS.Compressing = CONCRETE_CLASS(
         
         add pressure difference? why not in supertype?''')
 
-PROCESS.Compressing.CompressionRatio = DATA_PROPERTY(
+PROCESS.Compressing.CompressionRatio = COMPOSITION_PROPERTY(
     description='''
         Ratio between outlet and inlet absolute pressure.''',
-    type=BUILTIN.Undefined | BUILTIN.Double,
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Double}],
     lower=0,
-    upper=1,
-    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
+    upper=None)
 
 PROCESS.Compressing.Method = DATA_PROPERTY(
     description='''
@@ -1410,13 +1452,12 @@ PROCESS.Compressing.Method = DATA_PROPERTY(
     upper=1,
     todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
-PROCESS.Compressing.NumberOfStages = DATA_PROPERTY(
+PROCESS.Compressing.NumberOfStages = COMPOSITION_PROPERTY(
     description='''
         Number of compressor stages of the <OWNER>.''',
-    type=BUILTIN.Integer,
-    lower=1,
-    upper=1,
-    todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
+    type=Core.QualifiedValue[{'Type': BUILTIN.Undefined | BUILTIN.Integer}],
+    lower=0,
+    upper=None)
 
 PROCESS.Compressing.PolytropicEfficiency = COMPOSITION_PROPERTY(
     description='''
@@ -1480,8 +1521,8 @@ PROCESS.Pumping.Head = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.LengthUnit.Metre)))
 
 PROCESS.Pumping.Method = DATA_PROPERTY(
-    type=ENUMERATIONS.PumpingMethod,
-    lower=1,
+    type=BUILTIN.Undefined | ENUMERATIONS.PumpingMethod,
+    lower=0,
     upper=1)
 
 PROCESS.Pumping.VolumeFlow = COMPOSITION_PROPERTY(
@@ -2974,11 +3015,12 @@ PROCESS.PreventingBackflow.ClosingTime = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TimeIntervalUnit.Millisecond)))
 
 # TODO: qualified?
-PROCESS.PreventingBackflow.PressureDifference = DATA_PROPERTY(
-    type=PHYSICAL_QUANTITIES.PhysicalQuantity[
-        {'UnitType': PHYSICAL_QUANTITIES.PressureAbsoluteUnit}],
-    lower=1,
-    upper=1)
+PROCESS.PreventingBackflow.PressureDifference = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.PressureAbsoluteUnit}]}],
+    lower=0,
+    upper=None)
 
 PROCESS.RegulatingFlow = CONCRETE_CLASS(
     description='''
@@ -3216,6 +3258,18 @@ PROCESS.StoringInSilo = CONCRETE_CLASS(
 
 
 
+PROCESS.StoringInSilo.Level = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.LengthUnit}]}],
+    lower=0,
+    upper=None,
+    exampleValue=Core.QualifiedValue(
+        Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
+            Value=3.,
+            Unit=PHYSICAL_QUANTITIES.LengthUnit.Metre)))
+
+
 PROCESS.StoringEnergy = ABSTRACT_CLASS(
     description='''
         This process step stores electrical energy.''',
@@ -3392,11 +3446,12 @@ PROCESS.GeneratingACPower = CONCRETE_CLASS(
     )
 
 # TODO: check if qualified
-PROCESS.GeneratingACPower.Frequency = DATA_PROPERTY(
-    type=PHYSICAL_QUANTITIES.PhysicalQuantity[
-        {'UnitType': PHYSICAL_QUANTITIES.ElectricalFrequencyUnit}],
-    lower=1,
-    upper=1)
+PROCESS.GeneratingACPower.Frequency = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.ElectricalFrequencyUnit}]}],
+    lower=0,
+    upper=None)
 
 PROCESS.GeneratingDCPower = CONCRETE_CLASS(
     description='''
@@ -3483,8 +3538,8 @@ PROCESS.DrivingByEngine.FuelFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.DrivingByEngine.Method = DATA_PROPERTY(
-    type=ENUMERATIONS.EngineDriveMethod,
-    lower=1,
+    type=BUILTIN.Undefined | ENUMERATIONS.EngineDriveMethod,
+    lower=0,
     upper=1)
 
 PROCESS.DrivingByMotor = CONCRETE_CLASS(
@@ -3497,8 +3552,8 @@ PROCESS.DrivingByMotor = CONCRETE_CLASS(
     superTypes=[PROCESS.SupplyingMechanicalEnergy])
 
 PROCESS.DrivingByMotor.Method = DATA_PROPERTY(
-    type=ENUMERATIONS.MotorDriveMethod,
-    lower=1,
+    type=BUILTIN.Undefined | ENUMERATIONS.MotorDriveMethod,
+    lower=0,
     upper=1)
 
 PROCESS.DrivingByTurbine = CONCRETE_CLASS(
@@ -3625,8 +3680,8 @@ PROCESS.SupplyingThermalEnergy.HeatTransferResistance = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.HeatTransferResistanceUnit.MetreSquaredKelvinPerWatt)))
 
 PROCESS.SupplyingThermalEnergy.Method = DATA_PROPERTY(
-    type=ENUMERATIONS.HeatExchangeMethod,
-    lower=1,
+    type=BUILTIN.Undefined | ENUMERATIONS.HeatExchangeMethod,
+    lower=0,
     upper=1)
 
 PROCESS.SupplyingThermalEnergy.SkinTemperature = COMPOSITION_PROPERTY(
@@ -3775,6 +3830,57 @@ PROCESS.TransportingElectricalEnergy.Capacity = COMPOSITION_PROPERTY(
         Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
             Value=300.,
             Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
+
+
+
+
+
+
+PROCESS.TransportingElectricalEnergy.Frequency = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.ElectricalFrequencyUnit}]}],
+    lower=0,
+    upper=None)
+
+
+
+
+
+
+PROCESS.TransportingElectricalEnergy.NumberOfPhases = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | BUILTIN.Integer}],
+    lower=0,
+    upper=None)
+
+
+
+
+PROCESS.TransportingElectricalEnergy.Voltage = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.VoltageUnit}]}],
+    lower=0,
+    upper=None)
+
+
+
+
+PROCESS.TransportingElectricalEnergy.Current = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.ElectricCurrentUnit}]}],
+    lower=0,
+    upper=None)
+
+
+
+
+
+
+
+
 
 PROCESS.TransportingFluids = CONCRETE_CLASS(
     description='''
@@ -3977,11 +4083,8 @@ PROCESS.TransportingSolidsDiscontinuously.BatchSize = COMPOSITION_PROPERTY(
 PROCESS.ProcessStepDetail = ABSTRACT_CLASS(
     description='''
         This type is the parent type for processes that cannot be run independently of another
-        process. It is the parent type for :sp:element:`~Process.Process.Agitating`,
-        :sp:element:`~Process.Process.ContactingOnTray`,
-        :sp:element:`~Process.Process.ContactingInPacking` and
-        :sp:element:`~Process.Process.SupplyingThermalEnergyWithBurner`.'''
-    )
+        process.''',
+    superTypes=[Core.ConceptualObject])
 
 PROCESS.ProcessStepDetail.Description = DATA_PROPERTY(
     type=DATA_TYPES.MultiLanguageString,
@@ -4079,12 +4182,13 @@ PROCESS.ContactingInPacking.Height = COMPOSITION_PROPERTY(
             Value=12.4,
             Unit=PHYSICAL_QUANTITIES.LengthUnit.Centimetre)))
 
-PROCESS.ContactingInPacking.NumberOfTheoreticalStages = DATA_PROPERTY(
+PROCESS.ContactingInPacking.NumberOfTheoreticalStages = COMPOSITION_PROPERTY(
     description='''
         The number of theoretical stages realised in the packing.''',
-    type=BUILTIN.Integer,
-    lower=1,
-    upper=1,
+    type=Core.QualifiedValue[{
+            'Type': BUILTIN.Undefined | BUILTIN.Integer}],
+    lower=0,
+    upper=None,
     todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
 
 PROCESS.ContactingOnTray = CONCRETE_CLASS(
@@ -4092,19 +4196,25 @@ PROCESS.ContactingOnTray = CONCRETE_CLASS(
         This :sp:element:`~Process.Process.ProcessStepDetail` is used to represent a process carried
         out in an assembly of trays. Its role is to represent trays shown in process flow diagrams
         and to support the functional breakdown of complex processing systems. See also
-        :sp:element:`~Process.Process.ContactingInPacking`.''',
+        :sp:element:`~Process.Process.ContactingInPacking`.
+
+        :sp:element:`Roles <Core.Role>` referenced via
+        :sp:element:`PerformedRoles <Core.ConceptualObject.PerformedRoles>`
+        should have one of the following 
+        :sp:element:`Names <Core.Role.Name>`:
+        
+        - Bottom
+        - Feed
+        - Monitored
+        - Top
+        ''',
     superTypes=[PROCESS.ProcessStepDetail])
 
 PROCESS.ContactingOnTray.Number = DATA_PROPERTY(
-    type=BUILTIN.Integer,
-    lower=1,
+    type=BUILTIN.Undefined | BUILTIN.Integer,
+    lower=0,
     upper=1,
     todo=DEFAULT_MULTI_UNDEF_QUALIF_CHECK)
-
-PROCESS.ContactingOnTray.Role = DATA_PROPERTY(
-    type=ENUMERATIONS.TrayRole,
-    lower=1,
-    upper=1)
 
 PROCESS.SupplyingThermalEnergyWithBurner = CONCRETE_CLASS(
     description='''

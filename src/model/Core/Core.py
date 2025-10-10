@@ -95,7 +95,7 @@ Core.EngineeringModel.ShapeCatalogues = COMPOSITION_PROPERTY(
 Core.ConceptualModel = ABSTRACT_CLASS(
     superTypes=[Core.ConceptualObject],
     description='''
-        The conceptual content of a :sp:element:`~Core.EngineeringModel`, i.e., engineering information
+        The conceptual content of an :sp:element:`~Core.EngineeringModel`, i.e., engineering information
         independent from its graphical representation.
     ''')
 
@@ -311,11 +311,11 @@ Core.QualifiedValue.DisplayText = DATA_PROPERTY(
     upper=1,
     exampleValue='Lower limit ambient operating temperature.')
 
-Core.QualifiedValue.Mode = DATA_PROPERTY(
-    type=Core.DataTypes.QuantityMode,
+Core.QualifiedValue.Scope = DATA_PROPERTY(
+    type=Core.DataTypes.Scope,
     lower=0,
     upper=1,
-    exampleValue=Core.DataTypes.QuantityMode.Operating)
+    exampleValue=Core.DataTypes.Scope.Operating)
 
 Core.QualifiedValue.Provenance = DATA_PROPERTY(
     type=Core.DataTypes.QuantityProvenance,
@@ -366,6 +366,14 @@ Core.Role.Name = DATA_PROPERTY(
     lower=1,
     upper=1,
     exampleValue='Bottom Product')
+
+Core.Role.Description = DATA_PROPERTY(
+    description=r'''
+        A description of the <OWNER>.
+    ''',
+    type=BUILTIN.Undefined | Core.DataTypes.MultiLanguageString,
+    lower=0,
+    upper=1)
 
 Core.Role.Uri = DATA_PROPERTY(
     description=r'''
