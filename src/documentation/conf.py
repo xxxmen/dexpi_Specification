@@ -9,7 +9,7 @@
 
 project = 'DEXPI Specification'
 copyright = '2025, DEXPI'
-author = 'DEXPI'
+author = 'DEXPI e.V.'
 version = '2.0.0'
 release = version
 
@@ -20,7 +20,7 @@ extensions = [
 
 # TODO: make specificator option
 todo_include_todos = True
-    
+
 templates_path = ['_templates']
 exclude_patterns = []
 

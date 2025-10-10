@@ -12,22 +12,7 @@ PhysicalQuantities = Core.PhysicalQuantities = PACKAGE(
         Data types for representing physical quantities such as the area of a surface and the
         frequency of a repeating event.''')
 
-
-
-
-
-
-
-# TODO
-
-
-
-
-
-
 Core.PhysicalQuantities.PhysicalQuantityUnit = ABSTRACT_DATA_TYPE()
-
-
 
 
 Core.PhysicalQuantities.PhysicalQuantity = AGGREGATED_DATA_TYPE(
@@ -59,9 +44,3 @@ Core.PhysicalQuantities.PhysicalQuantity.Unit = DATA_PROPERTY(
     lower=1,
     upper=1,
     exampleValue=Core.PhysicalQuantities.MoleFlowRateUnit.KilomolePerSecond)
-
-
-# TODO: remove
-Core.PhysicalQuantities.MassSpecificEnergyUnit.KilojoulesPerKilogram = ENUMERATION_LITERAL()
-Core.PhysicalQuantities.VolumeUnit.MetreSquared = ENUMERATION_LITERAL()
-

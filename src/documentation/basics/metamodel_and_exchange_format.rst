@@ -25,9 +25,9 @@ Overview
 DEXPI XML Schema
 ================
 
-`Download DEXPI_XML_Schema_RC_1.xsd <../DEXPI_XML_Schema_RC_1.xsd>`_.
+`Download DEXPI_XML_Schema_RC_1.xsd <../_static/DEXPI_XML_Schema.xsd>`_.
 
-There is also a `generated XML Schema documentation <../DEXPI_XML_Schema_RC_1/index.html>`_.
+There is also a `generated XML Schema documentation <../_static/DEXPI_XML_Schema_doc/index.html>`_.
 
 Several DEXPI XML files are provided. See
 
@@ -37,9 +37,9 @@ Several DEXPI XML files are provided. See
 
 - :sp:element:`Model Plant <Plant>`,
 
-- :sp:element:`Model Plant <Plant>`,
+- :sp:element:`Model Process <Process>`,
 
-- `DEXPI Reference P&ID <reference-pid_>`.
+- :ref:`DEXPI Reference P&ID <reference-pid>`.
 
 The root element of a DEXPI XML file has the name :code:`Model`. Its complex type is :code:`Model`.
 
@@ -155,10 +155,10 @@ Attributes:
 - superTypes: the supertypes of the type; only abstract data types are allowed
 
 
-Class
-~~~~~
+AbstractClass
+~~~~~~~~~~~~~
 
-A class.
+An abstract class.
 
 Attributes:
 
@@ -168,6 +168,21 @@ Children:
 
 - (CompositionProperty | DataProperty | ReferenceProperty)*: the properties declared for the class
 
+
+ClassExtension
+~~~~~~~~~~~~~~
+
+An extension of a class that can be used to "inject" additional properties. 
+
+Attributes:
+
+- baseType: a reference to the class that is extended
+
+- name: the name of the class extension
+
+Children:
+
+- (CompositionProperty | DataProperty | ReferenceProperty)*: the properties declared for the class extension
 
 
 Components
@@ -198,6 +213,20 @@ Attributes:
 - type: the type of the property; must be a class
 
 - upper: upper multiplicity bound
+
+
+ConcreteClass
+~~~~~~~~~~~~~
+
+An concrete (non-abstract) class.
+
+Attributes:
+
+- name: the name of the class
+
+Children:
+
+- (CompositionProperty | DataProperty | ReferenceProperty)*: the properties declared for the class
 
 
 Data

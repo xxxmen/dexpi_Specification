@@ -123,10 +123,7 @@ PROCESS.InformationVariant.VectorSize = DATA_PROPERTY(
 PROCESS.InstrumentationActivity = ABSTRACT_CLASS(
     description='''
         This is the base type for control and instrumentation functions that are specified as
-        part of the process design. This is the parent type for
-        :sp:element:`~Process.Process.MeasuringProcessVariable`,
-        :sp:element:`~Process.Process.ControllingProcessVariable` and
-        :sp:element:`~Process.Process.CalculatingProcessVariable`.''',
+        part of the process design.''',
     todo='''
         IS SUBTYPE SelectingProcessVariable MISSING?''')
 
@@ -418,52 +415,59 @@ PROCESS.MaterialComponent = ABSTRACT_CLASS(
     )
 
 PROCESS.MaterialComponent.Description = DATA_PROPERTY(
+    description='''
+        Descriptive text for the <OWNER>.''',
     type=DATA_TYPES.MultiLanguageString,
-    lower=1,
+    lower=0,
     upper=1)
 
 PROCESS.MaterialComponent.Identifier = DATA_PROPERTY(
-    type=BUILTIN.String,
-    lower=1,
+    description='''
+        Unique identifier for the <OWNER>.''',
+    type=BUILTIN.Undefined | BUILTIN.String,
+    lower=0,
     upper=1)
 
 PROCESS.MaterialComponent.Label = DATA_PROPERTY(
+    description='''
+        Display label for the <OWNER>.''',
     type=BUILTIN.Undefined | BUILTIN.String,
-    lower=1,
+    lower=0,
     upper=1)
 
 PROCESS.CustomMaterialComponent = CONCRETE_CLASS(
     description='''
-        This data element defines a custom chemical compound used to specify the chemical
+        A <!SELF> defines a custom chemical compound used to specify the chemical
         composition of a material. These compounds are usually pseudocomponents that are used to
         simulate the thermodynamic properties of complex mixtures of organic compounds with high
         molecular weight.''',
-    superTypes=[PROCESS.MaterialComponent],
-    todo='check ownership of superclass')
+    superTypes=[PROCESS.MaterialComponent])
 
 PROCESS.CustomMaterialComponent.ProjectReference = DATA_PROPERTY(
-    type=BUILTIN.String,
-    lower=1,
+    description='''
+        Reference to project identifier or documentation.''',
+    type=BUILTIN.Undefined | BUILTIN.String,
+    lower=0,
     upper=1)
 
 PROCESS.PureMaterialComponent = CONCRETE_CLASS(
     description='''
-        This data structure represents a :sp:element:`~Process.Process.MaterialComponent` that
+        A <!SELF> represents a :sp:element:`~Process.Process.MaterialComponent` that
         is modelled as a pure chemical compound with defined composition and structure. This is
         used in the :sp:element:`~Process.Process.MaterialTemplate` to document the composition
-        vector and define properties for use in the''',
+        vector and define properties for use in the process.''',
     superTypes=[PROCESS.MaterialComponent],
     todo='check ending of description'
     )
 
 PROCESS.PureMaterialComponent.ChEBI_identifier = DATA_PROPERTY(
-    type=BUILTIN.String,
-    lower=1,
+    type=BUILTIN.Undefined | BUILTIN.String,
+    lower=0,
     upper=1)
 
 PROCESS.PureMaterialComponent.IUPAC_identifier = DATA_PROPERTY(
-    type=BUILTIN.String,
-    lower=1,
+    type=BUILTIN.Undefined | BUILTIN.String,
+    lower=0,
     upper=1)
 
 #----------------
@@ -574,7 +578,7 @@ PROCESS.MaterialStateType.SpecificEnthalpy = COMPOSITION_PROPERTY(
     exampleValue=Core.QualifiedValue(
         Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
             Value=419.,
-            Unit=PHYSICAL_QUANTITIES.MassSpecificEnergyUnit.KilojoulesPerKilogram)))
+            Unit=PHYSICAL_QUANTITIES.MassSpecificEnergyUnit.KilojoulePerKilogram)))
 
 PROCESS.MaterialStateType.Viscosity = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
@@ -851,6 +855,8 @@ PROCESS.EnergyFlow = CONCRETE_CLASS(
     )
 
 PROCESS.EnergyFlow.Duty = COMPOSITION_PROPERTY(
+    description='''
+        Rate of energy flow for this connection.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PowerUnit}]}],
@@ -870,19 +876,39 @@ PROCESS.ElectricalEnergyFlow = CONCRETE_CLASS(
     superTypes=[PROCESS.EnergyFlow]
     )
 
-# TODO: check if QualifiedValue 
-PROCESS.ElectricalEnergyFlow.Frequency = DATA_PROPERTY(
-    type=PHYSICAL_QUANTITIES.PhysicalQuantity[
-        {'UnitType': PHYSICAL_QUANTITIES.ElectricalFrequencyUnit}],
-    lower=1,
-    upper=1)
+PROCESS.ElectricalEnergyFlow.Current = COMPOSITION_PROPERTY(
+    description='''
+        Current.''',
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.ElectricCurrentUnit}]}],
+    lower=0,
+    upper=None,
+    exampleValue=Core.QualifiedValue(
+        Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
+            Value=16.,
+            Unit=PHYSICAL_QUANTITIES.ElectricCurrentUnit.Ampere)))
 
-PROCESS.ElectricalEnergyFlow.NumberOfPhases = DATA_PROPERTY(
-    type=BUILTIN.Integer,
-    lower=1,
-    upper=1)
+PROCESS.ElectricalEnergyFlow.Frequency = COMPOSITION_PROPERTY(
+    description='''
+        Frequency of transmission (zero for DC).''',
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.ElectricalFrequencyUnit}]}],
+    lower=0,
+    upper=None)
+
+PROCESS.ElectricalEnergyFlow.NumberOfPhases = COMPOSITION_PROPERTY(
+    description='''
+        Number of phases (zero for DC).''',
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | BUILTIN.Integer}],
+    lower=0,
+    upper=None)
 
 PROCESS.ElectricalEnergyFlow.Voltage = COMPOSITION_PROPERTY(
+    description='''
+        Voltage.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.VoltageUnit}]}],
@@ -1067,6 +1093,8 @@ PROCESS.Emitting = CONCRETE_CLASS(
     )
 
 PROCESS.Emitting.MassFlow = COMPOSITION_PROPERTY(
+    description='''
+        Mass flow rate.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],
@@ -1078,6 +1106,8 @@ PROCESS.Emitting.MassFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.Emitting.VolumeFlow = COMPOSITION_PROPERTY(
+    description='''
+        Volume flow rate.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.VolumeFlowRateUnit}]}],
@@ -1321,6 +1351,8 @@ PROCESS.GeneratingFlow = CONCRETE_CLASS(
     )
 
 PROCESS.GeneratingFlow.Flow = COMPOSITION_PROPERTY(
+    description='''
+        The mass flow rate of the <OWNER>.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],
@@ -1332,6 +1364,8 @@ PROCESS.GeneratingFlow.Flow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.GeneratingFlow.PressureDifference = COMPOSITION_PROPERTY(
+    description='''
+        Pressure difference across process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PressureAbsoluteUnit}]}],
@@ -1469,6 +1503,8 @@ PROCESS.IncreasingParticleSize = CONCRETE_CLASS(
     )
 
 PROCESS.IncreasingParticleSize.FeedParticleSize = COMPOSITION_PROPERTY(
+    description='''
+        Characteristic particle size for the feed.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.ParticleSizeUnit}]}],
@@ -1513,6 +1549,8 @@ PROCESS.IncreasingParticleSize.Power = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
 
 PROCESS.IncreasingParticleSize.ProductParticleSize = COMPOSITION_PROPERTY(
+    description='''
+        Characteristic particle size for the product.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.ParticleSizeUnit}]}],
@@ -1771,6 +1809,8 @@ PROCESS.ReducingParticleSize = CONCRETE_CLASS(
     )
 
 PROCESS.ReducingParticleSize.FeedParticleSize = COMPOSITION_PROPERTY(
+    description='''
+        Characteristic particle size for the feed.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.ParticleSizeUnit}]}],
@@ -1782,6 +1822,8 @@ PROCESS.ReducingParticleSize.FeedParticleSize = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.ParticleSizeUnit.Millimetre)))
 
 PROCESS.ReducingParticleSize.Flow = COMPOSITION_PROPERTY(
+    description='''
+        Mass flow rate through process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],
@@ -1793,6 +1835,8 @@ PROCESS.ReducingParticleSize.Flow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.ReducingParticleSize.Power = COMPOSITION_PROPERTY(
+    description='''
+        Power demand.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PowerUnit}]}],
@@ -1804,6 +1848,8 @@ PROCESS.ReducingParticleSize.Power = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PowerUnit.Kilowatt)))
 
 PROCESS.ReducingParticleSize.ProductParticleSize = COMPOSITION_PROPERTY(
+    description='''
+        Characteristic particle size for the product.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.ParticleSizeUnit}]}],
@@ -1990,6 +2036,8 @@ PROCESS.SeparatingByElectromagneticForce = CONCRETE_CLASS(
     )
 
 PROCESS.SeparatingByElectromagneticForce.ParticleSize = COMPOSITION_PROPERTY(
+    description='''
+        Characteristic particle size for separation.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.ParticleSizeUnit}]}],
@@ -2001,6 +2049,8 @@ PROCESS.SeparatingByElectromagneticForce.ParticleSize = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.ParticleSizeUnit.Millimetre)))
 
 PROCESS.SeparatingByElectromagneticForce.Power = COMPOSITION_PROPERTY(
+    description='''
+        Electrical power demand.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PowerUnit}]}],
@@ -2019,6 +2069,8 @@ PROCESS.SeparatingByElectrostaticForce = CONCRETE_CLASS(
     )
 
 PROCESS.SeparatingByElectrostaticForce.RotationalFrequency = COMPOSITION_PROPERTY(
+    description='''
+        The rotational frequency of the process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.RotationalFrequencyUnit}]}],
@@ -2030,6 +2082,8 @@ PROCESS.SeparatingByElectrostaticForce.RotationalFrequency = COMPOSITION_PROPERT
             Unit=PHYSICAL_QUANTITIES.RotationalFrequencyUnit.ReciprocalMinute)))
 
 PROCESS.SeparatingByElectrostaticForce.Velocity = COMPOSITION_PROPERTY(
+    description='''
+        The velocity of the process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.VelocityUnit}]}],
@@ -2048,6 +2102,8 @@ PROCESS.SeparatingByMagneticForce = CONCRETE_CLASS(
     )
 
 PROCESS.SeparatingByMagneticForce.FieldIntensity = COMPOSITION_PROPERTY(
+    description='''
+        Intensity of the magnetic field.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MagneticFieldIntensityUnit}]}],
@@ -2058,14 +2114,22 @@ PROCESS.SeparatingByMagneticForce.FieldIntensity = COMPOSITION_PROPERTY(
             Value=14.5,
             Unit=PHYSICAL_QUANTITIES.MagneticFieldIntensityUnit.KiloamperePerMetre)))
 
-# TODO: qualified?
-PROCESS.SeparatingByMagneticForce.RotationalFrequency = DATA_PROPERTY(
-    type=PHYSICAL_QUANTITIES.PhysicalQuantity[
-        {'UnitType': PHYSICAL_QUANTITIES.RotationalFrequencyUnit}],
-    lower=1,
-    upper=1)
+PROCESS.SeparatingByMagneticForce.RotationalFrequency = COMPOSITION_PROPERTY(
+    description='''
+        The rotational frequency of the process.''',
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.RotationalFrequencyUnit}]}],
+    lower=0,
+    upper=None,
+    exampleValue=Core.QualifiedValue(
+        Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
+            Value=380.,
+            Unit=PHYSICAL_QUANTITIES.RotationalFrequencyUnit.ReciprocalMinute)))
 
 PROCESS.SeparatingByMagneticForce.Velocity = COMPOSITION_PROPERTY(
+    description='''
+        The velocity of the process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.VelocityUnit}]}],
@@ -2155,6 +2219,8 @@ PROCESS.SeparatingByCyclonicMotion = CONCRETE_CLASS(
     )
 
 PROCESS.SeparatingByCyclonicMotion.ParticleSize = COMPOSITION_PROPERTY(
+    description='''
+        Characteristic particle size for separation.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.ParticleSizeUnit}]}],
@@ -2175,7 +2241,22 @@ PROCESS.SeparatingByGravity = CONCRETE_CLASS(
     superTypes=[PROCESS.SeparatingByPhaseSeparation]
     )
 
+PROCESS.SeparatingByGravity.Density = COMPOSITION_PROPERTY(
+    description='''
+        Characteristic density for separation.''',
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.DensityUnit}]}],
+    lower=0,
+    upper=None,
+    exampleValue=Core.QualifiedValue(
+        Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
+            Value=1220.,
+            Unit=PHYSICAL_QUANTITIES.DensityUnit.KilogramPerMetreCubed)))
+
 PROCESS.SeparatingByGravity.ParticleSize = COMPOSITION_PROPERTY(
+    description='''
+        Characteristic particle size for separation.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.ParticleSizeUnit}]}],
@@ -2252,6 +2333,8 @@ PROCESS.SeparatingBySurfaceTension = CONCRETE_CLASS(
     )
 
 PROCESS.SeparatingBySurfaceTension.FrotherFlow = COMPOSITION_PROPERTY(
+    description='''
+        Flow of frothing chemicals.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],
@@ -2263,6 +2346,8 @@ PROCESS.SeparatingBySurfaceTension.FrotherFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.SeparatingBySurfaceTension.GasFlow = COMPOSITION_PROPERTY(
+    description='''
+        Flow of frothing gas.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],
@@ -2274,6 +2359,8 @@ PROCESS.SeparatingBySurfaceTension.GasFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.SeparatingBySurfaceTension.ParticleSize = COMPOSITION_PROPERTY(
+    description='''
+        Characteristic particle size for separation.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.ParticleSizeUnit}]}],
@@ -2285,6 +2372,8 @@ PROCESS.SeparatingBySurfaceTension.ParticleSize = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.ParticleSizeUnit.Millimetre)))
 
 PROCESS.SeparatingBySurfaceTension.PulpDensity = COMPOSITION_PROPERTY(
+    description='''
+        Density of the pulp.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PercentageUnit}]}],
@@ -2296,6 +2385,8 @@ PROCESS.SeparatingBySurfaceTension.PulpDensity = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.PercentageUnit.Percent)))
 
 PROCESS.SeparatingBySurfaceTension.SurfactantFlow = COMPOSITION_PROPERTY(
+    description='''
+        Flow of surfactant chemicals.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],
@@ -2307,6 +2398,8 @@ PROCESS.SeparatingBySurfaceTension.SurfactantFlow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.SeparatingBySurfaceTension.Volume = COMPOSITION_PROPERTY(
+    description='''
+        Volume of the process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.VolumeUnit}]}],
@@ -2318,6 +2411,8 @@ PROCESS.SeparatingBySurfaceTension.Volume = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.VolumeUnit.CentimetreCubed)))
 
 PROCESS.SeparatingBySurfaceTension.pH = COMPOSITION_PROPERTY(
+    description='''
+        pH for the process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.pHUnit}]}],
@@ -2336,6 +2431,8 @@ PROCESS.SeparatingByThermalProcess = CONCRETE_CLASS(
     )
 
 PROCESS.SeparatingByThermalProcess.Duty = COMPOSITION_PROPERTY(
+    description='''
+        Duty of the process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PowerUnit}]}],
@@ -2378,6 +2475,8 @@ PROCESS.Distilling.BottomTemperature = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TemperatureUnit.DegreeCelsius)))
 
 PROCESS.Distilling.CondenserDuty = COMPOSITION_PROPERTY(
+    description='''
+        Duty of the condenser.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PowerUnit}]}],
@@ -2432,10 +2531,15 @@ PROCESS.Distilling.PressureDifference = COMPOSITION_PROPERTY(
             Value=0.9,
             Unit=PHYSICAL_QUANTITIES.PressureAbsoluteUnit.Bar)))
 
-PROCESS.Distilling.RefluxRatio = DATA_PROPERTY(
-    type=BUILTIN.Double,
-    lower=1,
-    upper=1)
+PROCESS.Distilling.RefluxRatio = COMPOSITION_PROPERTY(
+    description='''
+        Reflux ratio.''',
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | BUILTIN.Double}],
+    lower=0,
+    upper=None,
+    exampleValue=Core.QualifiedValue(
+        Value=0.24))
 
 PROCESS.Distilling.TopPressure = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
@@ -2624,6 +2728,8 @@ PROCESS.Sieving = CONCRETE_CLASS(
     )
 
 PROCESS.Sieving.Flow = COMPOSITION_PROPERTY(
+    description='''
+        Mass flow rate through process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],
@@ -2635,6 +2741,8 @@ PROCESS.Sieving.Flow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.Sieving.ParticleSize = COMPOSITION_PROPERTY(
+    description='''
+        Characteristic particle size for separation.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.ParticleSizeUnit}]}],
@@ -2663,8 +2771,20 @@ PROCESS.Skimming = CONCRETE_CLASS(
         by mechanical wiping of the surface of the heavier fluid.''',
     rdls=[
         RDL2.SKIMMER],
-    superTypes=[PROCESS.SeparatingMechanically]
-    )
+    superTypes=[PROCESS.SeparatingMechanically])
+
+PROCESS.Skimming.Flow = COMPOSITION_PROPERTY(
+    description='''
+        Mass flow rate through process.''',
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],
+    lower=0,
+    upper=None,
+    exampleValue=Core.QualifiedValue(
+        Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
+            Value=82.,
+            Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerMinute)))
 
 PROCESS.Sink = CONCRETE_CLASS(
     description='''
@@ -2674,20 +2794,23 @@ PROCESS.Sink = CONCRETE_CLASS(
     )
 
 PROCESS.Sink.SourceReference = DATA_PROPERTY(
-    type=BUILTIN.String,
-    lower=1,
+    description='''
+        Reference to :sp:element:`~Process.Process.Source` object that represents the same flow.''',
+    type=BUILTIN.Undefined | BUILTIN.String,
+    lower=0,
     upper=1)
 
 PROCESS.Source = CONCRETE_CLASS(
     description='''
         This type is used to represent a flow of material into the process. It can be used to
         represent an incoming off-page connector in a PFD or BFD.''',
-    superTypes=[PROCESS.ProcessStep]
-    )
+    superTypes=[PROCESS.ProcessStep])
 
 PROCESS.Source.SinkReference = DATA_PROPERTY(
-    type=BUILTIN.String,
-    lower=1,
+    description='''
+        Reference to :sp:element:`~Process.Process.Sink` object that represents the same flow.''',
+    type=BUILTIN.Undefined | BUILTIN.String,
+    lower=0,
     upper=1)
 
 PROCESS.Splitting = ABSTRACT_CLASS(
@@ -2725,6 +2848,8 @@ PROCESS.SplittingMaterial = CONCRETE_CLASS(
     )
 
 PROCESS.SplittingMaterial.Flow = COMPOSITION_PROPERTY(
+    description='''
+        Mass flow rate through process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],
@@ -2745,6 +2870,8 @@ PROCESS.SteeringFlow = ABSTRACT_CLASS(
     )
 
 PROCESS.SteeringFlow.Flow = COMPOSITION_PROPERTY(
+    description='''
+        Mass flow rate through process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.MassFlowRateUnit}]}],
@@ -2756,6 +2883,8 @@ PROCESS.SteeringFlow.Flow = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.MassFlowRateUnit.KilogramPerHour)))
 
 PROCESS.SteeringFlow.VolumeFlow = COMPOSITION_PROPERTY(
+    description='''
+        Volume flow rate through process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.VolumeFlowRateUnit}]}],
@@ -2862,6 +2991,8 @@ PROCESS.RegulatingFlow = CONCRETE_CLASS(
     )
 
 PROCESS.RegulatingFlow.ClosingTime = COMPOSITION_PROPERTY(
+    description='''
+        Closing time.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.TimeIntervalUnit}]}],
@@ -2873,6 +3004,8 @@ PROCESS.RegulatingFlow.ClosingTime = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TimeIntervalUnit.Millisecond)))
 
 PROCESS.RegulatingFlow.OpeningTime = COMPOSITION_PROPERTY(
+    description='''
+        Opening time.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.TimeIntervalUnit}]}],
@@ -2884,6 +3017,8 @@ PROCESS.RegulatingFlow.OpeningTime = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TimeIntervalUnit.Millisecond)))
 
 PROCESS.RegulatingFlow.PressureDifference = COMPOSITION_PROPERTY(
+    description='''
+        Pressure difference across process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PressureAbsoluteUnit}]}],
@@ -2927,6 +3062,8 @@ PROCESS.ShuttingOffFlow = CONCRETE_CLASS(
     )
 
 PROCESS.ShuttingOffFlow.ClosingTime = COMPOSITION_PROPERTY(
+    description='''
+        Closing time.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.TimeIntervalUnit}]}],
@@ -2938,6 +3075,8 @@ PROCESS.ShuttingOffFlow.ClosingTime = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TimeIntervalUnit.Millisecond)))
 
 PROCESS.ShuttingOffFlow.OpeningTime = COMPOSITION_PROPERTY(
+    description='''
+        Opening time.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.TimeIntervalUnit}]}],
@@ -2949,6 +3088,8 @@ PROCESS.ShuttingOffFlow.OpeningTime = COMPOSITION_PROPERTY(
             Unit=PHYSICAL_QUANTITIES.TimeIntervalUnit.Millisecond)))
 
 PROCESS.ShuttingOffFlow.PressureDifference = COMPOSITION_PROPERTY(
+    description='''
+        Pressure difference across process.''',
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.PressureAbsoluteUnit}]}],
@@ -2959,7 +3100,7 @@ PROCESS.ShuttingOffFlow.PressureDifference = COMPOSITION_PROPERTY(
             Value=3.4,
             Unit=PHYSICAL_QUANTITIES.PressureAbsoluteUnit.Bar)))
 
-PROCESS.Storing = ABSTRACT_CLASS(
+PROCESS.StoringMaterial = ABSTRACT_CLASS(
     description='''
         An abstract process step that is the parent class for processes that accumulate material.
         It is often the intention of these steps that the accumulated material can be used as
@@ -2970,7 +3111,20 @@ PROCESS.Storing = ABSTRACT_CLASS(
     superTypes=[PROCESS.ProcessStep]
     )
 
-PROCESS.Storing.Volume = COMPOSITION_PROPERTY(
+PROCESS.StoringMaterial.Capacity = COMPOSITION_PROPERTY(
+    description='''
+        Storage capacity of the storage process.''',
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.MassUnit}]}],
+    lower=0,
+    upper=None,
+    exampleValue=Core.QualifiedValue(
+        Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
+            Value=6500.,
+            Unit=PHYSICAL_QUANTITIES.MassUnit.Kilogram)))
+
+PROCESS.StoringMaterial.Volume = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
         'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
             {'UnitType': PHYSICAL_QUANTITIES.VolumeUnit}]}],
@@ -2979,11 +3133,11 @@ PROCESS.Storing.Volume = COMPOSITION_PROPERTY(
     exampleValue=Core.QualifiedValue(
         Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
             Value=8.,
-            Unit=PHYSICAL_QUANTITIES.VolumeUnit.MetreSquared)))
+            Unit=PHYSICAL_QUANTITIES.VolumeUnit.MetreCubed)))
 
 PROCESS.StoringFluids = CONCRETE_CLASS(
     description='''
-        This :sp:element:`~Process.Process.Storing` process accumulates fluids: gases and liquids.
+        This :sp:element:`~Process.Process.StoringMaterial` process accumulates fluids: gases and liquids.
         It can be connected to a filling flow of material and an optional emptying flow of
         material. In this way it can be used as supplier of material for other process steps. The
         principle and construction of the storage is unspecified. The sub-types of this type are
@@ -2994,7 +3148,7 @@ PROCESS.StoringFluids = CONCRETE_CLASS(
     rdls=[
         RDL2.FLUID_CONTAINER,
         RDL2.STORING_FLUID],
-    superTypes=[PROCESS.Storing]
+    superTypes=[PROCESS.StoringMaterial]
     )
 
 PROCESS.StoringFluids.Level = COMPOSITION_PROPERTY(
@@ -3010,7 +3164,7 @@ PROCESS.StoringFluids.Level = COMPOSITION_PROPERTY(
 
 PROCESS.StoringInPressureVessel = CONCRETE_CLASS(
     description='''
-        This :sp:element:`~Process.Process.Storing` process accumulates fluid materials in a
+        This :sp:element:`~Process.Process.StoringFluids` process accumulates fluid materials in a
         :sp:element:`~Plant.ProcessEquipment.PressureVessel`. This process assumes atmospheric
         storage of the material at pressures above or below atmospheric pressure. Use
         :sp:element:`~Process.Process.StoringInTank` where fluid is stored at atmospheric
@@ -3041,13 +3195,13 @@ PROCESS.StoringInTank = CONCRETE_CLASS(
 
 PROCESS.StoringSolids = CONCRETE_CLASS(
     description='''
-        This :sp:element:`~Process.Process.Storing` process accumulates solid material. It can
+        This :sp:element:`~Process.Process.StoringMaterial` process accumulates solid material. It can
         be connected to a filling flow of material and an optional emptying flow of material. In
         this way it can be used as supplier of material for other process steps. The principle
         and construction of the storage is unspecified.''',
     rdls=[
         RDL2.SOLIDS_STORAGE_SYSTEM],
-    superTypes=[PROCESS.Storing]
+    superTypes=[PROCESS.StoringMaterial]
     )
 
 PROCESS.StoringInSilo = CONCRETE_CLASS(
@@ -3058,6 +3212,43 @@ PROCESS.StoringInSilo = CONCRETE_CLASS(
         RDL2.SILO],
     superTypes=[PROCESS.StoringSolids]
     )
+
+
+
+
+PROCESS.StoringEnergy = ABSTRACT_CLASS(
+    description='''
+        This process step stores electrical energy.''',
+    superTypes=[PROCESS.ProcessStep])
+
+PROCESS.StoringEnergy.Capacity = COMPOSITION_PROPERTY(
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.EnergyUnit}]}],
+    lower=0,
+    upper=None,
+    exampleValue=Core.QualifiedValue(
+        Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
+            Value=300.,
+            Unit=PHYSICAL_QUANTITIES.EnergyUnit.Kilojoule)))
+
+PROCESS.StoringEnergy.EnergyDensity = COMPOSITION_PROPERTY(
+    description='''
+        The energy density of the <OWNER>.''',
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.EnergyDensityUnit}]}],
+    lower=0,
+    upper=None)
+
+PROCESS.StoringEnergy.MassSpecificEnergy = COMPOSITION_PROPERTY(
+    description='''
+        The mass specific energy of the <OWNER>.''',
+    type=Core.QualifiedValue[{
+        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
+            {'UnitType': PHYSICAL_QUANTITIES.MassSpecificEnergyUnit}]}],
+    lower=0,
+    upper=None)
 
 PROCESS.StoringElectricalEnergy = CONCRETE_CLASS(
     description='''
@@ -3070,19 +3261,8 @@ PROCESS.StoringElectricalEnergy = CONCRETE_CLASS(
     rdls=[
         RDL2.ACCUMULATING,
         RDL2.STORING],
-    superTypes=[PROCESS.ProcessStep]
+    superTypes=[PROCESS.StoringEnergy]
     )
-
-PROCESS.StoringElectricalEnergy.ChargeCapacity = COMPOSITION_PROPERTY(
-    type=Core.QualifiedValue[{
-        'Type': BUILTIN.Undefined | PHYSICAL_QUANTITIES.PhysicalQuantity[
-            {'UnitType': PHYSICAL_QUANTITIES.EnergyUnit}]}],
-    lower=0,
-    upper=None,
-    exampleValue=Core.QualifiedValue(
-        Value=PHYSICAL_QUANTITIES.PhysicalQuantity(
-            Value=300.,
-            Unit=PHYSICAL_QUANTITIES.EnergyUnit.Kilojoule)))
 
 PROCESS.StoringElectricalEnergy.ChargeCurrent = COMPOSITION_PROPERTY(
     type=Core.QualifiedValue[{
@@ -3133,7 +3313,7 @@ PROCESS.StoringThermalEnergy = CONCRETE_CLASS(
     description='''
         This process accumulates and stores thermal energy for use in other processes.
         A calorifier is an example of this process in HVAC systems.''',
-    superTypes=[PROCESS.ProcessStep]
+    superTypes=[PROCESS.StoringEnergy]
     )
 
 PROCESS.SupplyingFluids = CONCRETE_CLASS(

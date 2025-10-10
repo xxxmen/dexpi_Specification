@@ -520,7 +520,8 @@ DATA_TYPES.MultiLanguageString.SingleLanguageStrings = DATA_PROPERTY(
 #---------------
 
 DATA_TYPES.QuantityMode = ENUMERATION()
-DATA_TYPES.QuantityMode.Allowable = ENUMERATION_LITERAL()
+DATA_TYPES.QuantityMode.Allowable = ENUMERATION_LITERAL(
+    description="mimi")
 DATA_TYPES.QuantityMode.Design = ENUMERATION_LITERAL()
 DATA_TYPES.QuantityMode.Expected = ENUMERATION_LITERAL()
 DATA_TYPES.QuantityMode.Incidental = ENUMERATION_LITERAL()
