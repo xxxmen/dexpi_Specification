@@ -1968,10 +1968,46 @@ DIAGRAM.Shape.Name = DATA_PROPERTY(
     exampleValue='ENTRIFUGAL_PUMP_SHAPE')
 
 DIAGRAM.Shape.SymbolRegistrationNumber = DATA_PROPERTY(
+    
+    description='''
+        A registration number that identifies the <OWNER>.
+        
+        The following format is recommended:
+        
+        :code:`[standard]:[version]-[id]-[transform]`
+        
+        where
+
+        - :code:`standard` is the name of a drawing standard,
+        
+        - :code:`version` is the version the drawing standard, e.g., a year,
+        
+        - :code:`id` is the identifier used in the standard for the <OWNER>,
+        
+        - :code:`transform` gives the transformation of the <OWNER> w.r.t. its depiction in the
+          standard.
+          
+          :code:`transform` is one of the following values:
+          
+          - :code:`A`: no transformation,
+          
+          - :code:`B`: rotation by 90°,
+          
+          - :code:`C`: rotation by 180°,
+          
+          - :code:`D`: rotation by 270°,
+          
+          - :code:`E`: mirrored,
+          
+          - :code:`F`: mirrored, rotation by 90°,
+          
+          - :code:`G`: mirrored, rotation by 180°,
+          
+          - :code:`H`: mirrored, rotation by 270°.''',
     type=BUILTIN.String,
     lower=1,
     upper=1,
-    exampleValue='ND0002')
+    exampleValue='ISO10628:2012-2322-A')
 
 DIAGRAM.Shape.Primitives = COMPOSITION_PROPERTY(
     description=r'''
